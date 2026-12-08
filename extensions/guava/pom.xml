@@ -24,12 +24,13 @@
   <modelVersion>4.0.0</modelVersion>
 
   <artifactId>gwt-jackson-guava</artifactId>
+  <packaging>gwt-lib</packaging>
 
   <name>gwt-jackson :: Extensions :: Guava</name>
   <description>Extension to support Guava types like Optional or ImmutableSet</description>
 
   <properties>
-    <guava.version>19.0</guava.version>
+    <guava.version>33.8.0-jre</guava.version>
   </properties>
 
   <dependencies>
@@ -60,53 +61,11 @@
   <build>
     <plugins>
       <plugin>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <configuration>
-          <excludes>
-            <exclude>**/client/**/*Test.java</exclude>
-          </excludes>
-        </configuration>
-      </plugin>
-
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
+        <groupId>net.ltgt.gwt.maven</groupId>
         <artifactId>gwt-maven-plugin</artifactId>
-        <executions>
-          <execution>
-            <id>packaging</id>
-            <goals>
-              <goal>resources</goal>
-            </goals>
-            <configuration>
-              <modules>
-                <module>com.github.nmorel.gwtjackson.guava.GwtJacksonGuava</module>
-              </modules>
-            </configuration>
-          </execution>
-          <execution>
-            <id>test-dev-mode</id>
-            <phase>test</phase>
-            <goals>
-              <goal>test</goal>
-            </goals>
-            <configuration>
-              <module>com.github.nmorel.gwtjackson.guava.GwtJacksonGuavaTest</module>
-              <out>${project.build.directory}/gwt/test/dev</out>
-            </configuration>
-          </execution>
-          <execution>
-            <id>test-prod</id>
-            <phase>test</phase>
-            <goals>
-              <goal>test</goal>
-            </goals>
-            <configuration>
-              <module>com.github.nmorel.gwtjackson.guava.GwtJacksonGuavaTest</module>
-              <out>${project.build.directory}/gwt/test/prod</out>
-              <productionMode>true</productionMode>
-            </configuration>
-          </execution>
-        </executions>
+        <configuration>
+          <moduleName>com.github.nmorel.gwtjackson.guava.GwtJacksonGuava</moduleName>
+        </configuration>
       </plugin>
     </plugins>
   </build>

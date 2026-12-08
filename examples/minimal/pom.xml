@@ -24,7 +24,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <artifactId>minimal</artifactId>
-  <packaging>war</packaging>
+  <packaging>gwt-app</packaging>
 
   <name>gwt-jackson :: Examples :: Minimal</name>
   <description>Minimal example that just follow the instruction on README</description>
@@ -36,7 +36,7 @@
   <build>
     <plugins>
       <plugin>
-        <groupId>org.codehaus.mojo</groupId>
+        <groupId>net.ltgt.gwt.maven</groupId>
         <artifactId>gwt-maven-plugin</artifactId>
       </plugin>
     </plugins>

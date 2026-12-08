@@ -8,7 +8,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <artifactId>hello</artifactId>
-  <packaging>war</packaging>
+  <packaging>gwt-app</packaging>
 
   <name>gwt-jackson :: Examples :: Hello World</name>
   <description>GWT Hello World using gwt-jackson instead of RPC</description>
@@ -27,7 +27,7 @@
   <build>
     <plugins>
       <plugin>
-        <groupId>org.codehaus.mojo</groupId>
+        <groupId>net.ltgt.gwt.maven</groupId>
         <artifactId>gwt-maven-plugin</artifactId>
       </plugin>
     </plugins>

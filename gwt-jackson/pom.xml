@@ -25,6 +25,7 @@
   </parent>
 
   <artifactId>gwt-jackson</artifactId>
+  <packaging>gwt-lib</packaging>
 
   <name>gwt-jackson :: API</name>
   <description>gwt-jackson is a GWT JSON serializer/deserializer mechanism based on Jackson annotations</description>
@@ -51,58 +52,11 @@
 
     <plugins>
       <plugin>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <configuration>
-          <excludes>
-            <exclude>**/client/**/*Test.java</exclude>
-          </excludes>
-        </configuration>
-      </plugin>
-
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
+        <groupId>net.ltgt.gwt.maven</groupId>
         <artifactId>gwt-maven-plugin</artifactId>
         <configuration>
-          <extra>${project.build.directory}/gwt/extra</extra>
-          <gen>${project.build.directory}/gwt/gen</gen>
-          <persistentunitcachedir>${project.build.directory}/gwt/cache</persistentunitcachedir>
+          <moduleName>com.github.nmorel.gwtjackson.GwtJackson</moduleName>
         </configuration>
-        <executions>
-          <execution>
-            <id>packaging</id>
-            <goals>
-              <goal>resources</goal>
-            </goals>
-            <configuration>
-              <modules>
-                <module>com.github.nmorel.gwtjackson.GwtJackson</module>
-              </modules>
-            </configuration>
-          </execution>
-          <execution>
-            <id>test-dev-mode</id>
-            <phase>test</phase>
-            <goals>
-              <goal>test</goal>
-            </goals>
-            <configuration>
-              <module>com.github.nmorel.gwtjackson.GwtJacksonTest</module>
-              <out>${project.build.directory}/gwt/test/dev</out>
-            </configuration>
-          </execution>
-          <execution>
-            <id>test-prod</id>
-            <phase>test</phase>
-            <goals>
-              <goal>test</goal>
-            </goals>
-            <configuration>
-              <module>com.github.nmorel.gwtjackson.GwtJacksonTest</module>
-              <out>${project.build.directory}/gwt/test/prod</out>
-              <productionMode>true</productionMode>
-            </configuration>
-          </execution>
-        </executions>
       </plugin>
 
       <plugin>
@@ -133,11 +87,11 @@
   <dependencies>
     <!-- GWT dependencies -->
     <dependency>
-      <groupId>com.google.gwt</groupId>
+      <groupId>org.gwtproject</groupId>
       <artifactId>gwt-user</artifactId>
     </dependency>
     <dependency>
-      <groupId>com.google.gwt</groupId>
+      <groupId>org.gwtproject</groupId>
       <artifactId>gwt-dev</artifactId>
     </dependency>
 

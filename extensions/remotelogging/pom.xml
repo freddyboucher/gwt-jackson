@@ -24,6 +24,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <artifactId>gwt-jackson-remotelogging</artifactId>
+  <packaging>gwt-lib</packaging>
 
   <name>gwt-jackson :: Extensions :: Remote Logging</name>
   <description>Extension to support remote logging of Throwable</description>
@@ -45,57 +46,11 @@
   <build>
     <plugins>
       <plugin>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <configuration>
-          <excludes>
-            <exclude>**/client/**/*TestCase.java</exclude>
-          </excludes>
-        </configuration>
-      </plugin>
-
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
+        <groupId>net.ltgt.gwt.maven</groupId>
         <artifactId>gwt-maven-plugin</artifactId>
-        <executions>
-          <execution>
-            <id>packaging</id>
-            <goals>
-              <goal>resources</goal>
-            </goals>
-            <configuration>
-              <modules>
-                <module>com.github.nmorel.gwtjackson.remotelogging.GwtJacksonRemoteLogging</module>
-              </modules>
-            </configuration>
-          </execution>
-          <execution>
-            <id>test-dev-mode</id>
-            <phase>test</phase>
-            <goals>
-              <goal>test</goal>
-            </goals>
-            <configuration>
-              <module>com.github.nmorel.gwtjackson.remotelogging.GwtJacksonRemoteLoggingTestSuite</module>
-              <out>${project.build.directory}/gwt/test/dev</out>
-            </configuration>
-          </execution>
-          <execution>
-            <id>test-prod</id>
-            <phase>test</phase>
-            <goals>
-              <goal>test</goal>
-            </goals>
-            <configuration>
-              <module>com.github.nmorel.gwtjackson.remotelogging.GwtJacksonRemoteLoggingTestSuite</module>
-              <out>${project.build.directory}/gwt/test/prod</out>
-              <productionMode>true</productionMode>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <moduleName>com.github.nmorel.gwtjackson.remotelogging.GwtJacksonRemoteLogging</moduleName>
+        </configuration>
       </plugin>
     </plugins>
   </build>
