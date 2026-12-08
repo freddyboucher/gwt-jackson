@@ -40,6 +40,7 @@ import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.PriorityQueue;
 import java.util.Queue;
 import java.util.Set;
@@ -69,6 +70,7 @@ import com.github.nmorel.gwtjackson.client.deser.BooleanJsonDeserializer;
 import com.github.nmorel.gwtjackson.client.deser.CharacterJsonDeserializer;
 import com.github.nmorel.gwtjackson.client.deser.EnumJsonDeserializer;
 import com.github.nmorel.gwtjackson.client.deser.JavaScriptObjectJsonDeserializer;
+import com.github.nmorel.gwtjackson.client.deser.OptionalJsonDeserializer;
 import com.github.nmorel.gwtjackson.client.deser.StringJsonDeserializer;
 import com.github.nmorel.gwtjackson.client.deser.UUIDJsonDeserializer;
 import com.github.nmorel.gwtjackson.client.deser.VoidJsonDeserializer;
@@ -152,6 +154,7 @@ import com.github.nmorel.gwtjackson.client.ser.CollectionJsonSerializer;
 import com.github.nmorel.gwtjackson.client.ser.EnumJsonSerializer;
 import com.github.nmorel.gwtjackson.client.ser.IterableJsonSerializer;
 import com.github.nmorel.gwtjackson.client.ser.JavaScriptObjectJsonSerializer;
+import com.github.nmorel.gwtjackson.client.ser.OptionalJsonSerializer;
 import com.github.nmorel.gwtjackson.client.ser.StringJsonSerializer;
 import com.github.nmorel.gwtjackson.client.ser.UUIDJsonSerializer;
 import com.github.nmorel.gwtjackson.client.ser.VoidJsonSerializer;
@@ -211,6 +214,7 @@ public final class DefaultConfiguration extends AbstractConfiguration {
         type( JavaScriptObject.class ).serializer( JavaScriptObjectJsonSerializer.class )
                 .deserializer( JavaScriptObjectJsonDeserializer.class );
         type( Enum.class ).serializer( EnumJsonSerializer.class ).deserializer( EnumJsonDeserializer.class );
+        type( Optional.class ).serializer( OptionalJsonSerializer.class ).deserializer( OptionalJsonDeserializer.class );
 
         // Number mappers
         type( BigDecimal.class ).serializer( BigDecimalJsonSerializer.class ).deserializer( BigDecimalJsonDeserializer.class );
