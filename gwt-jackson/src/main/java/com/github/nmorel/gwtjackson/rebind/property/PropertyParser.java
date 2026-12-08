@@ -16,9 +16,11 @@
 
 package com.github.nmorel.gwtjackson.rebind.property;
 
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Optional;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.github.nmorel.gwtjackson.rebind.RebindConfiguration;
@@ -29,9 +31,6 @@ import com.google.gwt.core.ext.typeinfo.JClassType;
 import com.google.gwt.core.ext.typeinfo.JField;
 import com.google.gwt.core.ext.typeinfo.JMethod;
 import com.google.gwt.core.ext.typeinfo.JParameter;
-import com.google.gwt.thirdparty.guava.common.base.Optional;
-import com.google.gwt.thirdparty.guava.common.collect.ImmutableMap;
-import com.google.gwt.thirdparty.guava.common.collect.Maps;
 
 /**
  * Utility class used to parse a bean looking for all its properties
@@ -47,9 +46,9 @@ public final class PropertyParser {
      * @param configuration a {@link RebindConfiguration} object.
      * @param logger a {@link TreeLogger} object.
      * @param beanInfo a {@link BeanInfo} object.
-     * @return a {@link ImmutableMap} object.
+     * @return a {@link Map} object.
      */
-    public static ImmutableMap<String, PropertyAccessors> findPropertyAccessors( RebindConfiguration configuration,
+    public static Map<String, PropertyAccessors> findPropertyAccessors( RebindConfiguration configuration,
                                                                                  TreeLogger logger, BeanInfo beanInfo ) {
         Map<String, PropertyAccessorsBuilder> fieldsAndMethodsMap = new LinkedHashMap<>();
         parse( configuration, logger, beanInfo.getType(), fieldsAndMethodsMap, false );
@@ -73,7 +72,11 @@ public final class PropertyParser {
             }
         }
 
-        return ImmutableMap.copyOf( Maps.transformValues( propertyAccessors, propertyAccessorsBuilder -> null == propertyAccessorsBuilder ? null : propertyAccessorsBuilder.build() ) );
+        Map<String, PropertyAccessors> result = new LinkedHashMap<>();
+        for ( Entry<String, PropertyAccessorsBuilder> entry : propertyAccessors.entrySet() ) {
+            result.put( entry.getKey(), null == entry.getValue() ? null : entry.getValue().build() );
+        }
+        return Collections.unmodifiableMap( result );
     }
 
     private static void parse( RebindConfiguration configuration, TreeLogger logger, JClassType type, Map<String,

@@ -20,8 +20,11 @@ import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
@@ -56,10 +59,6 @@ import com.google.gwt.core.ext.typeinfo.JConstructor;
 import com.google.gwt.core.ext.typeinfo.JMethod;
 import com.google.gwt.core.ext.typeinfo.JParameter;
 import com.google.gwt.core.ext.typeinfo.JType;
-import com.google.gwt.thirdparty.guava.common.base.Optional;
-import com.google.gwt.thirdparty.guava.common.base.Strings;
-import com.google.gwt.thirdparty.guava.common.collect.ImmutableList;
-import com.google.gwt.thirdparty.guava.common.collect.ImmutableMap;
 
 import static com.github.nmorel.gwtjackson.rebind.CreatorUtils.findFirstEncounteredAnnotationsOnAllHierarchy;
 import static com.github.nmorel.gwtjackson.rebind.CreatorUtils.getAnnotation;
@@ -256,7 +255,7 @@ public final class BeanProcessor {
             defaultConstructor = true;
             creatorMethod = Optional.of( creatorDefaultConstructor );
         } else {
-            creatorMethod = Optional.absent();
+            creatorMethod = Optional.empty();
         }
 
         builder.setCreatorMethod( creatorMethod );
@@ -267,16 +266,16 @@ public final class BeanProcessor {
                     .get( 0 ), JsonProperty.class ) ) {
                 // delegation constructor
                 builder.setCreatorDelegation( true );
-                builder.setCreatorParameters( ImmutableMap.of( BeanJsonDeserializerCreator.DELEGATION_PARAM_NAME, creatorMethod.get()
+                builder.setCreatorParameters( Map.of( BeanJsonDeserializerCreator.DELEGATION_PARAM_NAME, creatorMethod.get()
                         .getParameters()[0] ) );
             } else {
                 // we want the property name define in the mixin and the parameter defined in the real creator method
-                ImmutableMap.Builder<String, JParameter> creatorParameters = ImmutableMap.builder();
+                Map<String, JParameter> creatorParameters = new LinkedHashMap<>();
                 for ( int i = 0; i < creatorMethod.get().getParameters().length; i++ ) {
                     creatorParameters.put( creators.get( 0 ).getParameters()[i].getAnnotation( JsonProperty.class ).value(), creators
                             .get( creators.size() - 1 ).getParameters()[i] );
                 }
-                builder.setCreatorParameters( creatorParameters.build() );
+                builder.setCreatorParameters( creatorParameters );
             }
         }
     }
@@ -293,8 +292,8 @@ public final class BeanProcessor {
 
     private static Optional<BeanIdentityInfo> processIdentity( TreeLogger logger, JacksonTypeOracle typeOracle, RebindConfiguration
             configuration, JClassType type ) throws UnableToCompleteException {
-        return processIdentity( logger, typeOracle, configuration, type, Optional.absent(), Optional
-                .absent() );
+        return processIdentity( logger, typeOracle, configuration, type, Optional.empty(), Optional
+                .empty() );
     }
 
     /**
@@ -354,12 +353,12 @@ public final class BeanProcessor {
             }
             return Optional.of( beanIdentityInfo );
         }
-        return Optional.absent();
+        return Optional.empty();
     }
 
     private static Optional<BeanTypeInfo> processType( TreeLogger logger, JacksonTypeOracle typeOracle, RebindConfiguration
             configuration, JClassType type ) throws UnableToCompleteException {
-        return processType( logger, typeOracle, configuration, type, Optional.absent(), Optional.absent() );
+        return processType( logger, typeOracle, configuration, type, Optional.empty(), Optional.empty() );
     }
 
     /**
@@ -382,7 +381,7 @@ public final class BeanProcessor {
         if ( !jsonTypeInfo.isPresent() ) {
             jsonTypeInfo = findFirstEncounteredAnnotationsOnAllHierarchy( configuration, type, JsonTypeInfo.class );
             if ( !jsonTypeInfo.isPresent() ) {
-                return Optional.absent();
+                return Optional.empty();
             }
         }
 
@@ -394,10 +393,10 @@ public final class BeanProcessor {
         Optional<JsonSubTypes> typeSubTypes = findFirstEncounteredAnnotationsOnAllHierarchy( configuration, type, JsonSubTypes.class );
 
         // TODO we could do better, we actually extract metadata twice for a lot of classes
-        ImmutableMap<JClassType, String> classToSerializationMetadata = extractMetadata( logger, configuration, type, jsonTypeInfo,
+        Map<JClassType, String> classToSerializationMetadata = extractMetadata( logger, configuration, type, jsonTypeInfo,
                 propertySubTypes, typeSubTypes, CreatorUtils
                         .filterSubtypesForSerialization( logger, configuration, type ) );
-        ImmutableMap<JClassType, String> classToDeserializationMetadata = extractMetadata( logger, configuration, type, jsonTypeInfo,
+        Map<JClassType, String> classToDeserializationMetadata = extractMetadata( logger, configuration, type, jsonTypeInfo,
                 propertySubTypes, typeSubTypes, CreatorUtils
                         .filterSubtypesForDeserialization( logger, configuration, type ) );
 
@@ -405,12 +404,12 @@ public final class BeanProcessor {
                 new BeanTypeInfo( use, include, propertyName, classToSerializationMetadata, classToDeserializationMetadata ) );
     }
 
-    private static ImmutableMap<JClassType, String> extractMetadata( TreeLogger logger, RebindConfiguration configuration, JClassType
+    private static Map<JClassType, String> extractMetadata( TreeLogger logger, RebindConfiguration configuration, JClassType
             type, Optional<JsonTypeInfo> jsonTypeInfo, Optional<JsonSubTypes> propertySubTypes, Optional<JsonSubTypes> typeSubTypes,
-                                                                     ImmutableList<JClassType> allSubtypes ) throws
+                                                                     List<JClassType> allSubtypes ) throws
             UnableToCompleteException {
 
-        ImmutableMap.Builder<JClassType, String> classToMetadata = ImmutableMap.builder();
+        Map<JClassType, String> classToMetadata = new LinkedHashMap<>();
 
         classToMetadata.put( type, extractTypeMetadata( logger, configuration, type, type, jsonTypeInfo
                 .get(), propertySubTypes, typeSubTypes, allSubtypes ) );
@@ -419,12 +418,12 @@ public final class BeanProcessor {
             classToMetadata.put( subtype, extractTypeMetadata( logger, configuration, type, subtype, jsonTypeInfo
                     .get(), propertySubTypes, typeSubTypes, allSubtypes ) );
         }
-        return classToMetadata.build();
+        return Collections.unmodifiableMap( classToMetadata );
     }
 
     private static String extractTypeMetadata( TreeLogger logger, RebindConfiguration configuration, JClassType baseType, JClassType
             subtype, JsonTypeInfo typeInfo, Optional<JsonSubTypes> propertySubTypes, Optional<JsonSubTypes> baseSubTypes,
-                                               ImmutableList<JClassType> allSubtypes ) throws UnableToCompleteException {
+                                               List<JClassType> allSubtypes ) throws UnableToCompleteException {
         switch ( typeInfo.use() ) {
             case NAME:
                 // we first look the name on JsonSubTypes annotations. Top ones override the bottom ones.
@@ -436,7 +435,7 @@ public final class BeanProcessor {
                 // we look if the name is defined on the type with JsonTypeName
                 Optional<JsonTypeName> typeName = findFirstEncounteredAnnotationsOnAllHierarchy( configuration, subtype, JsonTypeName
                         .class );
-                if ( typeName.isPresent() && !Strings.isNullOrEmpty( typeName.get().value() ) ) {
+                if ( typeName.isPresent() && null != typeName.get().value() && !typeName.get().value().isEmpty() ) {
                     return typeName.get().value();
                 }
 
@@ -462,7 +461,7 @@ public final class BeanProcessor {
         }
     }
 
-    private static String findNameOnJsonSubTypes( JClassType baseType, JClassType subtype, ImmutableList<JClassType> allSubtypes,
+    private static String findNameOnJsonSubTypes( JClassType baseType, JClassType subtype, List<JClassType> allSubtypes,
                                                   Optional<JsonSubTypes> propertySubTypes, Optional<JsonSubTypes> baseSubTypes ) {
         JsonSubTypes.Type typeFound = findTypeOnSubTypes( subtype, propertySubTypes );
         if ( null != typeFound ) {
@@ -479,7 +478,7 @@ public final class BeanProcessor {
             JClassType type = subtype;
             while ( null != type ) {
                 if ( allSubtypes.contains( type ) ) {
-                    JsonSubTypes.Type found = findTypeOnSubTypes( subtype, Optional.fromNullable( type
+                    JsonSubTypes.Type found = findTypeOnSubTypes( subtype, Optional.ofNullable( type
                             .getAnnotation( JsonSubTypes.class ) ) );
                     if ( null != found ) {
                         typeFound = found;

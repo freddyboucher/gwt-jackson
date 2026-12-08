@@ -20,10 +20,13 @@ import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Optional;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
@@ -57,11 +60,6 @@ import com.google.gwt.core.ext.typeinfo.JField;
 import com.google.gwt.core.ext.typeinfo.JMethod;
 import com.google.gwt.core.ext.typeinfo.JPrimitiveType;
 import com.google.gwt.core.ext.typeinfo.JType;
-import com.google.gwt.dev.util.collect.Lists;
-import com.google.gwt.thirdparty.guava.common.base.Function;
-import com.google.gwt.thirdparty.guava.common.base.Optional;
-import com.google.gwt.thirdparty.guava.common.collect.ImmutableMap;
-import com.google.gwt.thirdparty.guava.common.collect.Ordering;
 
 import static com.github.nmorel.gwtjackson.rebind.CreatorUtils.findFirstEncounteredAnnotationsOnAllHierarchy;
 
@@ -92,7 +90,7 @@ public final class PropertyProcessor {
             typeOracle, BeanInfo beanInfo, boolean mapperInSamePackageAsType ) throws UnableToCompleteException {
 
         // we first parse the bean to retrieve all the properties
-        ImmutableMap<String, PropertyAccessors> fieldsMap = PropertyParser.findPropertyAccessors( configuration, logger, beanInfo );
+        Map<String, PropertyAccessors> fieldsMap = PropertyParser.findPropertyAccessors( configuration, logger, beanInfo );
 
         // value, any getter and any setter properties
         PropertyInfo valuePropertyInfo = null;
@@ -152,7 +150,7 @@ public final class PropertyProcessor {
             }
         }
 
-        ImmutableMap.Builder<String, PropertyInfo> result = ImmutableMap.builder();
+        Map<String, PropertyInfo> result = new LinkedHashMap<>();
 
         // we first add the properties defined in order
         for ( String orderedProperty : beanInfo.getPropertyOrderList() ) {
@@ -169,7 +167,7 @@ public final class PropertyProcessor {
             List<Entry<String, PropertyInfo>> entries = new ArrayList<>( propertiesMap.entrySet() );
 
             // sorting entries alphabetically on their key
-            Lists.sort( entries, Ordering.natural().onResultOf( (Function<Entry<String, PropertyInfo>, String>) entry -> null == entry ? null : entry.getKey() ) );
+            entries.sort( Comparator.comparing( Entry::getKey ) );
 
             for ( Map.Entry<String, PropertyInfo> entry : entries ) {
                 result.put( entry.getKey(), entry.getValue() );
@@ -183,8 +181,8 @@ public final class PropertyProcessor {
             }
         }
 
-        return new PropertiesContainer( result.build(), Optional.fromNullable( valuePropertyInfo ), Optional
-                .fromNullable( anyGetterPropertyInfo ), Optional.fromNullable( anySetterPropertyInfo ) );
+        return new PropertiesContainer( Collections.unmodifiableMap( result ), Optional.ofNullable( valuePropertyInfo ), Optional
+                .ofNullable( anyGetterPropertyInfo ), Optional.ofNullable( anySetterPropertyInfo ) );
     }
 
     private static Optional<PropertyInfo> processProperty( RebindConfiguration configuration, TreeLogger logger, JacksonTypeOracle
@@ -196,7 +194,7 @@ public final class PropertyProcessor {
 
         if ( !getterAutoDetected && !setterAutoDetected && !fieldAutoDetected && !propertyAccessors.getParameter().isPresent() ) {
             // none of the field have been auto-detected, we ignore the field
-            return Optional.absent();
+            return Optional.empty();
         }
 
         String propertyName = propertyAccessors.getPropertyName();
@@ -213,11 +211,11 @@ public final class PropertyProcessor {
         builder.setRequired( jsonProperty.isPresent() && jsonProperty.get().required() );
 
         Optional<JsonManagedReference> jsonManagedReference = propertyAccessors.getAnnotation( JsonManagedReference.class );
-        builder.setManagedReference( Optional.fromNullable( jsonManagedReference.isPresent() ? jsonManagedReference.get()
+        builder.setManagedReference( Optional.ofNullable( jsonManagedReference.isPresent() ? jsonManagedReference.get()
                 .value() : null ) );
 
         Optional<JsonBackReference> jsonBackReference = propertyAccessors.getAnnotation( JsonBackReference.class );
-        builder.setBackReference( Optional.fromNullable( jsonBackReference.isPresent() ? jsonBackReference.get().value() : null ) );
+        builder.setBackReference( Optional.ofNullable( jsonBackReference.isPresent() ? jsonBackReference.get().value() : null ) );
 
         if ( !builder.getBackReference().isPresent() ) {
             determineGetter( propertyAccessors, samePackage, getterAutoDetected, fieldAutoDetected, builder );
@@ -508,7 +506,7 @@ public final class PropertyProcessor {
 
         JClassType classType = type.isClassOrInterface();
         if ( null == classType ) {
-            return Optional.absent();
+            return Optional.empty();
         } else if ( typeOracle.isIterable( classType ) ) {
             if ( (null == classType.isParameterized() || classType.isParameterized().getTypeArgs().length != 1) && (null == classType
                     .isGenericType() || classType.isGenericType().getTypeParameters().length != 1) ) {

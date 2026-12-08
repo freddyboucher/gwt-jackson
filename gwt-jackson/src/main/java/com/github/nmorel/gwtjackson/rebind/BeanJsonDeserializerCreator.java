@@ -26,6 +26,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Optional;
 import java.util.Set;
 
 import com.github.nmorel.gwtjackson.client.JsonDeserializationContext;
@@ -65,12 +66,6 @@ import com.google.gwt.core.ext.typeinfo.JAbstractMethod;
 import com.google.gwt.core.ext.typeinfo.JClassType;
 import com.google.gwt.core.ext.typeinfo.JParameter;
 import com.google.gwt.core.ext.typeinfo.JType;
-import com.google.gwt.thirdparty.guava.common.base.Function;
-import com.google.gwt.thirdparty.guava.common.base.Joiner;
-import com.google.gwt.thirdparty.guava.common.base.Optional;
-import com.google.gwt.thirdparty.guava.common.collect.Collections2;
-import com.google.gwt.thirdparty.guava.common.collect.ImmutableList;
-import com.google.gwt.thirdparty.guava.common.collect.ImmutableMap;
 import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.CodeBlock;
 import com.squareup.javapoet.MethodSpec;
@@ -148,7 +143,7 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
             typeBuilder.addMethod( buildInitTypeInfoMethod( beanInfo.getTypeInfo().get() ) );
         }
 
-        ImmutableList<JClassType> subtypes = filterSubtypes();
+        List<JClassType> subtypes = filterSubtypes();
         if ( !subtypes.isEmpty() ) {
             typeBuilder.addMethod( buildInitMapSubtypeClassToDeserializerMethod( subtypes ) );
         }
@@ -295,13 +290,13 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
     private void buildNewInstanceMethodForConstructorOrFactoryMethod( MethodSpec.Builder newInstanceMethodBuilder,
                                                                       MethodSpec createMethod ) {
         // we don't use directly the property name to name our variable in case it contains invalid character
-        ImmutableMap.Builder<String, String> propertyNameToVariableBuilder = ImmutableMap.builder();
+        Map<String, String> propertyNameToVariable = new LinkedHashMap<>();
 
         List<String> requiredProperties = new ArrayList<>();
         int propertyIndex = 0;
         for ( String name : beanInfo.getCreatorParameters().keySet() ) {
             String variableName = String.format( INSTANCE_BUILDER_VARIABLE_FORMAT, propertyIndex++ );
-            propertyNameToVariableBuilder.put( name, variableName );
+            propertyNameToVariable.put( name, variableName );
             PropertyInfo propertyInfo = properties.get( name );
 
             newInstanceMethodBuilder.addCode( "$T $L = $L; // property '$L'\n",
@@ -312,13 +307,19 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
             }
         }
         newInstanceMethodBuilder.addCode( "\n" );
-        ImmutableMap<String, String> propertyNameToVariable = propertyNameToVariableBuilder.build();
 
         newInstanceMethodBuilder.addStatement( "int nbParamToFind = $L", beanInfo.getCreatorParameters().size() );
 
         if ( !requiredProperties.isEmpty() ) {
+            StringBuilder requiredPropertiesFormat = new StringBuilder();
+            for ( int i = 0; i < requiredProperties.size(); i++ ) {
+                if ( i > 0 ) {
+                    requiredPropertiesFormat.append( ", " );
+                }
+                requiredPropertiesFormat.append( "$S" );
+            }
             CodeBlock code = CodeBlock.builder()
-                    .add( Joiner.on( ", " ).join( Collections2.transform( requiredProperties, (Function<String, Object>) s -> "$S" ) ), requiredProperties.toArray() ).build();
+                    .add( requiredPropertiesFormat.toString(), requiredProperties.toArray() ).build();
 
             newInstanceMethodBuilder.addStatement( "$T requiredProperties = new $T($T.asList($L))",
                     ParameterizedTypeName.get( Set.class, String.class ),
@@ -418,7 +419,7 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
         newInstanceMethodBuilder.addStatement( "return new $T($N($L), bufferedProperties)",
                 parameterizedName( Instance.class, beanInfo.getType() ),
                 createMethod,
-                Joiner.on( ", " ).join( propertyNameToVariable.values() ) );
+                String.join( ", ", propertyNameToVariable.values() ) );
     }
 
     /**
@@ -551,7 +552,7 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
         } catch ( UnsupportedTypeException e ) {
             logger.log( Type.WARN, "Method '" + fieldAccessor.getMethod().get()
                     .getName() + "' annotated with @JsonAnySetter has an unsupported type" );
-            return Optional.absent();
+            return Optional.empty();
         }
 
         return Optional.of( MethodSpec.methodBuilder( "initAnySetterDeserializer" )
@@ -670,7 +671,7 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
                 && !property.getIdentityInfo().isPresent()
                 && !property.getTypeInfo().isPresent() ) {
             // none of the parameter are set so we don't generate the method
-            return Optional.absent();
+            return Optional.empty();
         }
 
         JClassType annotatedType = findFirstTypeToApplyPropertyAnnotation( deserializerType );
@@ -841,7 +842,7 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
                 .build();
     }
 
-    private MethodSpec buildInitMapSubtypeClassToDeserializerMethod( ImmutableList<JClassType> subtypes )
+    private MethodSpec buildInitMapSubtypeClassToDeserializerMethod( List<JClassType> subtypes )
             throws UnableToCompleteException {
 
         Class[] mapTypes = new Class[]{Class.class, SubtypeDeserializer.class};

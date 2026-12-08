@@ -17,7 +17,9 @@
 package com.github.nmorel.gwtjackson.rebind.property;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.github.nmorel.gwtjackson.rebind.CreatorUtils;
@@ -25,9 +27,6 @@ import com.google.gwt.core.ext.typeinfo.HasAnnotations;
 import com.google.gwt.core.ext.typeinfo.JField;
 import com.google.gwt.core.ext.typeinfo.JMethod;
 import com.google.gwt.core.ext.typeinfo.JParameter;
-import com.google.gwt.thirdparty.guava.common.base.Optional;
-import com.google.gwt.thirdparty.guava.common.base.Strings;
-import com.google.gwt.thirdparty.guava.common.collect.ImmutableList;
 
 /**
  * Used to aggregate field, getter method and setter method of the same field
@@ -40,19 +39,19 @@ final class PropertyAccessorsBuilder {
 
     private String propertyName;
 
-    private Optional<JField> field = Optional.absent();
+    private Optional<JField> field = Optional.empty();
 
     private List<JField> fields = new ArrayList<>();
 
-    private Optional<JMethod> getter = Optional.absent();
+    private Optional<JMethod> getter = Optional.empty();
 
     private List<JMethod> getters = new ArrayList<>();
 
-    private Optional<JMethod> setter = Optional.absent();
+    private Optional<JMethod> setter = Optional.empty();
 
     private List<JMethod> setters = new ArrayList<>();
 
-    private Optional<JParameter> parameter = Optional.absent();
+    private Optional<JParameter> parameter = Optional.empty();
 
     private List<HasAnnotations> accessors = new ArrayList<>();
 
@@ -66,7 +65,7 @@ final class PropertyAccessorsBuilder {
 
     String computePropertyName() {
         Optional<JsonProperty> jsonProperty = CreatorUtils.getAnnotation( JsonProperty.class, accessors );
-        if ( jsonProperty.isPresent() && !Strings.isNullOrEmpty( jsonProperty.get().value() ) && !JsonProperty.USE_DEFAULT_NAME
+        if ( jsonProperty.isPresent() && null != jsonProperty.get().value() && !jsonProperty.get().value().isEmpty() && !JsonProperty.USE_DEFAULT_NAME
                 .equals( jsonProperty.get().value() ) ) {
             propertyName = jsonProperty.get().value();
         } else {
@@ -112,7 +111,8 @@ final class PropertyAccessorsBuilder {
     }
 
     PropertyAccessors build() {
-        return new PropertyAccessors( propertyName, field, getter, setter, parameter, ImmutableList.copyOf( fields ),
-                ImmutableList.copyOf( getters ), ImmutableList.copyOf( setters ), ImmutableList.copyOf( accessors ) );
+        return new PropertyAccessors( propertyName, field, getter, setter, parameter, Collections.unmodifiableList( new ArrayList<>( fields ) ),
+                Collections.unmodifiableList( new ArrayList<>( getters ) ), Collections.unmodifiableList( new ArrayList<>( setters ) ),
+                Collections.unmodifiableList( new ArrayList<>( accessors ) ) );
     }
 }

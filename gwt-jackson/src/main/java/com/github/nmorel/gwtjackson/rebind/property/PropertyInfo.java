@@ -18,10 +18,11 @@ package com.github.nmorel.gwtjackson.rebind.property;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import java.util.Optional;
+
 import com.github.nmorel.gwtjackson.rebind.bean.BeanIdentityInfo;
 import com.github.nmorel.gwtjackson.rebind.bean.BeanTypeInfo;
 import com.google.gwt.core.ext.typeinfo.JType;
-import com.google.gwt.thirdparty.guava.common.base.Optional;
 
 /**
  * <p>PropertyInfo class.</p>

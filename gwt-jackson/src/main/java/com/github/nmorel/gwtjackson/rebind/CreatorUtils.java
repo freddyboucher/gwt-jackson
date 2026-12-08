@@ -20,9 +20,11 @@ import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Optional;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreType;
 import com.github.nmorel.gwtjackson.client.stream.impl.DefaultJsonWriter;
@@ -32,8 +34,6 @@ import com.google.gwt.core.ext.typeinfo.HasAnnotations;
 import com.google.gwt.core.ext.typeinfo.JClassType;
 import com.google.gwt.core.ext.typeinfo.JPrimitiveType;
 import com.google.gwt.core.ext.typeinfo.JType;
-import com.google.gwt.thirdparty.guava.common.base.Optional;
-import com.google.gwt.thirdparty.guava.common.collect.ImmutableList;
 
 /**
  * <p>CreatorUtils class.</p>
@@ -54,7 +54,7 @@ public final class CreatorUtils {
      */
     public static <T extends Annotation> Optional<T> findFirstEncounteredAnnotationsOnAllHierarchy( RebindConfiguration configuration,
                                                                                                     JClassType type, Class<T> annotation ) {
-        return findFirstEncounteredAnnotationsOnAllHierarchy( configuration, type, annotation, Optional.absent() );
+        return findFirstEncounteredAnnotationsOnAllHierarchy( configuration, type, annotation, Optional.empty() );
     }
 
     /**
@@ -92,7 +92,7 @@ public final class CreatorUtils {
                 currentType = null;
             }
         }
-        return Optional.absent();
+        return Optional.empty();
     }
 
     /**
@@ -127,7 +127,7 @@ public final class CreatorUtils {
             Class clazz = Class.forName( annotation );
             return getAnnotation( clazz, hasAnnotationsList );
         } catch ( ClassNotFoundException e ) {
-            return Optional.absent();
+            return Optional.empty();
         }
     }
 
@@ -146,7 +146,7 @@ public final class CreatorUtils {
                 return Optional.of( accessor.getAnnotation( annotation ) );
             }
         }
-        return Optional.absent();
+        return Optional.empty();
     }
 
     /**
@@ -205,13 +205,13 @@ public final class CreatorUtils {
      * @param logger a {@link TreeLogger} object.
      * @param configuration a {@link RebindConfiguration} object.
      * @param type a {@link JClassType} object.
-     * @return a {@link ImmutableList} object.
+     * @return a {@link List} object.
      */
-    public static ImmutableList<JClassType> filterSubtypesForSerialization( TreeLogger logger, RebindConfiguration configuration,
+    public static List<JClassType> filterSubtypesForSerialization( TreeLogger logger, RebindConfiguration configuration,
                                                                             JClassType type ) {
         boolean filterOnlySupportedType = isObjectOrSerializable( type );
 
-        ImmutableList.Builder<JClassType> builder = ImmutableList.builder();
+        List<JClassType> builder = new ArrayList<>();
         if ( type.getSubtypes().length > 0 ) {
             for ( JClassType subtype : type.getSubtypes() ) {
                 if ( null == subtype.isAnnotation()
@@ -222,7 +222,7 @@ public final class CreatorUtils {
                 }
             }
         }
-        return builder.build();
+        return Collections.unmodifiableList( builder );
     }
 
     /**
@@ -231,13 +231,13 @@ public final class CreatorUtils {
      * @param logger a {@link TreeLogger} object.
      * @param configuration a {@link RebindConfiguration} object.
      * @param type a {@link JClassType} object.
-     * @return a {@link ImmutableList} object.
+     * @return a {@link List} object.
      */
-    public static ImmutableList<JClassType> filterSubtypesForDeserialization( TreeLogger logger, RebindConfiguration configuration,
+    public static List<JClassType> filterSubtypesForDeserialization( TreeLogger logger, RebindConfiguration configuration,
                                                                               JClassType type ) {
         boolean filterOnlySupportedType = isObjectOrSerializable( type );
 
-        ImmutableList.Builder<JClassType> builder = ImmutableList.builder();
+        List<JClassType> builder = new ArrayList<>();
         if ( type.getSubtypes().length > 0 ) {
             for ( JClassType subtype : type.getSubtypes() ) {
                 if ( (null == subtype.isInterface() && !subtype.isAbstract() && (!subtype.isMemberType() || subtype.isStatic()))
@@ -253,7 +253,7 @@ public final class CreatorUtils {
                 }
             }
         }
-        return builder.build();
+        return Collections.unmodifiableList( builder );
     }
 
     /**
