@@ -1,13 +1,10 @@
-gwt-jackson [![Build Status](https://travis-ci.org/nmorel/gwt-jackson.svg?branch=master)](https://travis-ci.org/nmorel/gwt-jackson)
-=====
 gwt-jackson is a JSON parser for [GWT](http://www.gwtproject.org/). It uses [Jackson 2.x annotations](https://github.com/FasterXML/jackson-annotations) to customize the serialization/deserialization process.
 
-Most of the [Jackson 2.x annotations](https://github.com/FasterXML/jackson-annotations) are supported. You can find an up-to-date list [here](https://github.com/nmorel/gwt-jackson/wiki/Jackson-annotations-support).
+Most of the [Jackson 2.x annotations](https://github.com/FasterXML/jackson-annotations) are supported. You can find an up-to-date list [here](#jackson-annotations-support).
 You can also find a lot of use cases in the [tests](gwt-jackson/src/test/java/com/github/nmorel/gwtjackson).
 
 Jackson 1.x annotations (`org.codehaus.jackson.*`) are not supported.
 
-Check the [wiki](https://github.com/nmorel/gwt-jackson/wiki) for more informations.
 
 Quick start
 -------------
@@ -105,38 +102,48 @@ With Maven
 <dependency>
   <groupId>com.github.nmorel.gwtjackson</groupId>
   <artifactId>gwt-jackson</artifactId>
-  <version>0.15.4</version>
+  <version>0.16.0-SNAPSHOT</version>
   <scope>provided</scope>
 </dependency>
 ```
 
-You can also get maven snapshots using the following repository :
-
-```xml
-<repository>
-  <id>oss-sonatype-snapshots</id>
-  <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-  <snapshots>
-    <enabled>true</enabled>
-  </snapshots>
-</repository>
-```
-
-Without Maven
--------------
-In addition of gwt-jackson jar you can find [here](https://github.com/nmorel/gwt-jackson/releases), you also need
-- [jackson-annotations-2.7.2.jar](http://search.maven.org/remotecontent?filepath=com/fasterxml/jackson/core/jackson-annotations/2.7.2/jackson-annotations-2.7.2.jar)
-- [jackson-annotations-2.7.2-sources.jar](http://search.maven.org/remotecontent?filepath=com/fasterxml/jackson/core/jackson-annotations/2.7.2/jackson-annotations-2.7.2-sources.jar) for the GWT compilation only
-- [javapoet-1.0.0.jar](http://search.maven.org/remotecontent?filepath=com/squareup/javapoet/1.0.0/javapoet-1.0.0.jar) for the GWT compilation only
 
 Server communication
 -------------
 If you need to communicate with your server using REST/Json payload, you can check these framework which integrates gwt-jackson :
-- [GWTP Rest Dispatch](http://dev.arcbees.com/gwtp/communication/index.html). Check the [example](https://github.com/nmorel/gwt-jackson/tree/master/examples/gwtp).
-- [RestyGWT](http://resty-gwt.github.io/). Check the [example](https://github.com/nmorel/gwt-jackson/tree/master/examples/restygwt).
-- [Requestor](http://reinert.io/requestor/latest/). Check the [example](https://github.com/nmorel/gwt-jackson/tree/master/examples/requestor).
-- [gwt-jackson-rest](https://github.com/nmorel/gwt-jackson-rest). Check the [example](https://github.com/nmorel/gwt-jackson-rest/tree/master/examples/simple).
-- [GWT RequestBuilder](http://www.gwtproject.org/javadoc/latest/com/google/gwt/http/client/RequestBuilder.html). Check the [example](https://github.com/nmorel/gwt-jackson/tree/master/examples/hello).
+
+- [RestyGWT](http://resty-gwt.github.io/). Check the [example](examples/restygwt).
+- [GWT RequestBuilder](http://www.gwtproject.org/javadoc/latest/com/google/gwt/http/client/RequestBuilder.html). Check
+  the [example](examples/hello).
+
+Jackson annotations support
+-------------
+
+Some annotations from [jackson-databind](https://github.com/FasterXML/jackson-databind) are also supported, but this dependency is not included by default and must be added to your classpath.
+
+### jackson-annotations
+
+- `@JsonAutoDetect`
+- `@JsonIgnore`
+- `@JsonIgnoreProperties`
+- `@JsonIgnoreType`
+- `@JsonPropertyOrder`
+- `@JsonProperty`
+- `@JsonManagedReference` and `@JsonBackReference`
+- `@JsonTypeInfo`, `@JsonSubTypes` and `@JsonTypeName` *(partial support: of `JsonTypeInfo.As`, only `PROPERTY`, `WRAPPER_OBJECT` and `WRAPPER_ARRAY` are supported, not `EXTERNAL_PROPERTY`, `EXISTING_PROPERTY` or `NOTHING`; of `JsonTypeInfo.Id`, only `CLASS`, `MINIMAL_CLASS` and `NAME` are supported, not `NONE`, `CUSTOM`, `DEDUCTION` or `SIMPLE_NAME`)*
+- `@JsonCreator`
+- `@JsonIdentityInfo` and `@JsonIdentityReference`
+- `@JsonFormat` *(partial support: only supported on date types, and only the `shape`, `pattern` and `timezone` properties; `timezone` is limited to offsets or `Z`)*
+- `@JsonValue`
+- `@JsonAnyGetter` and `@JsonAnySetter`
+- `@JsonUnwrapped` *(partial support: only supported for serialization)*
+- `@JsonInclude`
+- `@JsonRawValue`
+- `@JsonRootName`
+
+### jackson-databind
+
+- `@JsonDeserialize` *(partial support: the `as`, `keyAs` and `contentAs` attributes are supported on properties only, not on classes or constructor parameters; the `builder` attribute is also supported for Builder-pattern deserialization, but the builder's setter methods must be explicitly annotated with `@JsonProperty` and its build method must be named `build()` — `@JsonPOJOBuilder` naming-convention customization is not supported)*
 
 Copyright and license
 -------------
