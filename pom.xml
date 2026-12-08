@@ -18,12 +18,6 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <parent>
-    <groupId>org.sonatype.oss</groupId>
-    <artifactId>oss-parent</artifactId>
-    <version>7</version>
-  </parent>
-
   <groupId>com.github.nmorel.gwtjackson</groupId>
   <artifactId>gwt-jackson-parent</artifactId>
   <version>0.16.0-SNAPSHOT</version>
@@ -37,7 +31,6 @@
 
   <name>gwt-jackson :: Parent</name>
   <description>gwt-jackson is a GWT JSON serializer/deserializer mechanism based on Jackson annotations</description>
-  <url>https://github.com/nmorel/gwt-jackson</url>
 
   <licenses>
     <license>
@@ -47,30 +40,6 @@
     </license>
   </licenses>
 
-  <scm>
-    <connection>scm:git:https://github.com/nmorel/gwt-jackson.git</connection>
-    <developerConnection>scm:git:https://github.com/nmorel/gwt-jackson.git</developerConnection>
-    <url>https://github.com/nmorel/gwt-jackson</url>
-    <tag>HEAD</tag>
-  </scm>
-
-  <developers>
-    <developer>
-      <id>nmr.morel</id>
-      <name>Nicolas Morel</name>
-      <email>nmr.morel@gmail.com</email>
-      <roles>
-        <role>developer</role>
-      </roles>
-      <timezone>+1</timezone>
-    </developer>
-  </developers>
-
-  <issueManagement>
-    <system>GitHub</system>
-    <url>https://github.com/nmorel/gwt-jackson/issues</url>
-  </issueManagement>
-
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
@@ -79,21 +48,15 @@
     <maven.compiler.target>11</maven.compiler.target>
 
     <!-- Plugins version -->
-    <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
-    <maven-site-plugin.version>3.3</maven-site-plugin.version>
-    <maven-resources-plugin.version>2.6</maven-resources-plugin.version>
     <maven-surefire-plugin.version>2.17</maven-surefire-plugin.version>
-    <maven-deploy-plugin.version>2.8.1</maven-deploy-plugin.version>
-    <maven-jar-plugin.version>2.4</maven-jar-plugin.version>
-    <maven-javadoc-plugin.version>2.10.4</maven-javadoc-plugin.version>
     <gwt-maven-plugin.version>1.3.0</gwt-maven-plugin.version>
 
     <!-- Dependencies version -->
     <gwt.version>2.13.1</gwt.version>
     <jackson.version>2.23.0</jackson.version>
     <jackson-annotations.version>2.23</jackson-annotations.version>
-    <javapoet.version>1.0.0</javapoet.version>
-    <junit.version>4.12</junit.version>
+    <javapoet.version>1.13.0</javapoet.version>
+    <junit.version>4.13.2</junit.version>
   </properties>
 
   <dependencyManagement>
@@ -151,42 +114,12 @@
     <pluginManagement>
       <plugins>
         <plugin>
-          <artifactId>maven-compiler-plugin</artifactId>
-          <version>${maven-compiler-plugin.version}</version>
-        </plugin>
-
-        <plugin>
-          <artifactId>maven-resources-plugin</artifactId>
-          <version>${maven-resources-plugin.version}</version>
-        </plugin>
-
-        <plugin>
-          <artifactId>maven-site-plugin</artifactId>
-          <version>${maven-site-plugin.version}</version>
-        </plugin>
-
-        <plugin>
           <artifactId>maven-surefire-plugin</artifactId>
           <version>${maven-surefire-plugin.version}</version>
           <configuration>
             <!--Only required due to a GWT DateTimeFormat issue see https://github.com/gwtproject/gwt/issues/8259-->
             <argLine>-Duser.timezone=UTC</argLine>
           </configuration>
-        </plugin>
-
-        <plugin>
-          <artifactId>maven-deploy-plugin</artifactId>
-          <version>${maven-deploy-plugin.version}</version>
-        </plugin>
-
-        <plugin>
-          <artifactId>maven-jar-plugin</artifactId>
-          <version>${maven-jar-plugin.version}</version>
-        </plugin>
-
-        <plugin>
-          <artifactId>maven-javadoc-plugin</artifactId>
-          <version>${maven-javadoc-plugin.version}</version>
         </plugin>
 
         <plugin>
@@ -204,20 +137,6 @@
         </plugin>
       </plugins>
     </pluginManagement>
-
-    <plugins>
-      <plugin>
-        <artifactId>maven-javadoc-plugin</artifactId>
-        <executions>
-          <execution>
-            <phase>prepare-package</phase>
-            <goals>
-              <goal>javadoc</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
-    </plugins>
   </build>
 
 </project>

@@ -29,7 +29,6 @@
 
   <name>gwt-jackson :: API</name>
   <description>gwt-jackson is a GWT JSON serializer/deserializer mechanism based on Jackson annotations</description>
-  <url>https://github.com/nmorel/gwt-jackson</url>
 
   <build>
 
