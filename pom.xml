@@ -90,7 +90,8 @@
 
     <!-- Dependencies version -->
     <gwt.version>2.13.1</gwt.version>
-    <jackson.version>2.10.1</jackson.version>
+    <jackson.version>2.23.0</jackson.version>
+    <jackson-annotations.version>2.23</jackson-annotations.version>
     <javapoet.version>1.0.0</javapoet.version>
     <junit.version>4.12</junit.version>
   </properties>
@@ -115,12 +116,12 @@
       <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-annotations</artifactId>
-        <version>${jackson.version}</version>
+        <version>${jackson-annotations.version}</version>
       </dependency>
       <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-annotations</artifactId>
-        <version>${jackson.version}</version>
+        <version>${jackson-annotations.version}</version>
         <classifier>sources</classifier>
       </dependency>
       <dependency>
