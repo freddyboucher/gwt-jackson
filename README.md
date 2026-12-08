@@ -5,6 +5,24 @@ You can also find a lot of use cases in the [tests](gwt-jackson/src/test/java/co
 
 Jackson 1.x annotations (`org.codehaus.jackson.*`) are not supported.
 
+This is a fork
+-------------
+This is a fork of [nmorel/gwt-jackson](https://github.com/nmorel/gwt-jackson), maintained here and published to Maven Central under the `io.github.freddyboucher` namespace (see the release notes below and `RELEASING.md`). The source still identifies internally as `com.github.nmorel.gwtjackson`.
+
+Release notes
+-------------
+
+### 0.16.0 - Released on 10 December 2026 [![Maven Central: gwt-jackson](https://img.shields.io/badge/gwt--jackson-0.16.0-blue)](https://central.sonatype.com/artifact/io.github.freddyboucher/gwt-jackson/0.16.0) [![Maven Central: gwt-jackson-guava](https://img.shields.io/badge/gwt--jackson--guava-0.16.0-blue)](https://central.sonatype.com/artifact/io.github.freddyboucher/gwt-jackson-guava/0.16.0) [![Maven Central: gwt-jackson-objectify](https://img.shields.io/badge/gwt--jackson--objectify-0.16.0-blue)](https://central.sonatype.com/artifact/io.github.freddyboucher/gwt-jackson-objectify/0.16.0) [![Maven Central: gwt-jackson-remotelogging](https://img.shields.io/badge/gwt--jackson--remotelogging-0.16.0-blue)](https://central.sonatype.com/artifact/io.github.freddyboucher/gwt-jackson-remotelogging/0.16.0)
+- Migrated the build from the abandoned `org.codehaus.mojo:gwt-maven-plugin` to the actively maintained `net.ltgt.gwt.maven:gwt-maven-plugin`
+- GWT upgraded to 2.13.1 (artifacts moved from `com.google.gwt` to `org.gwtproject`) and the build to Java 11
+- Added support for `java.util.Optional` (alongside the existing Guava `Optional` extension)
+- Updated Jackson to 2.23.0 (2.23 for `jackson-annotations`)
+- Updated javapoet, junit, RestyGWT and `javax.ws.rs-api` to their latest stable versions
+- Migrated the `rebind` code generator off GWT's internal Guava bundle (`com.google.gwt.thirdparty.guava`) onto plain `java.util` equivalents
+- Added super-source overrides for `JsonIncludeProperties` and `SimpleObjectIdResolver` so consumers that unconditionally inherit `GwtJackson` no longer hit GWT's missing `String.format` emulation
+- Replaced the external wiki annotation-support link with the up-to-date [Jackson annotations support](#jackson-annotations-support) section below
+- Removed unused release/CI boilerplate (Sonatype oss-parent metadata, Travis CI config) and the benchmark, gwtp, profiling and requestor example modules
+
 
 Quick start
 -------------
@@ -100,12 +118,14 @@ With Maven
 
 ```xml
 <dependency>
-  <groupId>com.github.nmorel.gwtjackson</groupId>
+  <groupId>io.github.freddyboucher</groupId>
   <artifactId>gwt-jackson</artifactId>
-  <version>0.16.0-SNAPSHOT</version>
+  <version>VERSION</version>
   <scope>provided</scope>
 </dependency>
 ```
+
+(Starting with release 0.16.0; this fork's source still identifies as `com.github.nmorel.gwtjackson` internally, but Maven Central artifacts are published under `io.github.freddyboucher`. See `RELEASING.md`.)
 
 
 Server communication

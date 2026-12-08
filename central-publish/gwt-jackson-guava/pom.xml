@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Republishes the gwt-jackson-guava jar, already built from
+  ../../extensions/guava (groupId com.github.nmorel.gwtjackson, never
+  changed there), to Maven Central under the io.github.freddyboucher
+  namespace instead. See ../gwt-jackson/pom.xml and ../../RELEASING.md for
+  how this works.
+
+  Before use, update UPSTREAM_VERSION below and <version> to match the real
+  release being published, and build the real jar first:
+
+    mvn -pl extensions/guava -am clean package source:jar-no-fork javadoc:jar \
+      -Dmaven.javadoc.failOnError=false -Ddoclint=none -DskipTests
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.freddyboucher</groupId>
+  <artifactId>gwt-jackson-guava</artifactId>
+  <version>0.16.0</version>
+  <packaging>jar</packaging>
+
+  <name>gwt-jackson :: Extensions :: Guava</name>
+  <description>Extension to support Guava types like Optional or ImmutableSet</description>
+  <url>https://github.com/freddyboucher/gwt-jackson</url>
+
+  <licenses>
+    <license>
+      <name>The Apache Software License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <id>freddyboucher</id>
+      <name>Freddy Boucher</name>
+      <url>https://github.com/freddyboucher</url>
+    </developer>
+  </developers>
+
+  <scm>
+    <connection>scm:git:https://github.com/freddyboucher/gwt-jackson.git</connection>
+    <developerConnection>scm:git:https://github.com/freddyboucher/gwt-jackson.git</developerConnection>
+    <url>https://github.com/freddyboucher/gwt-jackson</url>
+    <tag>0.16.0</tag>
+  </scm>
+
+  <properties>
+    <!-- Version actually built under ../../extensions/guava (com.github.nmorel.gwtjackson),
+         whose output jars this project republishes. Update together with
+         <version> above when publishing a different release. -->
+    <upstream.version>0.16.0</upstream.version>
+    <upstream.dir>${project.basedir}/../../extensions/guava/target</upstream.dir>
+  </properties>
+
+  <!-- Mirrors gwt-jackson-guava's real non-test dependencies. Depends on
+       the republished io.github.freddyboucher:gwt-jackson (this file's
+       sibling), since com.github.nmorel.gwtjackson:gwt-jackson is never
+       published. Kept "provided", matching the real extensions/pom.xml,
+       since consumers of this extension already depend on gwt-jackson
+       directly. -->
+  <dependencies>
+    <dependency>
+      <groupId>io.github.freddyboucher</groupId>
+      <artifactId>gwt-jackson</artifactId>
+      <version>${project.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.gwtproject</groupId>
+      <artifactId>gwt-user</artifactId>
+      <version>2.13.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.gwtproject</groupId>
+      <artifactId>gwt-dev</artifactId>
+      <version>2.13.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.google.guava</groupId>
+      <artifactId>guava-gwt</artifactId>
+      <version>33.8.0-jre</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- This project has no sources of its own: unpack the already-built
+           upstream jar's classes into target/classes before the package
+           phase, so the normal maven-jar-plugin default-jar execution
+           re-zips that exact content as this project's main artifact
+           (avoids any "attached artifact collides with main artifact"
+           issue - build-helper-maven-plugin can't attach a second,
+           classifier-less jar). -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <id>unpack-upstream-jar</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <mkdir dir="${project.build.outputDirectory}"/>
+                <unzip src="${upstream.dir}/gwt-jackson-guava-${upstream.version}.jar"
+                    dest="${project.build.outputDirectory}"/>
+                <!-- Copied into this project's own target/ (not attached
+                     straight from upstream.dir) so maven-gpg-plugin, which
+                     computes .asc output paths relative to this project's
+                     build directory, can sign them correctly. -->
+                <copy file="${upstream.dir}/gwt-jackson-guava-${upstream.version}-sources.jar"
+                    tofile="${project.build.directory}/gwt-jackson-guava-${project.version}-sources.jar"/>
+                <copy file="${upstream.dir}/gwt-jackson-guava-${upstream.version}-javadoc.jar"
+                    tofile="${project.build.directory}/gwt-jackson-guava-${project.version}-javadoc.jar"/>
+              </target>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.6.0</version>
+        <executions>
+          <execution>
+            <id>attach-prebuilt-sources-and-javadoc</id>
+            <phase>package</phase>
+            <goals>
+              <goal>attach-artifact</goal>
+            </goals>
+            <configuration>
+              <artifacts>
+                <artifact>
+                  <file>${project.build.directory}/gwt-jackson-guava-${project.version}-sources.jar</file>
+                  <type>jar</type>
+                  <classifier>sources</classifier>
+                </artifact>
+                <artifact>
+                  <file>${project.build.directory}/gwt-jackson-guava-${project.version}-javadoc.jar</file>
+                  <type>jar</type>
+                  <classifier>javadoc</classifier>
+                </artifact>
+              </artifacts>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.7</version>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.12.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>
