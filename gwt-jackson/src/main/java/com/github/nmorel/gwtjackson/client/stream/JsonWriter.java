@@ -139,7 +139,7 @@ public interface JsonWriter {
     /**
      * <p>cancelName</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.stream.JsonWriter} object.
+     * @return a {@link JsonWriter} object.
      */
     JsonWriter cancelName();
 

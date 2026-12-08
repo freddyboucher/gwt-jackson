@@ -30,7 +30,7 @@ public class InheritanceGwtTest extends GwtJacksonTestCase {
 
     public interface InheritanceMapper extends ObjectMapper<ChildBean>, ObjectMapperTester<ChildBean> {
 
-        static InheritanceMapper INSTANCE = GWT.create( InheritanceMapper.class );
+        InheritanceMapper INSTANCE = GWT.create( InheritanceMapper.class );
     }
 
     private InheritanceTester tester = InheritanceTester.INSTANCE;

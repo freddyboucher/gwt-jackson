@@ -24,7 +24,7 @@ import com.github.nmorel.gwtjackson.client.ser.BaseDateJsonSerializer.SqlDateJso
 /**
  * @author Nicolas Morel
  */
-public class SqlDateJsonSerializerTest extends AbstractJsonSerializerTest<java.sql.Date> {
+public class SqlDateJsonSerializerTest extends AbstractJsonSerializerTest<Date> {
 
     @Override
     protected SqlDateJsonSerializer createSerializer() {

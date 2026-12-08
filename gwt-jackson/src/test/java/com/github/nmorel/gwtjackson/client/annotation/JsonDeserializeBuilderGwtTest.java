@@ -31,7 +31,7 @@ public class JsonDeserializeBuilderGwtTest extends GwtJacksonTestCase {
     public interface AnimalMapper extends ObjectReader<Animal>,
             ObjectReaderTester<Animal> {
 
-        static AnimalMapper INSTANCE = GWT.create( AnimalMapper.class );
+        AnimalMapper INSTANCE = GWT.create( AnimalMapper.class );
     }
 
     public void testDeserialize() {

@@ -35,7 +35,7 @@ import static com.github.nmorel.gwtjackson.rebind.writer.JTypeName.typeName;
  */
 final class FieldWriteAccessor extends FieldAccessor {
 
-    private static interface Converter {
+    private interface Converter {
 
         String convert( int index, JType type );
 
@@ -48,9 +48,9 @@ final class FieldWriteAccessor extends FieldAccessor {
 
     /** {@inheritDoc} */
     @Override
-    protected Accessor getAccessor( final String beanName, final boolean useMethod, final boolean useJsni, Object... obj ) {
-        final JType[] fieldsType;
-        final JClassType enclosingType;
+    protected Accessor getAccessor( String beanName, boolean useMethod, boolean useJsni, Object... obj ) {
+        JType[] fieldsType;
+        JClassType enclosingType;
         if ( useMethod ) {
             fieldsType = method.get().getParameterTypes();
             enclosingType = method.get().getEnclosingType();
@@ -59,12 +59,7 @@ final class FieldWriteAccessor extends FieldAccessor {
             enclosingType = field.get().getEnclosingType();
         }
 
-        String params = parametersToString( fieldsType, new Converter() {
-            @Override
-            public String convert( int index, JType type ) {
-                return "$L";
-            }
-        } );
+        String params = parametersToString( fieldsType, ( index, type ) -> "$L" );
 
         if ( !useJsni ) {
             if ( useMethod ) {
@@ -76,21 +71,11 @@ final class FieldWriteAccessor extends FieldAccessor {
 
         JsniCodeBlockBuilder jsniCode = JsniCodeBlockBuilder.builder();
 
-        Converter typeToVariableName = new Converter() {
-            @Override
-            public String convert( int index, JType type ) {
-                return "value" + index;
-            }
-        };
+        Converter typeToVariableName = ( index, type ) -> "value" + index;
         String values = parametersToString( fieldsType, typeToVariableName );
 
         if ( useMethod ) {
-            String jni = parametersToString( fieldsType, null, new Converter() {
-                @Override
-                public String convert( int index, JType type ) {
-                    return type.getJNISignature();
-                }
-            } );
+            String jni = parametersToString( fieldsType, null, ( index, type ) -> type.getJNISignature() );
             jsniCode.addStatement( "bean.@$L::$L($L)($L)", enclosingType.getQualifiedSourceName(), method.get().getName(), jni, values );
         } else {
             jsniCode.addStatement( "bean.@$L::$L = $L", enclosingType.getQualifiedSourceName(), field.get().getName(), values );

@@ -43,7 +43,7 @@ public final class EnumMapJsonDeserializer<E extends Enum<E>, V> extends BaseMap
      */
     public static <E extends Enum<E>, V> EnumMapJsonDeserializer<E, V> newInstance( EnumKeyDeserializer<E> keyDeserializer,
                                                                                     JsonDeserializer<V> valueDeserializer ) {
-        return new EnumMapJsonDeserializer<E, V>( keyDeserializer, valueDeserializer );
+        return new EnumMapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**
@@ -57,12 +57,12 @@ public final class EnumMapJsonDeserializer<E extends Enum<E>, V> extends BaseMap
      */
     private EnumMapJsonDeserializer( EnumKeyDeserializer<E> keyDeserializer, JsonDeserializer<V> valueDeserializer ) {
         super( keyDeserializer, valueDeserializer );
-        this.enumClass = keyDeserializer.getEnumClass();
+        enumClass = keyDeserializer.getEnumClass();
     }
 
     /** {@inheritDoc} */
     @Override
     protected EnumMap<E, V> newMap() {
-        return new EnumMap<E, V>( enumClass );
+        return new EnumMap<>( enumClass );
     }
 }

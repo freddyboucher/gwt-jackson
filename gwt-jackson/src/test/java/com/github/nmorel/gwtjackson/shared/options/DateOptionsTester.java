@@ -72,19 +72,19 @@ public final class DateOptionsTester extends AbstractTester {
         bean.sqlTime = new Time( 1345304756542l );
         bean.sqlTimestamp = new Timestamp( 1345304756543l );
 
-        Map<Date, String> mapDate = new HashMap<Date, String>();
+        Map<Date, String> mapDate = new HashMap<>();
         mapDate.put( new Date( 1345304756544l ), "java.util.Date" );
         bean.mapDate = mapDate;
 
-        Map<java.sql.Date, String> mapSqlDate = new HashMap<java.sql.Date, String>();
+        Map<java.sql.Date, String> mapSqlDate = new HashMap<>();
         mapSqlDate.put( new java.sql.Date( 1345304756545l ), "java.sql.Date" );
         bean.mapSqlDate = mapSqlDate;
 
-        Map<Time, String> mapSqlTime = new HashMap<Time, String>();
+        Map<Time, String> mapSqlTime = new HashMap<>();
         mapSqlTime.put( new Time( 1345304756546l ), "java.sql.Time" );
         bean.mapSqlTime = mapSqlTime;
 
-        Map<Timestamp, String> mapSqlTimestamp = new HashMap<Timestamp, String>();
+        Map<Timestamp, String> mapSqlTimestamp = new HashMap<>();
         mapSqlTimestamp.put( new Timestamp( 1345304756547l ), "java.sql.Timestamp" );
         bean.mapSqlTimestamp = mapSqlTimestamp;
 
@@ -122,9 +122,9 @@ public final class DateOptionsTester extends AbstractTester {
         assertEquals( new Date( 1345304756540l ), bean.onlyDateTz );
         assertEquals( getUTCTime( 2012, 8, 18, 0, 0, 0, 0 ), bean.sqlDate.getTime() );
         assertEquals( new Time( 15, 45, 56 ), bean.sqlTime );
-        assertEquals( new java.sql.Timestamp( 1345304756543l ), bean.sqlTimestamp );
+        assertEquals( new Timestamp( 1345304756543l ), bean.sqlTimestamp );
 
-        Map<Date, String> mapDate = new HashMap<Date, String>();
+        Map<Date, String> mapDate = new HashMap<>();
         mapDate.put( new Date( 1345304756544l ), "java.util.Date" );
         assertEquals( mapDate, bean.mapDate );
 
@@ -137,23 +137,23 @@ public final class DateOptionsTester extends AbstractTester {
         bean.onlyDate = getUTCDate( 2012, 8, 18, 0, 0, 0, 0);
         bean.onlyDateTz = getUTCDate( 2012, 8, 18, 0, 0, 0, 0);
         bean.sqlDate = new java.sql.Date( getUTCTime( 2012, 8, 18, 15, 45, 56, 541 ) );
-        bean.sqlTime = new java.sql.Time( getUTCTime( 2012, 8, 18, 15, 45, 56, 542 ) );
-        bean.sqlTimestamp = new java.sql.Timestamp( getUTCTime( 2012, 8, 18, 15, 45, 56, 543 ) );
+        bean.sqlTime = new Time( getUTCTime( 2012, 8, 18, 15, 45, 56, 542 ) );
+        bean.sqlTimestamp = new Timestamp( getUTCTime( 2012, 8, 18, 15, 45, 56, 543 ) );
 
-        Map<Date, String> mapDate = new HashMap<Date, String>();
+        Map<Date, String> mapDate = new HashMap<>();
         mapDate.put( getUTCDate( 2012, 8, 18, 15, 45, 56, 544 ), "java.util.Date" );
         bean.mapDate = mapDate;
 
-        Map<java.sql.Date, String> mapSqlDate = new HashMap<java.sql.Date, String>();
+        Map<java.sql.Date, String> mapSqlDate = new HashMap<>();
         mapSqlDate.put( new java.sql.Date( getUTCTime( 2012, 8, 18, 15, 45, 56, 545 ) ), "java.sql.Date" );
         bean.mapSqlDate = mapSqlDate;
 
-        Map<Time, String> mapSqlTime = new HashMap<Time, String>();
-        mapSqlTime.put( new java.sql.Time( getUTCTime( 2012, 8, 18, 15, 45, 56, 546 ) ), "java.sql.Time" );
+        Map<Time, String> mapSqlTime = new HashMap<>();
+        mapSqlTime.put( new Time( getUTCTime( 2012, 8, 18, 15, 45, 56, 546 ) ), "java.sql.Time" );
         bean.mapSqlTime = mapSqlTime;
 
-        Map<Timestamp, String> mapSqlTimestamp = new HashMap<Timestamp, String>();
-        mapSqlTimestamp.put( new java.sql.Timestamp( getUTCTime( 2012, 8, 18, 15, 45, 56, 547 ) ), "java.sql.Timestamp" );
+        Map<Timestamp, String> mapSqlTimestamp = new HashMap<>();
+        mapSqlTimestamp.put( new Timestamp( getUTCTime( 2012, 8, 18, 15, 45, 56, 547 ) ), "java.sql.Timestamp" );
         bean.mapSqlTimestamp = mapSqlTimestamp;
 
         String expected = "{" +
@@ -191,9 +191,9 @@ public final class DateOptionsTester extends AbstractTester {
         assertEquals( utcDate, bean.onlyDateTz );
         assertEquals( utcDate, bean.sqlDate );
         assertEquals( new Time( 15, 45, 56 ), bean.sqlTime );
-        assertEquals( new java.sql.Timestamp( 1345304756543l ), bean.sqlTimestamp );
+        assertEquals( new Timestamp( 1345304756543l ), bean.sqlTimestamp );
 
-        Map<Date, String> mapDate = new HashMap<Date, String>();
+        Map<Date, String> mapDate = new HashMap<>();
         mapDate.put( new Date( 1345304756544l ), "java.util.Date" );
         assertEquals( mapDate, bean.mapDate );
 
@@ -220,9 +220,9 @@ public final class DateOptionsTester extends AbstractTester {
         assertEquals( utc, bean.onlyDateTz );
         assertEquals( currentTz, bean.sqlDate );
         assertEquals( new Time( 15, 45, 56 ), bean.sqlTime );
-        assertEquals( new java.sql.Timestamp( 1345304756543l ), bean.sqlTimestamp );
+        assertEquals( new Timestamp( 1345304756543l ), bean.sqlTimestamp );
 
-        Map<Date, String> mapDate = new HashMap<Date, String>();
+        Map<Date, String> mapDate = new HashMap<>();
         mapDate.put( new Date( 1345304756544l ), "java.util.Date" );
         assertEquals( mapDate, bean.mapDate );
 

@@ -42,7 +42,7 @@ final class FieldReadAccessor extends FieldAccessor {
 
     /** {@inheritDoc} */
     @Override
-    protected Accessor getAccessor( final String beanName, final boolean useMethod, final boolean useJsni, Object... params ) {
+    protected Accessor getAccessor( String beanName, boolean useMethod, boolean useJsni, Object... params ) {
         if ( !useJsni ) {
             if ( useMethod ) {
                 return new Accessor( CodeBlock.builder().add( beanName + "." + method.get().getName() + "()" ).build() );
@@ -52,8 +52,8 @@ final class FieldReadAccessor extends FieldAccessor {
         }
 
         // field/getter has not been detected or is private or is in a different package. We use JSNI to access getter/field.
-        final JType fieldType;
-        final JClassType enclosingType;
+        JType fieldType;
+        JClassType enclosingType;
         if ( useMethod ) {
             fieldType = method.get().getReturnType();
             enclosingType = method.get().getEnclosingType();

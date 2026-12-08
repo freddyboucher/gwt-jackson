@@ -61,7 +61,7 @@ public final class ObjectIdSerializationTester extends AbstractTester {
         }
 
         public IdentifiableWithProp( int id, int value ) {
-            this.customId = id;
+            customId = id;
             this.value = value;
         }
     }
@@ -296,7 +296,7 @@ public final class ObjectIdSerializationTester extends AbstractTester {
         try {
             writer.write( new Broken() );
             fail( "Should have thrown an exception" );
-        } catch ( JsonSerializationException e ) {
+        } catch ( JsonSerializationException ignored ) {
         }
     }
 }

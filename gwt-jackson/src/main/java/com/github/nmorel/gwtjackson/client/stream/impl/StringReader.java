@@ -33,21 +33,21 @@ public class StringReader {
     /**
      * <p>Constructor for StringReader.</p>
      *
-     * @param in a {@link java.lang.String} object.
+     * @param in a {@link String} object.
      */
     public StringReader( String in ) {
         if ( in == null ) {
             throw new NullPointerException( "in == null" );
         }
         this.in = in;
-        this.length = in.length();
-        this.next = 0;
+        length = in.length();
+        next = 0;
     }
 
     /**
      * <p>getInput</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getInput() {
         return in;

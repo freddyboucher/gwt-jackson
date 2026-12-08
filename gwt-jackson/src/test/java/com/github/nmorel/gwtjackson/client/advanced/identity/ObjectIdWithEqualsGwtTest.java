@@ -30,7 +30,7 @@ public class ObjectIdWithEqualsGwtTest extends GwtJacksonTestCase {
 
     public interface FooMapper extends ObjectMapper<Foo> {
 
-        static FooMapper INSTANCE = GWT.create( FooMapper.class );
+        FooMapper INSTANCE = GWT.create( FooMapper.class );
     }
 
     private ObjectIdWithEqualsTester tester = ObjectIdWithEqualsTester.INSTANCE;

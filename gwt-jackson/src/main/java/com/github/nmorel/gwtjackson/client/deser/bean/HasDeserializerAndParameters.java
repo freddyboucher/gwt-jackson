@@ -34,7 +34,7 @@ public abstract class HasDeserializerAndParameters<V, S extends JsonDeserializer
     /**
      * <p>Getter for the field <code>parameters</code>.</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonDeserializerParameters} object.
+     * @return a {@link JsonDeserializerParameters} object.
      */
     protected JsonDeserializerParameters getParameters() {
         if ( null == parameters ) {
@@ -46,7 +46,7 @@ public abstract class HasDeserializerAndParameters<V, S extends JsonDeserializer
     /**
      * <p>newParameters</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonDeserializerParameters} object.
+     * @return a {@link JsonDeserializerParameters} object.
      */
     protected JsonDeserializerParameters newParameters() {
         return JsonDeserializerParameters.DEFAULT;

@@ -41,7 +41,7 @@ public final class LinkedHashMultimapJsonDeserializer<K, V> extends BaseMultimap
      */
     public static <K, V> LinkedHashMultimapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                                JsonDeserializer<V> valueDeserializer ) {
-        return new LinkedHashMultimapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new LinkedHashMultimapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**

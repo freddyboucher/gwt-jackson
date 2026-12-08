@@ -34,17 +34,17 @@ public class JsonRootNameGwtTest extends GwtJacksonTestCase {
 
     public interface BeanMapper extends ObjectMapper<Bean> {
 
-        static BeanMapper INSTANCE = GWT.create( BeanMapper.class );
+        BeanMapper INSTANCE = GWT.create( BeanMapper.class );
     }
 
     public interface RootBeanWithEmptyMapper extends ObjectMapper<RootBeanWithEmpty> {
 
-        static RootBeanWithEmptyMapper INSTANCE = GWT.create( RootBeanWithEmptyMapper.class );
+        RootBeanWithEmptyMapper INSTANCE = GWT.create( RootBeanWithEmptyMapper.class );
     }
 
     public interface RootBeanWithNoAnnotationMapper extends ObjectMapper<RootBeanWithNoAnnotation> {
 
-        static RootBeanWithNoAnnotationMapper INSTANCE = GWT.create( RootBeanWithNoAnnotationMapper.class );
+        RootBeanWithNoAnnotationMapper INSTANCE = GWT.create( RootBeanWithNoAnnotationMapper.class );
     }
 
     private JsonRootNameTester tester = JsonRootNameTester.INSTANCE;
@@ -65,7 +65,7 @@ public class JsonRootNameGwtTest extends GwtJacksonTestCase {
         tester.testUnwrappingFailing( createRootMapper( BeanMapper.INSTANCE ) );
     }
 
-    protected <T> ObjectMapperTester<T> createRootMapper( final ObjectMapper<T> mapper ) {
+    protected <T> ObjectMapperTester<T> createRootMapper( ObjectMapper<T> mapper ) {
         return createMapper( mapper, JsonDeserializationContext.builder().unwrapRootValue( true ).build(), JsonSerializationContext
                 .builder().wrapRootValue( true ).build() );
     }

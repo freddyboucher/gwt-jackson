@@ -92,17 +92,17 @@ public abstract class AbstractConfiguration {
         }
     }
 
-    private final Map<Class, Class> mapTypeToSerializer = new HashMap<Class, Class>();
+    private final Map<Class, Class> mapTypeToSerializer = new HashMap<>();
 
-    private final Map<Class, Class> mapTypeToDeserializer = new HashMap<Class, Class>();
+    private final Map<Class, Class> mapTypeToDeserializer = new HashMap<>();
 
-    private final Map<Class, Class> mapTypeToKeySerializer = new HashMap<Class, Class>();
+    private final Map<Class, Class> mapTypeToKeySerializer = new HashMap<>();
 
-    private final Map<Class, Class> mapTypeToKeyDeserializer = new HashMap<Class, Class>();
+    private final Map<Class, Class> mapTypeToKeyDeserializer = new HashMap<>();
 
-    private final Map<Class, Class> mapMixInAnnotations = new HashMap<Class, Class>();
+    private final Map<Class, Class> mapMixInAnnotations = new HashMap<>();
 
-    private final List<String> whitelist = new ArrayList<String>();
+    private final List<String> whitelist = new ArrayList<>();
 
     private JsonAutoDetect.Visibility fieldVisibility = JsonAutoDetect.Visibility.DEFAULT;
 
@@ -145,21 +145,21 @@ public abstract class AbstractConfiguration {
         if ( type.isPrimitive() ) {
             throw new IllegalArgumentException( "Type " + type + " is a primitive. Call primitiveType(Class) instead" );
         }
-        return new TypeConfiguration<T>( type );
+        return new TypeConfiguration<>( type );
     }
 
     /**
      * Return a {@link KeyTypeConfiguration} to configure key serializer and/or deserializer for the given type.
      *
-     * @param type a {@link java.lang.Class} object.
+     * @param type a {@link Class} object.
      * @param <T> Type
-     * @return a {@link com.github.nmorel.gwtjackson.client.AbstractConfiguration.KeyTypeConfiguration} object.
+     * @return a {@link KeyTypeConfiguration} object.
      */
     protected <T> KeyTypeConfiguration<T> key( Class<T> type ) {
         if ( type.isPrimitive() ) {
             throw new IllegalArgumentException( "Primitive types cannot be used as a map's key" );
         }
-        return new KeyTypeConfiguration<T>( type );
+        return new KeyTypeConfiguration<>( type );
     }
 
     /**
@@ -171,7 +171,7 @@ public abstract class AbstractConfiguration {
      * @param target Class (or interface) whose annotations to effectively override
      * @param mixinSource Class (or interface) whose annotations are to
      * be "added" to target's annotations, overriding as necessary
-     * @return a {@link com.github.nmorel.gwtjackson.client.AbstractConfiguration} object.
+     * @return a {@link AbstractConfiguration} object.
      */
     protected AbstractConfiguration addMixInAnnotations( Class<?> target, Class<?> mixinSource ) {
         mapMixInAnnotations.put( target, mixinSource );
@@ -186,7 +186,7 @@ public abstract class AbstractConfiguration {
      * </p>
      *
      * @param regex the regex to add
-     * @return a {@link com.github.nmorel.gwtjackson.client.AbstractConfiguration} object.
+     * @return a {@link AbstractConfiguration} object.
      */
     protected AbstractConfiguration whitelist( String regex ) {
         whitelist.add( regex );
@@ -197,10 +197,10 @@ public abstract class AbstractConfiguration {
      * Override the default behaviour of {@link JsonAutoDetect.Visibility#DEFAULT} for fields.
      *
      * @param visibility the new default behaviour
-     * @return a {@link com.github.nmorel.gwtjackson.client.AbstractConfiguration} object.
+     * @return a {@link AbstractConfiguration} object.
      */
     protected AbstractConfiguration fieldVisibility( JsonAutoDetect.Visibility visibility ) {
-        this.fieldVisibility = visibility;
+        fieldVisibility = visibility;
         return this;
     }
 
@@ -208,10 +208,10 @@ public abstract class AbstractConfiguration {
      * Override the default behaviour of {@link JsonAutoDetect.Visibility#DEFAULT} for getters.
      *
      * @param visibility the new default behaviour
-     * @return a {@link com.github.nmorel.gwtjackson.client.AbstractConfiguration} object.
+     * @return a {@link AbstractConfiguration} object.
      */
     protected AbstractConfiguration getterVisibility( JsonAutoDetect.Visibility visibility ) {
-        this.getterVisibility = visibility;
+        getterVisibility = visibility;
         return this;
     }
 
@@ -219,10 +219,10 @@ public abstract class AbstractConfiguration {
      * Override the default behaviour of {@link JsonAutoDetect.Visibility#DEFAULT} for boolean getters.
      *
      * @param visibility the new default behaviour
-     * @return a {@link com.github.nmorel.gwtjackson.client.AbstractConfiguration} object.
+     * @return a {@link AbstractConfiguration} object.
      */
     protected AbstractConfiguration isGetterVisibility( JsonAutoDetect.Visibility visibility ) {
-        this.isGetterVisibility = visibility;
+        isGetterVisibility = visibility;
         return this;
     }
 
@@ -230,10 +230,10 @@ public abstract class AbstractConfiguration {
      * Override the default behaviour of {@link JsonAutoDetect.Visibility#DEFAULT} for setters.
      *
      * @param visibility the new default behaviour
-     * @return a {@link com.github.nmorel.gwtjackson.client.AbstractConfiguration} object.
+     * @return a {@link AbstractConfiguration} object.
      */
     protected AbstractConfiguration setterVisibility( JsonAutoDetect.Visibility visibility ) {
-        this.setterVisibility = visibility;
+        setterVisibility = visibility;
         return this;
     }
 
@@ -241,10 +241,10 @@ public abstract class AbstractConfiguration {
      * Override the default behaviour of {@link JsonAutoDetect.Visibility#DEFAULT} for creators.
      *
      * @param visibility the new default behaviour
-     * @return a {@link com.github.nmorel.gwtjackson.client.AbstractConfiguration} object.
+     * @return a {@link AbstractConfiguration} object.
      */
     protected AbstractConfiguration creatorVisibility( JsonAutoDetect.Visibility visibility ) {
-        this.creatorVisibility = visibility;
+        creatorVisibility = visibility;
         return this;
     }
 
@@ -256,7 +256,7 @@ public abstract class AbstractConfiguration {
     /**
      * <p>Getter for the field <code>mapTypeToSerializer</code>.</p>
      *
-     * @return a {@link java.util.Map} object.
+     * @return a {@link Map} object.
      */
     public Map<Class, Class> getMapTypeToSerializer() {
         return mapTypeToSerializer;
@@ -265,7 +265,7 @@ public abstract class AbstractConfiguration {
     /**
      * <p>Getter for the field <code>mapTypeToDeserializer</code>.</p>
      *
-     * @return a {@link java.util.Map} object.
+     * @return a {@link Map} object.
      */
     public Map<Class, Class> getMapTypeToDeserializer() {
         return mapTypeToDeserializer;
@@ -274,7 +274,7 @@ public abstract class AbstractConfiguration {
     /**
      * <p>Getter for the field <code>mapTypeToKeySerializer</code>.</p>
      *
-     * @return a {@link java.util.Map} object.
+     * @return a {@link Map} object.
      */
     public Map<Class, Class> getMapTypeToKeySerializer() {
         return mapTypeToKeySerializer;
@@ -283,7 +283,7 @@ public abstract class AbstractConfiguration {
     /**
      * <p>Getter for the field <code>mapTypeToKeyDeserializer</code>.</p>
      *
-     * @return a {@link java.util.Map} object.
+     * @return a {@link Map} object.
      */
     public Map<Class, Class> getMapTypeToKeyDeserializer() {
         return mapTypeToKeyDeserializer;
@@ -292,7 +292,7 @@ public abstract class AbstractConfiguration {
     /**
      * <p>Getter for the field <code>mapMixInAnnotations</code>.</p>
      *
-     * @return a {@link java.util.Map} object.
+     * @return a {@link Map} object.
      */
     public Map<Class, Class> getMapMixInAnnotations() {
         return mapMixInAnnotations;
@@ -301,7 +301,7 @@ public abstract class AbstractConfiguration {
     /**
      * <p>Getter for the field <code>whitelist</code>.</p>
      *
-     * @return a {@link java.util.List} object.
+     * @return a {@link List} object.
      */
     public List<String> getWhitelist() {
         return whitelist;
@@ -310,7 +310,7 @@ public abstract class AbstractConfiguration {
     /**
      * <p>Getter for the field <code>fieldVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getFieldVisibility() {
         return fieldVisibility;
@@ -319,7 +319,7 @@ public abstract class AbstractConfiguration {
     /**
      * <p>Getter for the field <code>getterVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getGetterVisibility() {
         return getterVisibility;
@@ -328,7 +328,7 @@ public abstract class AbstractConfiguration {
     /**
      * <p>Getter for the field <code>isGetterVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getIsGetterVisibility() {
         return isGetterVisibility;
@@ -337,7 +337,7 @@ public abstract class AbstractConfiguration {
     /**
      * <p>Getter for the field <code>setterVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getSetterVisibility() {
         return setterVisibility;
@@ -346,7 +346,7 @@ public abstract class AbstractConfiguration {
     /**
      * <p>Getter for the field <code>creatorVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getCreatorVisibility() {
         return creatorVisibility;

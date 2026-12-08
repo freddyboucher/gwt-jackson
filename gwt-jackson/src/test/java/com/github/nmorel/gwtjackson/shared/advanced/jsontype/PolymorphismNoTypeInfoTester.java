@@ -31,7 +31,7 @@ import com.github.nmorel.gwtjackson.shared.ObjectWriterTester;
 public final class PolymorphismNoTypeInfoTester extends AbstractTester {
 
     @JsonPropertyOrder( alphabetic = true )
-    public static interface Person {
+    public interface Person {
 
         String getName();
 

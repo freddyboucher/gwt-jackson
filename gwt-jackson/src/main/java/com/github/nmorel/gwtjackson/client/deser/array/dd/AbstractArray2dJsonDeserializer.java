@@ -69,19 +69,19 @@ public abstract class AbstractArray2dJsonDeserializer<T> extends JsonDeserialize
     /**
      * <p>doDeserializeIntoList</p>
      *
-     * @param reader a {@link com.github.nmorel.gwtjackson.client.stream.JsonReader} object.
-     * @param ctx a {@link com.github.nmorel.gwtjackson.client.JsonDeserializationContext} object.
-     * @param deserializer a {@link com.github.nmorel.gwtjackson.client.JsonDeserializer} object.
-     * @param params a {@link com.github.nmorel.gwtjackson.client.JsonDeserializerParameters} object.
-     * @param token a {@link com.github.nmorel.gwtjackson.client.stream.JsonToken} object.
+     * @param reader a {@link JsonReader} object.
+     * @param ctx a {@link JsonDeserializationContext} object.
+     * @param deserializer a {@link JsonDeserializer} object.
+     * @param params a {@link JsonDeserializerParameters} object.
+     * @param token a {@link JsonToken} object.
      * @param <C> a C object.
-     * @return a {@link java.util.List} object.
+     * @return a {@link List} object.
      */
     protected <C> List<List<C>> doDeserializeIntoList( JsonReader reader, JsonDeserializationContext ctx,
                                                        JsonDeserializer<C> deserializer, JsonDeserializerParameters params,
                                                        JsonToken token ) {
         List<List<C>> list;
-        list = new ArrayList<List<C>>();
+        list = new ArrayList<>();
         // we keep the size of the first inner list to initialize the next lists with the correct size
         int size = -1;
 
@@ -96,9 +96,9 @@ public abstract class AbstractArray2dJsonDeserializer<T> extends JsonDeserialize
                 innerList = Collections.emptyList();
             } else {
                 if ( size >= 0 ) {
-                    innerList = new ArrayList<C>( size );
+                    innerList = new ArrayList<>( size );
                 } else {
-                    innerList = new ArrayList<C>();
+                    innerList = new ArrayList<>();
                 }
                 while ( JsonToken.END_ARRAY != innerToken ) {
                     innerList.add( deserializer.deserialize( reader, ctx, params ) );

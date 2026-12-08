@@ -32,12 +32,12 @@ public class JsonUnwrappedGwtTest extends GwtJacksonTestCase {
 
     public interface BeanWrapperWriter extends ObjectWriter<BeanWrapper>, ObjectWriterTester<BeanWrapper> {
 
-        static BeanWrapperWriter INSTANCE = GWT.create( BeanWrapperWriter.class );
+        BeanWrapperWriter INSTANCE = GWT.create( BeanWrapperWriter.class );
     }
 
     public interface BeanWrapperReader extends ObjectReader<BeanWrapper>, ObjectReaderTester<BeanWrapper> {
 
-        static BeanWrapperReader INSTANCE = GWT.create( BeanWrapperReader.class );
+        BeanWrapperReader INSTANCE = GWT.create( BeanWrapperReader.class );
     }
 
     private JsonUnwrappedTester tester = JsonUnwrappedTester.INSTANCE;

@@ -29,7 +29,7 @@ public abstract class JsonMappingContext {
     /**
      * <p>getLogger</p>
      *
-     * @return a {@link java.util.logging.Logger} object.
+     * @return a {@link Logger} object.
      */
     public abstract Logger getLogger();
 

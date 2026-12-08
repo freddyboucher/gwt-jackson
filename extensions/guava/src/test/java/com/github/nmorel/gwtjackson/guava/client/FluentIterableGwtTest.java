@@ -30,7 +30,7 @@ public class FluentIterableGwtTest extends GwtJacksonGuavaTestCase {
     public interface FluentIterableIntegerWriter extends ObjectWriter<FluentIterable<Integer>>,
             ObjectWriterTester<FluentIterable<Integer>> {
 
-        static FluentIterableIntegerWriter INSTANCE = GWT.create( FluentIterableIntegerWriter.class );
+        FluentIterableIntegerWriter INSTANCE = GWT.create( FluentIterableIntegerWriter.class );
     }
 
     private FluentIterableTester tester = FluentIterableTester.INSTANCE;

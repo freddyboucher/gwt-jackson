@@ -31,7 +31,7 @@ public class JsonIgnoreTypeGwtTest extends GwtJacksonTestCase {
 
     public interface JsonIgnoreTypeMapper extends ObjectMapper<NonIgnoredType>, ObjectMapperTester<NonIgnoredType> {
 
-        static JsonIgnoreTypeMapper INSTANCE = GWT.create( JsonIgnoreTypeMapper.class );
+        JsonIgnoreTypeMapper INSTANCE = GWT.create( JsonIgnoreTypeMapper.class );
     }
 
     private JsonIgnoreTypeTester tester = JsonIgnoreTypeTester.INSTANCE;
@@ -48,7 +48,7 @@ public class JsonIgnoreTypeGwtTest extends GwtJacksonTestCase {
 
     public interface BeanMapper extends ObjectMapper<Bean>, ObjectMapperTester<Bean> {
 
-        static BeanMapper INSTANCE = GWT.create( BeanMapper.class );
+        BeanMapper INSTANCE = GWT.create( BeanMapper.class );
     }
 
     public void testWithIgnoredSubtype() {

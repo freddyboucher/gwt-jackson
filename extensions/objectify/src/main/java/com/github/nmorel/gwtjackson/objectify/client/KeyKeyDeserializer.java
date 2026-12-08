@@ -25,7 +25,7 @@ import com.googlecode.objectify.Key;
 public class KeyKeyDeserializer<T> extends KeyDeserializer<Key<T>> {
 
     public static <T> KeyKeyDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new KeyKeyDeserializer<T>( deserializer );
+        return new KeyKeyDeserializer<>( deserializer );
     }
 
     private final KeyJsonDeserializer<T> deserializer;

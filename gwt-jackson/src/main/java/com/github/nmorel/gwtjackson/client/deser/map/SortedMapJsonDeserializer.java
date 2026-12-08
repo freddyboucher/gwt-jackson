@@ -44,7 +44,7 @@ public final class SortedMapJsonDeserializer<K, V> extends BaseMapJsonDeserializ
      */
     public static <K, V> SortedMapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                       JsonDeserializer<V> valueDeserializer ) {
-        return new SortedMapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new SortedMapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**
@@ -58,6 +58,6 @@ public final class SortedMapJsonDeserializer<K, V> extends BaseMapJsonDeserializ
     /** {@inheritDoc} */
     @Override
     protected SortedMap<K, V> newMap() {
-        return new TreeMap<K, V>();
+        return new TreeMap<>();
     }
 }

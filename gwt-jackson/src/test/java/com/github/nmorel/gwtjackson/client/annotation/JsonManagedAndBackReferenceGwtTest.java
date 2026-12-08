@@ -38,47 +38,47 @@ public class JsonManagedAndBackReferenceGwtTest extends GwtJacksonTestCase {
 
     public interface SimpleTreeNodeMapper extends ObjectMapper<SimpleTreeNode>, ObjectMapperTester<SimpleTreeNode> {
 
-        static SimpleTreeNodeMapper INSTANCE = GWT.create( SimpleTreeNodeMapper.class );
+        SimpleTreeNodeMapper INSTANCE = GWT.create( SimpleTreeNodeMapper.class );
     }
 
     public interface SimpleTreeNode2Mapper extends ObjectMapper<SimpleTreeNode2>, ObjectMapperTester<SimpleTreeNode2> {
 
-        static SimpleTreeNode2Mapper INSTANCE = GWT.create( SimpleTreeNode2Mapper.class );
+        SimpleTreeNode2Mapper INSTANCE = GWT.create( SimpleTreeNode2Mapper.class );
     }
 
     public interface FullTreeNodeMapper extends ObjectMapper<FullTreeNode>, ObjectMapperTester<FullTreeNode> {
 
-        static FullTreeNodeMapper INSTANCE = GWT.create( FullTreeNodeMapper.class );
+        FullTreeNodeMapper INSTANCE = GWT.create( FullTreeNodeMapper.class );
     }
 
     public interface NodeArrayMapper extends ObjectMapper<NodeArray>, ObjectMapperTester<NodeArray> {
 
-        static NodeArrayMapper INSTANCE = GWT.create( NodeArrayMapper.class );
+        NodeArrayMapper INSTANCE = GWT.create( NodeArrayMapper.class );
     }
 
     public interface NodeListMapper extends ObjectMapper<NodeList>, ObjectMapperTester<NodeList> {
 
-        static NodeListMapper INSTANCE = GWT.create( NodeListMapper.class );
+        NodeListMapper INSTANCE = GWT.create( NodeListMapper.class );
     }
 
     public interface NodeMapMapper extends ObjectMapper<NodeMap>, ObjectMapperTester<NodeMap> {
 
-        static NodeMapMapper INSTANCE = GWT.create( NodeMapMapper.class );
+        NodeMapMapper INSTANCE = GWT.create( NodeMapMapper.class );
     }
 
     public interface AbstractNodeMapper extends ObjectMapper<AbstractNode>, ObjectMapperTester<AbstractNode> {
 
-        static AbstractNodeMapper INSTANCE = GWT.create( AbstractNodeMapper.class );
+        AbstractNodeMapper INSTANCE = GWT.create( AbstractNodeMapper.class );
     }
 
     public interface ParentMapper extends ObjectMapper<Parent>, ObjectMapperTester<Parent> {
 
-        static ParentMapper INSTANCE = GWT.create( ParentMapper.class );
+        ParentMapper INSTANCE = GWT.create( ParentMapper.class );
     }
 
     public interface Advertisement708Mapper extends ObjectMapper<Advertisement708>, ObjectMapperTester<Advertisement708> {
 
-        static Advertisement708Mapper INSTANCE = GWT.create( Advertisement708Mapper.class );
+        Advertisement708Mapper INSTANCE = GWT.create( Advertisement708Mapper.class );
     }
 
     private final JsonManagedAndBackReferenceTester tester = JsonManagedAndBackReferenceTester.INSTANCE;

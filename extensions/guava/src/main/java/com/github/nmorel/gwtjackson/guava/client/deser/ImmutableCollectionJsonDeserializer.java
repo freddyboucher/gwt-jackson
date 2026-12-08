@@ -40,7 +40,7 @@ public final class ImmutableCollectionJsonDeserializer<T> extends BaseImmutableC
      * @return a new instance of {@link ImmutableCollectionJsonDeserializer}
      */
     public static <T> ImmutableCollectionJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new ImmutableCollectionJsonDeserializer<T>( deserializer );
+        return new ImmutableCollectionJsonDeserializer<>( deserializer );
     }
 
     private ImmutableList.Builder<T> currentBuilder;

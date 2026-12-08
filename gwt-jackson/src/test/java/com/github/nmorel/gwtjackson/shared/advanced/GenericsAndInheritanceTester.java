@@ -88,7 +88,7 @@ public class GenericsAndInheritanceTester extends AbstractTester {
     @JsonTypeInfo( use = JsonTypeInfo.Id.MINIMAL_CLASS, include = JsonTypeInfo.As.PROPERTY )
     public static class Owner {
 
-        List<Parent<?>> parents = new ArrayList<Parent<?>>();
+        List<Parent<?>> parents = new ArrayList<>();
 
         public List<Parent<?>> getParents() {
             return parents;
@@ -105,7 +105,7 @@ public class GenericsAndInheritanceTester extends AbstractTester {
 
         Child<T> child;
 
-        Map<T, T> typed = new HashMap<T, T>();
+        Map<T, T> typed = new HashMap<>();
 
         Map untyped = new HashMap();
 
@@ -140,7 +140,7 @@ public class GenericsAndInheritanceTester extends AbstractTester {
 
     public static class Child<T> {
 
-        Map<T, T> typed = new HashMap<T, T>();
+        Map<T, T> typed = new HashMap<>();
 
         Map untyped = new HashMap();
 
@@ -230,7 +230,7 @@ public class GenericsAndInheritanceTester extends AbstractTester {
         sp.setTyped( createMap( "1", "1" ) );
         sp.setUntyped( createMap( "1", "1" ) );
 
-        Child<String> sc = new Child<String>();
+        Child<String> sc = new Child<>();
         sc.setTyped( createMap( "1", "1" ) );
         sc.setUntyped( createMap( "1", "1" ) );
         sp.setChild( sc );
@@ -239,7 +239,7 @@ public class GenericsAndInheritanceTester extends AbstractTester {
         ip.setTyped( createMap( 1, 1 ) );
         ip.setUntyped( createMap( 1, 1 ) );
 
-        Child<Integer> ic = new Child<Integer>();
+        Child<Integer> ic = new Child<>();
         ic.setTyped( createMap( 1, 1 ) );
         ic.setUntyped( createMap( 1, 1 ) );
         ip.setChild( ic );
@@ -289,7 +289,7 @@ public class GenericsAndInheritanceTester extends AbstractTester {
     }
 
     private static <T> Map<T, T> createMap( T t1, T t2 ) {
-        Map<T, T> map = new HashMap<T, T>();
+        Map<T, T> map = new HashMap<>();
         map.put( t1, t2 );
         return map;
     }

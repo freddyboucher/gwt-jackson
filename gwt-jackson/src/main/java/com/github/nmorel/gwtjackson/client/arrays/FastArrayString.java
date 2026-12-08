@@ -19,7 +19,7 @@ public class FastArrayString {
 		if(GWT.isScript()) {
 			stackNative = JsArrayString.createArray().cast();
 		} else {
-			stackJava = new JsList<String>();
+			stackJava = new JsList<>();
 		}
 	}
 

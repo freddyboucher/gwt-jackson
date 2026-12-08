@@ -7,7 +7,7 @@ import com.github.nmorel.gwtjackson.client.GwtJacksonTestCase;
 public class JsListTest extends GwtJacksonTestCase {
 
 	public void testOverridingValueAtIndex() {
-		List<Integer> list = new JsList<Integer>();
+		List<Integer> list = new JsList<>();
 		list.add(1);
 		list.add(2);
 		list.set(1, 3);
@@ -17,7 +17,7 @@ public class JsListTest extends GwtJacksonTestCase {
 	}
 
 	public void testSetValueAtIndexEqualToListSize() {
-		List<Integer> list = new JsList<Integer>();
+		List<Integer> list = new JsList<>();
 		list.add(1);
 		list.add(2);
 		list.set(2, 3);
@@ -28,7 +28,7 @@ public class JsListTest extends GwtJacksonTestCase {
 	}
 
 	public void testSetValueAtIndexBiggerThanListSize() {
-		List<Integer> list = new JsList<Integer>();
+		List<Integer> list = new JsList<>();
 		list.add(1);
 		list.set(2, 3);
 

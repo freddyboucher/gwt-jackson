@@ -33,7 +33,7 @@ import com.github.nmorel.gwtjackson.shared.ObjectReaderTester;
  */
 public final class DeserializeAsTester extends AbstractTester {
 
-    public static enum MapKeyEnum {
+    public enum MapKeyEnum {
         TEST1, TEST2
     }
 
@@ -55,7 +55,7 @@ public final class DeserializeAsTester extends AbstractTester {
         public Map<Object, DeserializeAs> asMapKeyAndContent;
     }
 
-    public static interface DeserializeAs {}
+    public interface DeserializeAs {}
 
     public static class DeserializeAsImpl implements DeserializeAs {
 
@@ -63,7 +63,6 @@ public final class DeserializeAsTester extends AbstractTester {
 
         @JsonCreator
         public DeserializeAsImpl( @JsonProperty( "name" ) String name ) {
-            super();
             this.name = name;
         }
 

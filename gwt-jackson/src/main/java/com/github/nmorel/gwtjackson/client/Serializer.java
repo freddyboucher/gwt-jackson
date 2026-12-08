@@ -33,7 +33,7 @@ public abstract class Serializer<T> {
     /**
      * <p>key</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.ser.map.key.KeySerializer} object.
+     * @return a {@link KeySerializer} object.
      */
     public KeySerializer<T> key() {
         if ( null == key ) {
@@ -45,14 +45,14 @@ public abstract class Serializer<T> {
     /**
      * <p>createKeySerializer</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.ser.map.key.KeySerializer} object.
+     * @return a {@link KeySerializer} object.
      */
     protected abstract KeySerializer<T> createKeySerializer();
 
     /**
      * <p>json</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializer} object.
+     * @return a {@link JsonSerializer} object.
      */
     public JsonSerializer<T> json() {
         if ( null == json ) {
@@ -64,7 +64,7 @@ public abstract class Serializer<T> {
     /**
      * <p>createJsonSerializer</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializer} object.
+     * @return a {@link JsonSerializer} object.
      */
     protected abstract JsonSerializer<T> createJsonSerializer();
 

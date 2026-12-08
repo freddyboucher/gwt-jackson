@@ -30,7 +30,7 @@ public class ObjectIdWithPolymorphicGwtTest extends GwtJacksonTestCase {
 
     public interface BaseMapper extends ObjectMapper<Base>, ObjectMapperTester<Base> {
 
-        static BaseMapper INSTANCE = GWT.create( BaseMapper.class );
+        BaseMapper INSTANCE = GWT.create( BaseMapper.class );
     }
 
     private ObjectIdWithPolymorphicTester tester = ObjectIdWithPolymorphicTester.INSTANCE;

@@ -155,7 +155,7 @@ public final class JsonPropertyOrderTester extends AbstractTester {
         try {
             reader.read( input );
             fail( "Expected an exception because a required property is missing" );
-        } catch ( JsonDeserializationException e ) {
+        } catch ( JsonDeserializationException ignored ) {
         }
     }
 

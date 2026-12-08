@@ -33,13 +33,13 @@ public interface InstanceBuilder<T> {
     /**
      * <p>newInstance</p>
      *
-     * @param reader a {@link com.github.nmorel.gwtjackson.client.stream.JsonReader} object.
-     * @param ctx a {@link com.github.nmorel.gwtjackson.client.JsonDeserializationContext} object.
-     * @param params a {@link com.github.nmorel.gwtjackson.client.JsonDeserializerParameters} object.
-     * @param bufferedProperties a {@link java.util.Map} object.
-     * @param bufferedPropertiesValues a {@link java.util.Map} object.
-     * @param bufferedPropertiesValues a {@link java.util.Map} object.
-     * @return a {@link com.github.nmorel.gwtjackson.client.deser.bean.Instance} object.
+     * @param reader a {@link JsonReader} object.
+     * @param ctx a {@link JsonDeserializationContext} object.
+     * @param params a {@link JsonDeserializerParameters} object.
+     * @param bufferedProperties a {@link Map} object.
+     * @param bufferedPropertiesValues a {@link Map} object.
+     * @param bufferedPropertiesValues a {@link Map} object.
+     * @return a {@link Instance} object.
      */
     Instance<T> newInstance( JsonReader reader, JsonDeserializationContext ctx, JsonDeserializerParameters params, Map<String, String> bufferedProperties,
                              Map<String, Object> bufferedPropertiesValues );
@@ -47,7 +47,7 @@ public interface InstanceBuilder<T> {
     /**
      * <p>getParametersDeserializer</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.deser.bean.SimpleStringMap} object.
+     * @return a {@link SimpleStringMap} object.
      */
     SimpleStringMap<HasDeserializerAndParameters> getParametersDeserializer();
 

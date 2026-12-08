@@ -36,41 +36,41 @@ public class ImmutablesGwtTest extends GwtJacksonGuavaTestCase {
 
     public interface ImmutableListIntegerMapper extends ObjectMapper<ImmutableList<Integer>>, ObjectMapperTester<ImmutableList<Integer>> {
 
-        static ImmutableListIntegerMapper INSTANCE = GWT.create( ImmutableListIntegerMapper.class );
+        ImmutableListIntegerMapper INSTANCE = GWT.create( ImmutableListIntegerMapper.class );
     }
 
     public interface ImmutableSetIntegerMapper extends ObjectMapper<ImmutableSet<Integer>>, ObjectMapperTester<ImmutableSet<Integer>> {
 
-        static ImmutableSetIntegerMapper INSTANCE = GWT.create( ImmutableSetIntegerMapper.class );
+        ImmutableSetIntegerMapper INSTANCE = GWT.create( ImmutableSetIntegerMapper.class );
     }
 
     public interface ImmutableSetStringMapper extends ObjectMapper<ImmutableSet<String>> {
 
-        static ImmutableSetStringMapper INSTANCE = GWT.create( ImmutableSetStringMapper.class );
+        ImmutableSetStringMapper INSTANCE = GWT.create( ImmutableSetStringMapper.class );
     }
 
     public interface ImmutableSortedSetIntegerMapper extends ObjectMapper<ImmutableSortedSet<Integer>>,
             ObjectMapperTester<ImmutableSortedSet<Integer>> {
 
-        static ImmutableSortedSetIntegerMapper INSTANCE = GWT.create( ImmutableSortedSetIntegerMapper.class );
+        ImmutableSortedSetIntegerMapper INSTANCE = GWT.create( ImmutableSortedSetIntegerMapper.class );
     }
 
     public interface ImmutableMapIntegerBooleanMapper extends ObjectMapper<ImmutableMap<Integer, Boolean>>,
             ObjectMapperTester<ImmutableMap<Integer, Boolean>> {
 
-        static ImmutableMapIntegerBooleanMapper INSTANCE = GWT.create( ImmutableMapIntegerBooleanMapper.class );
+        ImmutableMapIntegerBooleanMapper INSTANCE = GWT.create( ImmutableMapIntegerBooleanMapper.class );
     }
 
     public interface ImmutableSortedMapIntegerBooleanMapper extends ObjectMapper<ImmutableSortedMap<Integer, Boolean>>,
             ObjectMapperTester<ImmutableSortedMap<Integer, Boolean>> {
 
-        static ImmutableSortedMapIntegerBooleanMapper INSTANCE = GWT.create( ImmutableSortedMapIntegerBooleanMapper.class );
+        ImmutableSortedMapIntegerBooleanMapper INSTANCE = GWT.create( ImmutableSortedMapIntegerBooleanMapper.class );
     }
 
     public interface ImmutableBiMapIntegerBooleanMapper extends ObjectMapper<ImmutableBiMap<Integer, Boolean>>,
             ObjectMapperTester<ImmutableBiMap<Integer, Boolean>> {
 
-        static ImmutableBiMapIntegerBooleanMapper INSTANCE = GWT.create( ImmutableBiMapIntegerBooleanMapper.class );
+        ImmutableBiMapIntegerBooleanMapper INSTANCE = GWT.create( ImmutableBiMapIntegerBooleanMapper.class );
     }
 
     private ImmutablesTester tester = ImmutablesTester.INSTANCE;

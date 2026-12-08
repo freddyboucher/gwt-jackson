@@ -100,7 +100,7 @@ public final class PropertyInfo {
     /**
      * <p>Getter for the field <code>propertyName</code>.</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getPropertyName() {
         return propertyName;
@@ -109,7 +109,7 @@ public final class PropertyInfo {
     /**
      * <p>Getter for the field <code>type</code>.</p>
      *
-     * @return a {@link com.google.gwt.core.ext.typeinfo.JType} object.
+     * @return a {@link JType} object.
      */
     public JType getType() {
         return type;
@@ -181,7 +181,7 @@ public final class PropertyInfo {
     /**
      * <p>Getter for the field <code>managedReference</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<String> getManagedReference() {
         return managedReference;
@@ -190,7 +190,7 @@ public final class PropertyInfo {
     /**
      * <p>Getter for the field <code>backReference</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<String> getBackReference() {
         return backReference;
@@ -199,7 +199,7 @@ public final class PropertyInfo {
     /**
      * <p>Getter for the field <code>getterAccessor</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<? extends FieldAccessor> getGetterAccessor() {
         return getterAccessor;
@@ -208,7 +208,7 @@ public final class PropertyInfo {
     /**
      * <p>Getter for the field <code>setterAccessor</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<? extends FieldAccessor> getSetterAccessor() {
         return setterAccessor;
@@ -217,7 +217,7 @@ public final class PropertyInfo {
     /**
      * <p>Getter for the field <code>identityInfo</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<BeanIdentityInfo> getIdentityInfo() {
         return identityInfo;
@@ -226,7 +226,7 @@ public final class PropertyInfo {
     /**
      * <p>Getter for the field <code>typeInfo</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<BeanTypeInfo> getTypeInfo() {
         return typeInfo;
@@ -235,7 +235,7 @@ public final class PropertyInfo {
     /**
      * <p>Getter for the field <code>format</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<JsonFormat> getFormat() {
         return format;
@@ -244,7 +244,7 @@ public final class PropertyInfo {
     /**
      * <p>Getter for the field <code>include</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<Include> getInclude() {
         return include;
@@ -253,7 +253,7 @@ public final class PropertyInfo {
     /**
      * <p>Getter for the field <code>ignoreUnknown</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<Boolean> getIgnoreUnknown() {
         return ignoreUnknown;
@@ -262,7 +262,7 @@ public final class PropertyInfo {
     /**
      * <p>Getter for the field <code>ignoredProperties</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<String[]> getIgnoredProperties() {
         return ignoredProperties;

@@ -35,8 +35,8 @@ public interface IdentitySerializationInfo<T> {
      * <p>getObjectId</p>
      *
      * @param bean a T object.
-     * @param ctx a {@link com.github.nmorel.gwtjackson.client.JsonSerializationContext} object.
-     * @return a {@link com.github.nmorel.gwtjackson.client.ser.bean.ObjectIdSerializer} object.
+     * @param ctx a {@link JsonSerializationContext} object.
+     * @return a {@link ObjectIdSerializer} object.
      */
     ObjectIdSerializer<?> getObjectId( T bean, JsonSerializationContext ctx );
 }

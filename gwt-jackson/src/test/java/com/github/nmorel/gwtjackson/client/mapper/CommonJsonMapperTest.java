@@ -38,11 +38,11 @@ import com.github.nmorel.gwtjackson.client.stream.JsonWriter;
 public class CommonJsonMapperTest extends GwtJacksonTestCase {
 
     public void testDeserializeUnexpectedException() {
-        final UnsupportedOperationException exception = new UnsupportedOperationException();
-        ObjectReader<String[]> reader = new AbstractObjectReader<String[]>( null ) {
+        UnsupportedOperationException exception = new UnsupportedOperationException();
+        ObjectReader<String[]> reader = new AbstractObjectReader<>( null ) {
             @Override
             protected JsonDeserializer<String[]> newDeserializer() {
-                return new JsonDeserializer<String[]>() {
+                return new JsonDeserializer<>() {
                     @Override
                     protected String[] doDeserialize( JsonReader reader, JsonDeserializationContext ctx, JsonDeserializerParameters
                             params ) {
@@ -60,11 +60,11 @@ public class CommonJsonMapperTest extends GwtJacksonTestCase {
     }
 
     public void testDeserializeUnexpectedExceptionUnwrapped() {
-        final UnsupportedOperationException exception = new UnsupportedOperationException();
-        ObjectReader<String[]> reader = new AbstractObjectReader<String[]>( null ) {
+        UnsupportedOperationException exception = new UnsupportedOperationException();
+        ObjectReader<String[]> reader = new AbstractObjectReader<>( null ) {
             @Override
             protected JsonDeserializer<String[]> newDeserializer() {
-                return new JsonDeserializer<String[]>() {
+                return new JsonDeserializer<>() {
                     @Override
                     protected String[] doDeserialize( JsonReader reader, JsonDeserializationContext ctx, JsonDeserializerParameters
                             params ) {
@@ -82,11 +82,11 @@ public class CommonJsonMapperTest extends GwtJacksonTestCase {
     }
 
     public void testDeserializeDecodingException() {
-        final JsonDeserializationException jsonDeserializationException = new JsonDeserializationException();
-        ObjectReader<String[]> reader = new AbstractObjectReader<String[]>( null ) {
+        JsonDeserializationException jsonDeserializationException = new JsonDeserializationException();
+        ObjectReader<String[]> reader = new AbstractObjectReader<>( null ) {
             @Override
             protected JsonDeserializer<String[]> newDeserializer() {
-                return new JsonDeserializer<String[]>() {
+                return new JsonDeserializer<>() {
                     @Override
                     protected String[] doDeserialize( JsonReader reader, JsonDeserializationContext ctx, JsonDeserializerParameters
                             params ) {
@@ -104,11 +104,11 @@ public class CommonJsonMapperTest extends GwtJacksonTestCase {
     }
 
     public void testSerializeUnexpectedException() {
-        final NullPointerException exception = new NullPointerException();
-        ObjectWriter<String> writer = new AbstractObjectWriter<String>( null ) {
+        NullPointerException exception = new NullPointerException();
+        ObjectWriter<String> writer = new AbstractObjectWriter<>( null ) {
             @Override
             protected JsonSerializer<String> newSerializer() {
-                return new JsonSerializer<String>() {
+                return new JsonSerializer<>() {
                     @Override
                     protected void doSerialize( JsonWriter writer, String value, JsonSerializationContext ctx,
                                                 JsonSerializerParameters params ) {
@@ -126,11 +126,11 @@ public class CommonJsonMapperTest extends GwtJacksonTestCase {
     }
 
     public void testSerializeUnexpectedExceptionUnwrapped() {
-        final NullPointerException exception = new NullPointerException();
-        ObjectWriter<String> writer = new AbstractObjectWriter<String>( null ) {
+        NullPointerException exception = new NullPointerException();
+        ObjectWriter<String> writer = new AbstractObjectWriter<>( null ) {
             @Override
             protected JsonSerializer<String> newSerializer() {
-                return new JsonSerializer<String>() {
+                return new JsonSerializer<>() {
                     @Override
                     protected void doSerialize( JsonWriter writer, String value, JsonSerializationContext ctx,
                                                 JsonSerializerParameters params ) {
@@ -148,11 +148,11 @@ public class CommonJsonMapperTest extends GwtJacksonTestCase {
     }
 
     public void testSerializeEncodingException() {
-        final JsonSerializationException jsonSerializationException = new JsonSerializationException();
-        ObjectWriter<String> writer = new AbstractObjectWriter<String>( null ) {
+        JsonSerializationException jsonSerializationException = new JsonSerializationException();
+        ObjectWriter<String> writer = new AbstractObjectWriter<>( null ) {
             @Override
             protected JsonSerializer<String> newSerializer() {
-                return new JsonSerializer<String>() {
+                return new JsonSerializer<>() {
                     @Override
                     protected void doSerialize( JsonWriter writer, String value, JsonSerializationContext ctx,
                                                 JsonSerializerParameters params ) {

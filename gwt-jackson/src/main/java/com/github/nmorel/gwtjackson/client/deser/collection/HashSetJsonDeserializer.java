@@ -37,7 +37,7 @@ public class HashSetJsonDeserializer<T> extends BaseSetJsonDeserializer<HashSet<
      * @return a new instance of {@link HashSetJsonDeserializer}
      */
     public static <T> HashSetJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new HashSetJsonDeserializer<T>( deserializer );
+        return new HashSetJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -50,6 +50,6 @@ public class HashSetJsonDeserializer<T> extends BaseSetJsonDeserializer<HashSet<
     /** {@inheritDoc} */
     @Override
     protected HashSet<T> newCollection() {
-        return new HashSet<T>();
+        return new HashSet<>();
     }
 }

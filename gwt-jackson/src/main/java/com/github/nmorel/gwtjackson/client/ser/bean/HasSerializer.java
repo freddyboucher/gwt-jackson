@@ -43,7 +43,7 @@ public abstract class HasSerializer<V, S extends JsonSerializer<V>> {
     /**
      * <p>newSerializer</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializer} object.
+     * @return a {@link JsonSerializer} object.
      */
     protected abstract JsonSerializer<?> newSerializer();
 }

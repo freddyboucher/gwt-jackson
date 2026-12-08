@@ -13,7 +13,7 @@ import com.google.common.collect.Sets;
 public final class FluentIterableTester extends AbstractTester {
 
     FluentIterable<Integer> createFluentIterable() {
-        return new FluentIterable<Integer>() {
+        return new FluentIterable<>() {
             private final Iterable<Integer> _iterable = Sets.newHashSet( 1, 2, 3 );
 
             @Override

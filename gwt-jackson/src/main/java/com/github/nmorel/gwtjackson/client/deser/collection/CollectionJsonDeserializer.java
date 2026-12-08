@@ -38,7 +38,7 @@ public class CollectionJsonDeserializer<T> extends BaseCollectionJsonDeserialize
      * @return a new instance of {@link CollectionJsonDeserializer}
      */
     public static <T> CollectionJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new CollectionJsonDeserializer<T>( deserializer );
+        return new CollectionJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -51,6 +51,6 @@ public class CollectionJsonDeserializer<T> extends BaseCollectionJsonDeserialize
     /** {@inheritDoc} */
     @Override
     protected Collection<T> newCollection() {
-        return new ArrayList<T>();
+        return new ArrayList<>();
     }
 }

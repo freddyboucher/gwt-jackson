@@ -38,7 +38,7 @@ public final class OptionalJsonSerializer<T> extends JsonSerializer<Optional<T>>
      * @return a new instance of {@link OptionalJsonSerializer}
      */
     public static <T> OptionalJsonSerializer<T> newInstance( JsonSerializer<T> serializer ) {
-        return new OptionalJsonSerializer<T>( serializer );
+        return new OptionalJsonSerializer<>( serializer );
     }
 
     private final JsonSerializer<T> serializer;

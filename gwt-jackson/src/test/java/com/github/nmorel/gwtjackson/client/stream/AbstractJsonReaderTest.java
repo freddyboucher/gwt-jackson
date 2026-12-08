@@ -23,7 +23,6 @@ import com.github.nmorel.gwtjackson.client.GwtJacksonTestCase;
 import com.github.nmorel.gwtjackson.client.exception.JsonDeserializationException;
 import com.github.nmorel.gwtjackson.client.stream.impl.MalformedJsonException;
 import com.github.nmorel.gwtjackson.client.stream.impl.StringReader;
-import com.google.gwt.core.client.JavaScriptObject;
 import com.google.gwt.core.client.JsArrayMixed;
 import com.google.gwt.core.client.JsArrayString;
 
@@ -37,7 +36,6 @@ import static com.github.nmorel.gwtjackson.client.stream.JsonToken.NULL;
 import static com.github.nmorel.gwtjackson.client.stream.JsonToken.NUMBER;
 import static com.github.nmorel.gwtjackson.client.stream.JsonToken.STRING;
 
-@SuppressWarnings("resource")
 public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
 
     public abstract JsonReader newJsonReader( String input );
@@ -45,8 +43,8 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
     public void testReadArray() {
         JsonReader reader = newJsonReader( "[true, true]" );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         reader.endArray();
         assertEquals( JsonToken.END_DOCUMENT, reader.peek() );
     }
@@ -164,7 +162,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
         JsonReader reader = newJsonReader( json );
         reader.beginObject();
         assertEquals( "hello", reader.nextName() );
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         assertEquals( "foo", reader.nextName() );
         reader.beginArray();
         assertEquals( "world", reader.nextString() );
@@ -403,8 +401,8 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
     public void testBooleans() {
         JsonReader reader = newJsonReader( "[true,false]" );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
-        assertEquals( false, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
+        assertFalse( reader.nextBoolean() );
         reader.endArray();
         assertEquals( JsonToken.END_DOCUMENT, reader.peek() );
     }
@@ -534,7 +532,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
         try {
             reader.nextLong();
             fail();
-        } catch ( NumberFormatException e ) {
+        } catch ( NumberFormatException ignored ) {
         }
     }
 
@@ -591,10 +589,10 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
     public void testMixedCaseLiterals() {
         JsonReader reader = newJsonReader( "[True,TruE,False,FALSE,NULL,nulL]" );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
-        assertEquals( true, reader.nextBoolean() );
-        assertEquals( false, reader.nextBoolean() );
-        assertEquals( false, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
+        assertFalse( reader.nextBoolean() );
+        assertFalse( reader.nextBoolean() );
         reader.nextNull();
         reader.nextNull();
         reader.endArray();
@@ -616,7 +614,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
         JsonReader reader = newJsonReader( "{\"a\":true," );
         reader.beginObject();
         assertEquals( "a", reader.nextName() );
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         try {
             reader.nextName();
             fail();
@@ -688,7 +686,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
             fail();
         } catch ( IllegalStateException expected ) {
         }
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         try {
             reader.nextString();
             fail();
@@ -771,13 +769,13 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
         reader.setLenient( true );
         reader.beginObject();
         assertEquals( "a", reader.nextName() );
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
 
         reader = newJsonReader( "{\"a\"=>true}" );
         reader.setLenient( true );
         reader.beginObject();
         assertEquals( "a", reader.nextName() );
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
     }
 
     public void testStrictNameValueSeparatorWithSkipValue() {
@@ -849,17 +847,17 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
         JsonReader reader = newJsonReader( "[// comment \n true]" );
         reader.setLenient( true );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
 
         reader = newJsonReader( "[# comment \n true]" );
         reader.setLenient( true );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
 
         reader = newJsonReader( "[/* comment */ true]" );
         reader.setLenient( true );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
     }
 
     public void testStrictCommentsWithSkipValue() {
@@ -1011,8 +1009,8 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
         JsonReader reader = newJsonReader( "[true;true]" );
         reader.setLenient( true );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
     }
 
     public void testStrictSemicolonDelimitedArrayWithSkipValue() {
@@ -1043,7 +1041,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
         reader.setLenient( true );
         reader.beginObject();
         assertEquals( "a", reader.nextName() );
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         assertEquals( "b", reader.nextName() );
     }
 
@@ -1062,7 +1060,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
     public void testStrictUnnecessaryArraySeparators() {
         JsonReader reader = newJsonReader( "[true,,true]" );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         try {
             reader.nextNull();
             fail();
@@ -1079,7 +1077,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
 
         reader = newJsonReader( "[true,]" );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         try {
             reader.nextNull();
             fail();
@@ -1099,22 +1097,22 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
         JsonReader reader = newJsonReader( "[true,,true]" );
         reader.setLenient( true );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         reader.nextNull();
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         reader.endArray();
 
         reader = newJsonReader( "[,true]" );
         reader.setLenient( true );
         reader.beginArray();
         reader.nextNull();
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         reader.endArray();
 
         reader = newJsonReader( "[true,]" );
         reader.setLenient( true );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         reader.nextNull();
         reader.endArray();
 
@@ -1129,7 +1127,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
     public void testStrictUnnecessaryArraySeparatorsWithSkipValue() {
         JsonReader reader = newJsonReader( "[true,,true]" );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         try {
             reader.skipValue();
             fail();
@@ -1146,7 +1144,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
 
         reader = newJsonReader( "[true,]" );
         reader.beginArray();
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         try {
             reader.skipValue();
             fail();
@@ -1178,7 +1176,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
         reader.setLenient( true );
         reader.beginArray();
         reader.endArray();
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         reader.beginObject();
         reader.endObject();
         assertEquals( JsonToken.END_DOCUMENT, reader.peek() );
@@ -1223,7 +1221,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
     public void testLenientTopLevelValueType() {
         JsonReader reader = newJsonReader( "true" );
         reader.setLenient( true );
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
     }
 
     public void testStrictTopLevelValueTypeWithSkipValue() {
@@ -1394,7 +1392,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
             reader.beginObject();
             assertEquals( "a", reader.nextName() );
         }
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         for ( int i = 0; i < 40; i++ ) {
             reader.endObject();
         }
@@ -1543,7 +1541,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
         assertEquals( NAME, reader.peek() );
         assertEquals( "", reader.nextName() );
         assertEquals( JsonToken.BOOLEAN, reader.peek() );
-        assertEquals( true, reader.nextBoolean() );
+        assertTrue( reader.nextBoolean() );
         assertEquals( JsonToken.END_OBJECT, reader.peek() );
         reader.endObject();
         assertEquals( JsonToken.END_DOCUMENT, reader.peek() );
@@ -1656,31 +1654,31 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
                 "\"2147483647\"," +
                 "\"2147483648\"," +
                 Integer.MIN_VALUE + "," +
-                (Long.valueOf( "" + Integer.MIN_VALUE ) - 1l) + "," +
+                (Long.parseLong( "" + Integer.MIN_VALUE ) - 1l) + "," +
                 Integer.MAX_VALUE + "," +
-                (Long.valueOf( "" + Integer.MAX_VALUE ) + 1l) + "," +
+                (Long.parseLong( "" + Integer.MAX_VALUE ) + 1l) + "," +
                 Long.MIN_VALUE + ", " +
                 "\"" + new BigInteger( Long.MIN_VALUE + "" ).subtract( BigInteger.ONE ) + "\"," +
                 Long.MAX_VALUE + ", " +
                 "\"" + new BigInteger( Long.MAX_VALUE + "" ).add( BigInteger.ONE ) + "\"" +
                 "]" );
         reader.beginArray();
-        assertEquals( new Integer( 123 ), reader.nextNumber() );
-        assertEquals( new Long( 12345678999l ), reader.nextNumber() );
-        assertEquals( new Double( 54878.45d ), reader.nextNumber() );
+        assertEquals( 123, reader.nextNumber() );
+        assertEquals( 12345678999l, reader.nextNumber() );
+        assertEquals( 54878.45d, reader.nextNumber() );
         try {
             reader.nextNumber();
             fail();
-        } catch ( NumberFormatException e ) {
+        } catch ( NumberFormatException ignored ) {
         }
         assertEquals( "literal", reader.nextString() );
-        assertEquals( new Double( -1545.78d ), reader.nextNumber() );
-        assertEquals( new Integer( 2147483647 ), reader.nextNumber() );
-        assertEquals( new Long( 2147483648l ), reader.nextNumber() );
+        assertEquals( -1545.78d, reader.nextNumber() );
+        assertEquals( 2147483647, reader.nextNumber() );
+        assertEquals( 2147483648l, reader.nextNumber() );
         assertEquals( Integer.MIN_VALUE, reader.nextNumber() );
-        assertEquals( Long.valueOf( "" + Integer.MIN_VALUE ) - 1l, reader.nextNumber() );
+        assertEquals( Long.parseLong( "" + Integer.MIN_VALUE ) - 1l, reader.nextNumber() );
         assertEquals( Integer.MAX_VALUE, reader.nextNumber() );
-        assertEquals( Long.valueOf( "" + Integer.MAX_VALUE ) + 1l, reader.nextNumber() );
+        assertEquals( Long.parseLong( "" + Integer.MAX_VALUE ) + 1l, reader.nextNumber() );
         assertEquals( Long.MIN_VALUE, reader.nextNumber() );
         assertEquals( new BigInteger( Long.MIN_VALUE + "" ).subtract( BigInteger.ONE ), reader.nextNumber() );
         assertEquals( Long.MAX_VALUE, reader.nextNumber() );
@@ -1836,7 +1834,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
             } else if ( expectation == NAME ) {
                 assertEquals( "name", reader.nextName() );
             } else if ( expectation == BOOLEAN ) {
-                assertEquals( false, reader.nextBoolean() );
+                assertFalse( reader.nextBoolean() );
             } else if ( expectation == STRING ) {
                 assertEquals( "string", reader.nextString() );
             } else if ( expectation == NUMBER ) {
@@ -1858,7 +1856,7 @@ public abstract class AbstractJsonReaderTest extends GwtJacksonTestCase {
     /**
      * Returns a reader that returns one character at a time.
      */
-    private StringReader reader( final String s ) {
+    private StringReader reader( String s ) {
         return new StringReader( s );
     }
 }

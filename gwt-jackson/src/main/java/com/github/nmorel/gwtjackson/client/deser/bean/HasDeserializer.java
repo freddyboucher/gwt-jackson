@@ -43,7 +43,7 @@ public abstract class HasDeserializer<V, S extends JsonDeserializer<V>> {
     /**
      * <p>newDeserializer</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonDeserializer} object.
+     * @return a {@link JsonDeserializer} object.
      */
     protected abstract JsonDeserializer<?> newDeserializer();
 }

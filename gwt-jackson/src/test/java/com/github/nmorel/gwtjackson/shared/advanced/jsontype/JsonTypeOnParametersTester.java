@@ -91,7 +91,7 @@ public final class JsonTypeOnParametersTester extends AbstractTester {
     }
 
     public void testSimpleListField( ObjectMapperTester<FieldWrapperBeanList> mapper ) {
-        ArrayList<FieldWrapperBean> list = new ArrayList<FieldWrapperBean>();
+        ArrayList<FieldWrapperBean> list = new ArrayList<>();
         list.add( new FieldWrapperBean( new StringWrapper( "foo" ) ) );
         FieldWrapperBeanList beanList = new FieldWrapperBeanList( list );
 

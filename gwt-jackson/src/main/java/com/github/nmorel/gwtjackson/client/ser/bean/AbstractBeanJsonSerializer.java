@@ -51,18 +51,18 @@ public abstract class AbstractBeanJsonSerializer<T> extends JsonSerializer<T> im
      * <p>Constructor for AbstractBeanJsonSerializer.</p>
      */
     protected AbstractBeanJsonSerializer() {
-        this.serializers = initSerializers();
-        this.defaultIdentityInfo = initIdentityInfo();
-        this.defaultTypeInfo = initTypeInfo();
-        this.subtypeClassToSerializer = initMapSubtypeClassToSerializer();
-        this.anyGetterPropertySerializer = initAnyGetterPropertySerializer();
+        serializers = initSerializers();
+        defaultIdentityInfo = initIdentityInfo();
+        defaultTypeInfo = initTypeInfo();
+        subtypeClassToSerializer = initMapSubtypeClassToSerializer();
+        anyGetterPropertySerializer = initAnyGetterPropertySerializer();
     }
 
     /**
      * Initialize the {@link Map} containing the property serializers. Returns an empty map if there are no properties to
      * serialize.
      *
-     * @return an array of {@link com.github.nmorel.gwtjackson.client.ser.bean.BeanPropertySerializer} objects.
+     * @return an array of {@link BeanPropertySerializer} objects.
      */
     protected BeanPropertySerializer[] initSerializers() {
         return new BeanPropertySerializer[0];
@@ -71,7 +71,7 @@ public abstract class AbstractBeanJsonSerializer<T> extends JsonSerializer<T> im
     /**
      * Initialize the {@link IdentitySerializationInfo}. Returns null if there is no {@link JsonIdentityInfo} annotation on bean.
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.ser.bean.IdentitySerializationInfo} object.
+     * @return a {@link IdentitySerializationInfo} object.
      */
     protected IdentitySerializationInfo<T> initIdentityInfo() {
         return null;
@@ -80,7 +80,7 @@ public abstract class AbstractBeanJsonSerializer<T> extends JsonSerializer<T> im
     /**
      * Initialize the {@link TypeSerializationInfo}. Returns null if there is no {@link JsonTypeInfo} annotation on bean.
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.ser.bean.TypeSerializationInfo} object.
+     * @return a {@link TypeSerializationInfo} object.
      */
     protected TypeSerializationInfo<T> initTypeInfo() {
         return null;
@@ -89,7 +89,7 @@ public abstract class AbstractBeanJsonSerializer<T> extends JsonSerializer<T> im
     /**
      * Initialize the {@link Map} containing the {@link SubtypeSerializer}. Returns an empty map if the bean has no subtypes.
      *
-     * @return a {@link java.util.Map} object.
+     * @return a {@link Map} object.
      */
     protected Map<Class, SubtypeSerializer> initMapSubtypeClassToSerializer() {
         return Collections.emptyMap();
@@ -98,7 +98,7 @@ public abstract class AbstractBeanJsonSerializer<T> extends JsonSerializer<T> im
     /**
      * Initialize the {@link AnyGetterPropertySerializer}. Returns null if there is no method annoted with {@link JsonAnyGetter} on bean.
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.ser.bean.AnyGetterPropertySerializer} object.
+     * @return a {@link AnyGetterPropertySerializer} object.
      */
     protected AnyGetterPropertySerializer<T> initAnyGetterPropertySerializer() {
         return null;
@@ -107,7 +107,7 @@ public abstract class AbstractBeanJsonSerializer<T> extends JsonSerializer<T> im
     /**
      * <p>getSerializedType</p>
      *
-     * @return a {@link java.lang.Class} object.
+     * @return a {@link Class} object.
      */
     public abstract Class getSerializedType();
 
@@ -137,9 +137,9 @@ public abstract class AbstractBeanJsonSerializer<T> extends JsonSerializer<T> im
                                      IdentitySerializationInfo<T> defaultIdentityInfo, TypeSerializationInfo<T> defaultTypeInfo ) {
 
         // Processing the parameters. We fallback to default if parameter is not present.
-        final IdentitySerializationInfo identityInfo = null == params.getIdentityInfo() ? defaultIdentityInfo : params.getIdentityInfo();
-        final TypeSerializationInfo typeInfo = null == params.getTypeInfo() ? defaultTypeInfo : params.getTypeInfo();
-        final Set<String> ignoredProperties = null == params.getIgnoredProperties() ? Collections.<String>emptySet() : params
+        IdentitySerializationInfo identityInfo = null == params.getIdentityInfo() ? defaultIdentityInfo : params.getIdentityInfo();
+        TypeSerializationInfo typeInfo = null == params.getTypeInfo() ? defaultTypeInfo : params.getTypeInfo();
+        Set<String> ignoredProperties = null == params.getIgnoredProperties() ? Collections.emptySet() : params
                 .getIgnoredProperties();
 
         if ( params.isUnwrapped() ) {

@@ -31,8 +31,8 @@ public class JParameterizedDeserializer extends JParameterizedMapper<JDeserializ
     /**
      * <p>Constructor for JParameterizedDeserializer.</p>
      *
-     * @param key a {@link com.github.nmorel.gwtjackson.rebind.type.JDeserializerType} object.
-     * @param json a {@link com.github.nmorel.gwtjackson.rebind.type.JDeserializerType} object.
+     * @param key a {@link JDeserializerType} object.
+     * @param json a {@link JDeserializerType} object.
      */
     public JParameterizedDeserializer( JDeserializerType key, JDeserializerType json ) {
         super( key, json );

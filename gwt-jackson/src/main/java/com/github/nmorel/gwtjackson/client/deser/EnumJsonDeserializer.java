@@ -38,7 +38,7 @@ public class EnumJsonDeserializer<E extends Enum<E>> extends JsonDeserializer<E>
      * @param <E> a E object.
      */
     public static <E extends Enum<E>> EnumJsonDeserializer<E> newInstance( Class<E> enumClass ) {
-        return new EnumJsonDeserializer<E>( enumClass );
+        return new EnumJsonDeserializer<>( enumClass );
     }
 
     private final Class<E> enumClass;
@@ -71,7 +71,7 @@ public class EnumJsonDeserializer<E extends Enum<E>> extends JsonDeserializer<E>
     /**
      * <p>Getter for the field <code>enumClass</code>.</p>
      *
-     * @return a {@link java.lang.Class} object.
+     * @return a {@link Class} object.
      */
     public Class<E> getEnumClass() {
         return enumClass;

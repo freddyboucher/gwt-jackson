@@ -83,30 +83,30 @@ final class BeanInfoBuilder {
     }
 
     BeanInfoBuilder( BeanInfo beanInfo ) {
-        this.type = beanInfo.getType();
-        this.parameterizedTypes = beanInfo.getParameterizedTypes();
-        this.builder = beanInfo.getBuilder();
-        this.creatorMethod = beanInfo.getCreatorMethod();
-        this.creatorParameters = beanInfo.getCreatorParameters();
-        this.creatorDefaultConstructor = beanInfo.isCreatorDefaultConstructor();
-        this.creatorDelegation = beanInfo.isCreatorDelegation();
-        this.typeInfo = beanInfo.getTypeInfo();
-        this.valuePropertyInfo = beanInfo.getValuePropertyInfo();
-        this.anyGetterPropertyInfo = beanInfo.getAnyGetterPropertyInfo();
-        this.anySetterPropertyInfo = beanInfo.getAnySetterPropertyInfo();
-        this.ignoredFields = beanInfo.getIgnoredFields();
+        type = beanInfo.getType();
+        parameterizedTypes = beanInfo.getParameterizedTypes();
+        builder = beanInfo.getBuilder();
+        creatorMethod = beanInfo.getCreatorMethod();
+        creatorParameters = beanInfo.getCreatorParameters();
+        creatorDefaultConstructor = beanInfo.isCreatorDefaultConstructor();
+        creatorDelegation = beanInfo.isCreatorDelegation();
+        typeInfo = beanInfo.getTypeInfo();
+        valuePropertyInfo = beanInfo.getValuePropertyInfo();
+        anyGetterPropertyInfo = beanInfo.getAnyGetterPropertyInfo();
+        anySetterPropertyInfo = beanInfo.getAnySetterPropertyInfo();
+        ignoredFields = beanInfo.getIgnoredFields();
 
-        this.fieldVisibility = beanInfo.getFieldVisibility();
-        this.getterVisibility = beanInfo.getGetterVisibility();
-        this.isGetterVisibility = beanInfo.getIsGetterVisibility();
-        this.setterVisibility = beanInfo.getSetterVisibility();
-        this.creatorVisibility = beanInfo.getCreatorVisibility();
+        fieldVisibility = beanInfo.getFieldVisibility();
+        getterVisibility = beanInfo.getGetterVisibility();
+        isGetterVisibility = beanInfo.getIsGetterVisibility();
+        setterVisibility = beanInfo.getSetterVisibility();
+        creatorVisibility = beanInfo.getCreatorVisibility();
 
-        this.ignoreUnknown = beanInfo.isIgnoreUnknown();
-        this.propertyOrderList = beanInfo.getPropertyOrderList();
-        this.propertyOrderAlphabetic = beanInfo.isPropertyOrderAlphabetic();
-        this.identityInfo = beanInfo.getIdentityInfo();
-        this.include = beanInfo.getInclude();
+        ignoreUnknown = beanInfo.isIgnoreUnknown();
+        propertyOrderList = beanInfo.getPropertyOrderList();
+        propertyOrderAlphabetic = beanInfo.isPropertyOrderAlphabetic();
+        identityInfo = beanInfo.getIdentityInfo();
+        include = beanInfo.getInclude();
     }
 
     void setType( JClassType type ) {
@@ -128,7 +128,7 @@ final class BeanInfoBuilder {
     /**
      * <p>Getter for the field <code>creatorParameters</code>.</p>
      *
-     * @return a {@link java.util.Map} object.
+     * @return a {@link Map} object.
      */
     public Map<String, JParameter> getCreatorParameters() {
         return creatorParameters;

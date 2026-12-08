@@ -103,12 +103,12 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
     /**
      * <p>Constructor for BeanJsonDeserializerCreator.</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param context a {@link com.google.gwt.core.ext.GeneratorContext} object.
-     * @param configuration a {@link com.github.nmorel.gwtjackson.rebind.RebindConfiguration} object.
-     * @param typeOracle a {@link com.github.nmorel.gwtjackson.rebind.JacksonTypeOracle} object.
-     * @param beanType a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
-     * @throws com.google.gwt.core.ext.UnableToCompleteException if any.
+     * @param logger a {@link TreeLogger} object.
+     * @param context a {@link GeneratorContext} object.
+     * @param configuration a {@link RebindConfiguration} object.
+     * @param typeOracle a {@link JacksonTypeOracle} object.
+     * @param beanType a {@link JClassType} object.
+     * @throws UnableToCompleteException if any.
      */
     public BeanJsonDeserializerCreator( TreeLogger logger, GeneratorContext context, RebindConfiguration configuration, JacksonTypeOracle
             typeOracle, JClassType beanType ) throws UnableToCompleteException {
@@ -297,7 +297,7 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
         // we don't use directly the property name to name our variable in case it contains invalid character
         ImmutableMap.Builder<String, String> propertyNameToVariableBuilder = ImmutableMap.builder();
 
-        List<String> requiredProperties = new ArrayList<String>();
+        List<String> requiredProperties = new ArrayList<>();
         int propertyIndex = 0;
         for ( String name : beanInfo.getCreatorParameters().keySet() ) {
             String variableName = String.format( INSTANCE_BUILDER_VARIABLE_FORMAT, propertyIndex++ );
@@ -318,12 +318,7 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
 
         if ( !requiredProperties.isEmpty() ) {
             CodeBlock code = CodeBlock.builder()
-                    .add( Joiner.on( ", " ).join( Collections2.transform( requiredProperties, new Function<String, Object>() {
-                        @Override
-                        public Object apply( String s ) {
-                            return "$S";
-                        }
-                    } ) ), requiredProperties.toArray() ).build();
+                    .add( Joiner.on( ", " ).join( Collections2.transform( requiredProperties, (Function<String, Object>) s -> "$S" ) ), requiredProperties.toArray() ).build();
 
             newInstanceMethodBuilder.addStatement( "$T requiredProperties = new $T($T.asList($L))",
                     ParameterizedTypeName.get( Set.class, String.class ),
@@ -483,10 +478,10 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
 
     private void buildInitPropertiesMethods( TypeSpec.Builder typeBuilder ) throws UnableToCompleteException {
 
-        List<PropertyInfo> ignoredProperties = new ArrayList<PropertyInfo>();
-        List<PropertyInfo> requiredProperties = new ArrayList<PropertyInfo>();
-        Map<PropertyInfo, JDeserializerType> deserializerProperties = new LinkedHashMap<PropertyInfo, JDeserializerType>();
-        List<PropertyInfo> backReferenceProperties = new ArrayList<PropertyInfo>();
+        List<PropertyInfo> ignoredProperties = new ArrayList<>();
+        List<PropertyInfo> requiredProperties = new ArrayList<>();
+        Map<PropertyInfo, JDeserializerType> deserializerProperties = new LinkedHashMap<>();
+        List<PropertyInfo> backReferenceProperties = new ArrayList<>();
 
         for ( PropertyInfo property : properties.values() ) {
             if ( null != beanInfo.getCreatorParameters() && beanInfo.getCreatorParameters().containsKey( property.getPropertyName() ) ) {
@@ -598,8 +593,8 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
         final String paramBean = "bean";
         final String paramProperty = "propertyName";
 
-        final Accessor accessor;
-        final Class superclass;
+        Accessor accessor;
+        Class superclass;
         if ( property.isAnySetter() ) {
             accessor = property.getSetterAccessor().get().getAccessor( paramBean, paramProperty, paramValue );
             superclass = AnySetterDeserializer.class;
@@ -649,7 +644,7 @@ public class BeanJsonDeserializerCreator extends AbstractBeanJsonCreator {
 
     private List<MethodSpec> buildCommonPropertyDeserializerMethods( PropertyInfo property, JDeserializerType deserializerType )
             throws UnableToCompleteException {
-        List<MethodSpec> result = new ArrayList<MethodSpec>();
+        List<MethodSpec> result = new ArrayList<>();
 
         result.add( MethodSpec.methodBuilder( "newDeserializer" )
                 .addModifiers( Modifier.PROTECTED )

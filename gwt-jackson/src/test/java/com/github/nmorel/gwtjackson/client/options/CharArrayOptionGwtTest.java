@@ -30,7 +30,7 @@ public class CharArrayOptionGwtTest extends GwtJacksonTestCase {
 
     public interface CharArrayMapper extends ObjectMapper<char[]> {
 
-        static CharArrayMapper INSTANCE = GWT.create( CharArrayMapper.class );
+        CharArrayMapper INSTANCE = GWT.create( CharArrayMapper.class );
     }
 
     public void testCharArraysAsString() {

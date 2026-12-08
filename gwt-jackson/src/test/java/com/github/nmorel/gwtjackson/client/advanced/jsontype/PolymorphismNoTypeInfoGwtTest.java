@@ -32,12 +32,12 @@ public class PolymorphismNoTypeInfoGwtTest extends GwtJacksonTestCase {
 
     public interface PolymorphismPersonMapper extends ObjectMapper<Person[]>, ObjectMapperTester<Person[]> {
 
-        static PolymorphismPersonMapper INSTANCE = GWT.create( PolymorphismPersonMapper.class );
+        PolymorphismPersonMapper INSTANCE = GWT.create( PolymorphismPersonMapper.class );
     }
 
     public interface PolymorphismEmployeeMapper extends ObjectMapper<Employee[]> {
 
-        static PolymorphismEmployeeMapper INSTANCE = GWT.create( PolymorphismEmployeeMapper.class );
+        PolymorphismEmployeeMapper INSTANCE = GWT.create( PolymorphismEmployeeMapper.class );
     }
 
     private PolymorphismNoTypeInfoTester tester = PolymorphismNoTypeInfoTester.INSTANCE;

@@ -50,7 +50,6 @@ public final class WildcardTester extends AbstractTester {
 
         @JsonCreator
         public Dog( @JsonProperty( "name" ) String name, @JsonProperty( "boneCount" ) int b ) {
-            super();
             this.name = name;
             boneCount = b;
         }
@@ -60,7 +59,6 @@ public final class WildcardTester extends AbstractTester {
 
         @JsonCreator
         public Cat( @JsonProperty( "name" ) String name ) {
-            super();
             this.name = name;
         }
     }
@@ -114,7 +112,7 @@ public final class WildcardTester extends AbstractTester {
     @JsonSubTypes( {@Type( value = EnumString.class, name = "string" )} )
     public static abstract class AbstractEnum<T extends Comparable<T>> {
 
-        private TreeMap<T, String> map = new TreeMap<T, String>();
+        private TreeMap<T, String> map = new TreeMap<>();
 
         public TreeMap<T, String> getMap() {
             return map;
@@ -239,7 +237,7 @@ public final class WildcardTester extends AbstractTester {
     }
 
     public void testSerializeGenericWildcard( ObjectWriterTester<GenericWildcard<Animal>> writer ) {
-        GenericWildcard<Animal> bean = new GenericWildcard<Animal>();
+        GenericWildcard<Animal> bean = new GenericWildcard<>();
         bean.generics = Arrays.asList( new Dog( "Bully", 120 ), new Cat( "Felix" ) );
 
         String expected;
@@ -298,7 +296,7 @@ public final class WildcardTester extends AbstractTester {
     }
 
     public void testSerializeBeanWithCustomEnumMap( ObjectWriterTester<BeanWithCustomEnumMap<String>> writer ) {
-        BeanWithCustomEnumMap<String> bean = new BeanWithCustomEnumMap<String>();
+        BeanWithCustomEnumMap<String> bean = new BeanWithCustomEnumMap<>();
         EnumString enums = new EnumString();
         enums.getMap().put( "Hello", "World" );
         bean.setEnumMap( enums );

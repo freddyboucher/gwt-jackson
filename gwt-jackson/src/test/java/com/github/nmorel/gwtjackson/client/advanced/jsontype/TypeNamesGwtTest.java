@@ -32,13 +32,13 @@ public class TypeNamesGwtTest extends GwtJacksonTestCase {
 
     public interface AnimalArrayMapper extends ObjectMapper<Animal[]>, ObjectMapperTester<Animal[]> {
 
-        static AnimalArrayMapper INSTANCE = GWT.create( AnimalArrayMapper.class );
+        AnimalArrayMapper INSTANCE = GWT.create( AnimalArrayMapper.class );
     }
 
     public interface AnimalMapMapper extends ObjectMapper<LinkedHashMap<String, Animal>>, ObjectMapperTester<LinkedHashMap<String,
             Animal>> {
 
-        static AnimalMapMapper INSTANCE = GWT.create( AnimalMapMapper.class );
+        AnimalMapMapper INSTANCE = GWT.create( AnimalMapMapper.class );
     }
 
     private TypeNamesTester tester = TypeNamesTester.INSTANCE;

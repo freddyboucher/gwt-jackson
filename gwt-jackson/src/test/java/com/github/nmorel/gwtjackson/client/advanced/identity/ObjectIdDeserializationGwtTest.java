@@ -39,42 +39,42 @@ public class ObjectIdDeserializationGwtTest extends GwtJacksonTestCase {
 
     public interface IdentifiableMapper extends ObjectReader<Identifiable>, ObjectReaderTester<Identifiable> {
 
-        static IdentifiableMapper INSTANCE = GWT.create( IdentifiableMapper.class );
+        IdentifiableMapper INSTANCE = GWT.create( IdentifiableMapper.class );
     }
 
     public interface UUIDNodeMapper extends ObjectMapper<UUIDNode>, ObjectMapperTester<UUIDNode> {
 
-        static UUIDNodeMapper INSTANCE = GWT.create( UUIDNodeMapper.class );
+        UUIDNodeMapper INSTANCE = GWT.create( UUIDNodeMapper.class );
     }
 
     public interface IdPropertyWrapperMapper extends ObjectReader<IdPropertyWrapper>, ObjectReaderTester<IdPropertyWrapper> {
 
-        static IdPropertyWrapperMapper INSTANCE = GWT.create( IdPropertyWrapperMapper.class );
+        IdPropertyWrapperMapper INSTANCE = GWT.create( IdPropertyWrapperMapper.class );
     }
 
     public interface IdParameterWrapperMapper extends ObjectReader<IdParameterWrapper>, ObjectReaderTester<IdParameterWrapper> {
 
-        static IdParameterWrapperMapper INSTANCE = GWT.create( IdParameterWrapperMapper.class );
+        IdParameterWrapperMapper INSTANCE = GWT.create( IdParameterWrapperMapper.class );
     }
 
     public interface IdentifiableCustomMapper extends ObjectReader<IdentifiableCustom>, ObjectReaderTester<IdentifiableCustom> {
 
-        static IdentifiableCustomMapper INSTANCE = GWT.create( IdentifiableCustomMapper.class );
+        IdentifiableCustomMapper INSTANCE = GWT.create( IdentifiableCustomMapper.class );
     }
 
     public interface IdPropertyWrapperExtMapper extends ObjectReader<IdPropertyWrapperExt>, ObjectReaderTester<IdPropertyWrapperExt> {
 
-        static IdPropertyWrapperExtMapper INSTANCE = GWT.create( IdPropertyWrapperExtMapper.class );
+        IdPropertyWrapperExtMapper INSTANCE = GWT.create( IdPropertyWrapperExtMapper.class );
     }
 
     public interface IdParameterWrapperExtMapper extends ObjectReader<IdParameterWrapperExt>, ObjectReaderTester<IdParameterWrapperExt> {
 
-        static IdParameterWrapperExtMapper INSTANCE = GWT.create( IdParameterWrapperExtMapper.class );
+        IdParameterWrapperExtMapper INSTANCE = GWT.create( IdParameterWrapperExtMapper.class );
     }
 
     public interface ListFinalPropertyIdMapper extends ObjectReader<ListFinalPropertyId>, ObjectReaderTester<ListFinalPropertyId> {
 
-        static ListFinalPropertyIdMapper INSTANCE = GWT.create( ListFinalPropertyIdMapper.class );
+        ListFinalPropertyIdMapper INSTANCE = GWT.create( ListFinalPropertyIdMapper.class );
     }
 
     private ObjectIdDeserializationTester tester = ObjectIdDeserializationTester.INSTANCE;

@@ -37,7 +37,7 @@ public class LinkedListJsonDeserializer<T> extends BaseListJsonDeserializer<Link
      * @return a new instance of {@link LinkedListJsonDeserializer}
      */
     public static <T> LinkedListJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new LinkedListJsonDeserializer<T>( deserializer );
+        return new LinkedListJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -50,6 +50,6 @@ public class LinkedListJsonDeserializer<T> extends BaseListJsonDeserializer<Link
     /** {@inheritDoc} */
     @Override
     protected LinkedList<T> newCollection() {
-        return new LinkedList<T>();
+        return new LinkedList<>();
     }
 }

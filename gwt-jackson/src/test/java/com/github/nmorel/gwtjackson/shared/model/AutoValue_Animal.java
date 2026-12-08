@@ -16,6 +16,8 @@
 
 package com.github.nmorel.gwtjackson.shared.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 final class AutoValue_Animal extends Animal {
 
     private final String name;
@@ -32,13 +34,13 @@ final class AutoValue_Animal extends Animal {
         this.numberOfLegs = numberOfLegs;
     }
 
-    @com.fasterxml.jackson.annotation.JsonProperty( value = "name" )
+    @JsonProperty( value = "name" )
     @Override
     public String name() {
         return name;
     }
 
-    @com.fasterxml.jackson.annotation.JsonProperty( value = "numberOfLegs" )
+    @JsonProperty( value = "numberOfLegs" )
     @Override
     public int numberOfLegs() {
         return numberOfLegs;
@@ -59,8 +61,8 @@ final class AutoValue_Animal extends Animal {
         }
         if ( o instanceof Animal ) {
             Animal that = (Animal) o;
-            return (this.name.equals( that.name() ))
-                    && (this.numberOfLegs == that.numberOfLegs());
+            return (name.equals( that.name() ))
+                    && (numberOfLegs == that.numberOfLegs());
         }
         return false;
     }
@@ -85,8 +87,8 @@ final class AutoValue_Animal extends Animal {
         }
 
         Builder( Animal source ) {
-            this.name = source.name();
-            this.numberOfLegs = source.numberOfLegs();
+            name = source.name();
+            numberOfLegs = source.numberOfLegs();
         }
 
         @Override
@@ -114,8 +116,8 @@ final class AutoValue_Animal extends Animal {
                 throw new IllegalStateException( "Missing required properties:" + missing );
             }
             return new AutoValue_Animal(
-                    this.name,
-                    this.numberOfLegs );
+                    name,
+                    numberOfLegs );
         }
     }
 }

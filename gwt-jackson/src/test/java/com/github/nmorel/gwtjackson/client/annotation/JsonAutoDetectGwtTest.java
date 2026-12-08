@@ -31,7 +31,7 @@ public class JsonAutoDetectGwtTest extends GwtJacksonTestCase {
 
     public interface JsonAutoDetectMapper extends ObjectMapper<BeanOne>, ObjectMapperTester<BeanOne> {
 
-        static JsonAutoDetectMapper INSTANCE = GWT.create( JsonAutoDetectMapper.class );
+        JsonAutoDetectMapper INSTANCE = GWT.create( JsonAutoDetectMapper.class );
     }
 
     private JsonAutoDetectTester tester = JsonAutoDetectTester.INSTANCE;

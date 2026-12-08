@@ -36,7 +36,7 @@ public class ObjectIdSerializer<I> {
      * <p>Constructor for ObjectIdSerializer.</p>
      *
      * @param id a I object.
-     * @param serializer a {@link com.github.nmorel.gwtjackson.client.JsonSerializer} object.
+     * @param serializer a {@link JsonSerializer} object.
      */
     public ObjectIdSerializer( I id, JsonSerializer<I> serializer ) {
         this.id = id;
@@ -46,8 +46,8 @@ public class ObjectIdSerializer<I> {
     /**
      * <p>serializeId</p>
      *
-     * @param writer a {@link com.github.nmorel.gwtjackson.client.stream.JsonWriter} object.
-     * @param ctx a {@link com.github.nmorel.gwtjackson.client.JsonSerializationContext} object.
+     * @param writer a {@link JsonWriter} object.
+     * @param ctx a {@link JsonSerializationContext} object.
      */
     public void serializeId( JsonWriter writer, JsonSerializationContext ctx ) {
         serializer.serialize( writer, id, ctx );

@@ -42,7 +42,7 @@ public abstract class AbstractIdentitySerializationInfo<T, I> extends HasSeriali
      * <p>Constructor for AbstractIdentitySerializationInfo.</p>
      *
      * @param alwaysAsId a boolean.
-     * @param propertyName a {@link java.lang.String} object.
+     * @param propertyName a {@link String} object.
      */
     protected AbstractIdentitySerializationInfo( boolean alwaysAsId, String propertyName ) {
         this.alwaysAsId = alwaysAsId;

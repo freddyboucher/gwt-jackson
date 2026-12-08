@@ -22,8 +22,6 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.github.nmorel.gwtjackson.shared.AbstractTester;
 import com.github.nmorel.gwtjackson.shared.ObjectMapperTester;
-import com.github.nmorel.gwtjackson.shared.ObjectReaderTester;
-import com.github.nmorel.gwtjackson.shared.ObjectWriterTester;
 
 /**
  * @author Nicolas Morel

@@ -128,14 +128,14 @@ public final class ObjectTester extends AbstractTester {
 
     public void testSerializeObject( ObjectWriterTester<ObjectWrapper> writer ) {
         ObjectWrapper wrapper = new ObjectWrapper();
-        wrapper.array = new ArrayList<String>( Arrays.asList( "Hello", "World", "!" ) );
+        wrapper.array = new ArrayList<>( Arrays.asList( "Hello", "World", "!" ) );
         wrapper.string = "Dumb";
         wrapper.decimal = 0.0148787d;
         wrapper.integer = 154514;
         wrapper.longNumber = 1545147777777777777l;
         wrapper.bool = true;
 
-        Map<String, Object> objectMap = new LinkedHashMap<String, Object>();
+        Map<String, Object> objectMap = new LinkedHashMap<>();
         objectMap.put( "first", "Dumb" );
         objectMap.put( "second", "and" );
         objectMap.put( "third", "Dumber" );
@@ -147,7 +147,7 @@ public final class ObjectTester extends AbstractTester {
         wrapper.object = inner;
         wrapper.objectWithTypeInfo = inner;
 
-        Map<Object, String> mapWithObjectKey = new LinkedHashMap<Object, String>();
+        Map<Object, String> mapWithObjectKey = new LinkedHashMap<>();
         mapWithObjectKey.put( new Person( "Steve", "Rogers" ), "Captain America" );
         mapWithObjectKey.put( new Person( "Anthony", "Stark" ), "Iron Man" );
         mapWithObjectKey.put( "Thor", "Thor" );
@@ -236,9 +236,9 @@ public final class ObjectTester extends AbstractTester {
 
         assertEquals( Arrays.asList( "Hello", "World", "!" ), bean.array );
         assertEquals( "Dumb", bean.string );
-        assertEquals( new Double( 0.0148787d ), bean.decimal );
-        assertEquals( new Integer( 154514 ), bean.integer );
-        assertEquals( new Long( 1545147777777777777l ), bean.longNumber );
+        assertEquals( 0.0148787d, bean.decimal );
+        assertEquals( 154514, bean.integer );
+        assertEquals( 1545147777777777777l, bean.longNumber );
         assertTrue( (Boolean) bean.bool );
 
         Map<String, Object> map = (Map<String, Object>) bean.map;

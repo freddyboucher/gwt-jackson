@@ -28,7 +28,7 @@ public abstract class AbstractObjectWriter<T> extends AbstractObjectMapper<T> im
     /**
      * <p>Constructor for AbstractObjectWriter.</p>
      *
-     * @param rootName a {@link java.lang.String} object.
+     * @param rootName a {@link String} object.
      */
     public AbstractObjectWriter( String rootName ) {
         super( rootName );

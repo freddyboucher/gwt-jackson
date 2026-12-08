@@ -24,7 +24,7 @@ import com.github.nmorel.gwtjackson.client.ser.EnumJsonSerializerTest.EnumTest;
  */
 public class EnumJsonSerializerTest extends AbstractJsonSerializerTest<EnumTest> {
 
-    protected static enum EnumTest {
+    protected enum EnumTest {
         ONE, TWO, THREE, FOUR
     }
 

@@ -25,7 +25,7 @@ import com.github.nmorel.gwtjackson.client.deser.EnumJsonDeserializerTest.EnumTe
  */
 public class EnumJsonDeserializerTest extends AbstractJsonDeserializerTest<EnumTest> {
 
-    protected static enum EnumTest {
+    protected enum EnumTest {
         ONE, TWO, THREE, FOUR
     }
 
@@ -43,7 +43,7 @@ public class EnumJsonDeserializerTest extends AbstractJsonDeserializerTest<EnumT
         try {
             assertDeserialization( null, "\"UNKNOWN\"" );
             fail( "IllegalArgumentException should be thrown!" );
-        } catch ( IllegalArgumentException ex ) {
+        } catch ( IllegalArgumentException ignored ) {
         }
         assertDeserialization( JsonDeserializationContext.builder().readUnknownEnumValuesAsNull( true ).build(), null, "\"UNKNOWN\"" );
     }

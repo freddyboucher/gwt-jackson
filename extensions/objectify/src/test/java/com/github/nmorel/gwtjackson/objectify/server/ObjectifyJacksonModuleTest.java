@@ -59,7 +59,7 @@ public class ObjectifyJacksonModuleTest extends AbstractJacksonTest {
 
     @Test
     public void testKey() throws Exception {
-        TypeReference<Key<Object>> typeReference = new TypeReference<Key<Object>>() {};
+        TypeReference<Key<Object>> typeReference = new TypeReference<>() {};
         KeyTester.INSTANCE.testSerialize( createWriter( typeReference ) );
         KeyTester.INSTANCE.testDeserialize( createReader( typeReference ) );
 
@@ -77,7 +77,7 @@ public class ObjectifyJacksonModuleTest extends AbstractJacksonTest {
 
     @Test
     public void testRef() throws Exception {
-        TypeReference<Ref<Object>> typeReference = new TypeReference<Ref<Object>>() {};
+        TypeReference<Ref<Object>> typeReference = new TypeReference<>() {};
         RefTester.INSTANCE.testSerialize( createWriter( typeReference ) );
         RefTester.INSTANCE.testDeserialize( createReader( typeReference ) );
 
@@ -98,7 +98,7 @@ public class ObjectifyJacksonModuleTest extends AbstractJacksonTest {
 
     @Test
     public void testBeanRef() throws Exception {
-        TypeReference<Ref<Bean>> typeReference = new TypeReference<Ref<Bean>>() {};
+        TypeReference<Ref<Bean>> typeReference = new TypeReference<>() {};
         BeanRefTester.INSTANCE.testSerialize( createWriter( typeReference ) );
         BeanRefTester.INSTANCE.testDeserialize( createReader( typeReference ) );
 
@@ -109,8 +109,7 @@ public class ObjectifyJacksonModuleTest extends AbstractJacksonTest {
 
     @Test
     public void testRawKeyKey() throws Exception {
-        TypeReference<Map<com.google.appengine.api.datastore.Key, Object>> typeReference = new TypeReference<Map<com.google.appengine.api
-                .datastore.Key, Object>>() {};
+        TypeReference<Map<com.google.appengine.api.datastore.Key, Object>> typeReference = new TypeReference<>() {};
         RawKeyKeyTester.INSTANCE.testSerialize( createWriter( typeReference ) );
         RawKeyKeyTester.INSTANCE.testDeserialize( createReader( typeReference ) );
 
@@ -121,7 +120,7 @@ public class ObjectifyJacksonModuleTest extends AbstractJacksonTest {
 
     @Test
     public void testKeyKey() throws Exception {
-        TypeReference<Map<Key<Object>, Object>> typeReference = new TypeReference<Map<Key<Object>, Object>>() {};
+        TypeReference<Map<Key<Object>, Object>> typeReference = new TypeReference<>() {};
         KeyKeyTester.INSTANCE.testSerialize( createWriter( typeReference ) );
         KeyKeyTester.INSTANCE.testDeserialize( createReader( typeReference ) );
 
@@ -132,7 +131,7 @@ public class ObjectifyJacksonModuleTest extends AbstractJacksonTest {
 
     @Test
     public void testRefKey() throws Exception {
-        TypeReference<Map<Ref<Object>, Object>> typeReference = new TypeReference<Map<Ref<Object>, Object>>() {};
+        TypeReference<Map<Ref<Object>, Object>> typeReference = new TypeReference<>() {};
         RefKeyTester.INSTANCE.testSerialize( createWriter( typeReference ) );
         RefKeyTester.INSTANCE.testDeserialize( createReader( typeReference ) );
 

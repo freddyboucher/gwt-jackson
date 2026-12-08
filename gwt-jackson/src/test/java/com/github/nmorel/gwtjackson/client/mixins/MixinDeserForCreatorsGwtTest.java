@@ -40,7 +40,7 @@ public class MixinDeserForCreatorsGwtTest extends GwtJacksonTestCase {
 
     public interface BaseClassReader extends ObjectReader<BaseClass>, ObjectReaderTester<BaseClass> {
 
-        static BaseClassReader INSTANCE = GWT.create( BaseClassReader.class );
+        BaseClassReader INSTANCE = GWT.create( BaseClassReader.class );
     }
 
     public void testForDefaultConstructor() {
@@ -52,7 +52,7 @@ public class MixinDeserForCreatorsGwtTest extends GwtJacksonTestCase {
     @JsonMixIns( {@JsonMixIn( target = BaseClass.class, mixIn = MixIn.class )} )
     public interface BaseClassMixInReader extends ObjectReader<BaseClass>, ObjectReaderTester<BaseClass> {
 
-        static BaseClassMixInReader INSTANCE = GWT.create( BaseClassMixInReader.class );
+        BaseClassMixInReader INSTANCE = GWT.create( BaseClassMixInReader.class );
     }
 
     public void testForConstructor() {
@@ -64,7 +64,7 @@ public class MixinDeserForCreatorsGwtTest extends GwtJacksonTestCase {
     @JsonMixIns( {@JsonMixIn( target = BaseClass.class, mixIn = MixInFactory.class )} )
     public interface BaseClassMixInFactoryReader extends ObjectReader<BaseClass>, ObjectReaderTester<BaseClass> {
 
-        static BaseClassMixInFactoryReader INSTANCE = GWT.create( BaseClassMixInFactoryReader.class );
+        BaseClassMixInFactoryReader INSTANCE = GWT.create( BaseClassMixInFactoryReader.class );
     }
 
     public void testForFactory() {
@@ -76,7 +76,7 @@ public class MixinDeserForCreatorsGwtTest extends GwtJacksonTestCase {
     @JsonMixIns( {@JsonMixIn( target = BaseClass2.class, mixIn = MixInIgnore.class )} )
     public interface BaseClass2MixInIgnoreReader extends ObjectReader<BaseClass2>, ObjectReaderTester<BaseClass2> {
 
-        static BaseClass2MixInIgnoreReader INSTANCE = GWT.create( BaseClass2MixInIgnoreReader.class );
+        BaseClass2MixInIgnoreReader INSTANCE = GWT.create( BaseClass2MixInIgnoreReader.class );
     }
 
     public void testForIgnoreCreator() {

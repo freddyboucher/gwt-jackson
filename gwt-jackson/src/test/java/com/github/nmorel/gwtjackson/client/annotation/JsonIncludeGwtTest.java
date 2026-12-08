@@ -44,7 +44,7 @@ public class JsonIncludeGwtTest extends GwtJacksonTestCase {
 
     public interface BeanJsonIncludeDefaultMapper extends ObjectWriter<BeanJsonInclude>, ObjectWriterTester<BeanJsonInclude> {
 
-        static BeanJsonIncludeDefaultMapper INSTANCE = GWT.create( BeanJsonIncludeDefaultMapper.class );
+        BeanJsonIncludeDefaultMapper INSTANCE = GWT.create( BeanJsonIncludeDefaultMapper.class );
     }
 
     public void testSerializeDefault() {
@@ -56,7 +56,7 @@ public class JsonIncludeGwtTest extends GwtJacksonTestCase {
     @JsonMixIns( value = {@JsonMixIn( target = BeanJsonInclude.class, mixIn = MixInIncludeAlways.class )} )
     public interface BeanJsonIncludeAlwaysMapper extends ObjectWriter<BeanJsonInclude>, ObjectWriterTester<BeanJsonInclude> {
 
-        static BeanJsonIncludeAlwaysMapper INSTANCE = GWT.create( BeanJsonIncludeAlwaysMapper.class );
+        BeanJsonIncludeAlwaysMapper INSTANCE = GWT.create( BeanJsonIncludeAlwaysMapper.class );
     }
 
     public void testSerializeAlways() {
@@ -69,7 +69,7 @@ public class JsonIncludeGwtTest extends GwtJacksonTestCase {
     @JsonMixIns( value = {@JsonMixIn( target = BeanJsonInclude.class, mixIn = MixInIncludeNonDefault.class )} )
     public interface BeanJsonIncludeNonDefaultMapper extends ObjectWriter<BeanJsonInclude>, ObjectWriterTester<BeanJsonInclude> {
 
-        static BeanJsonIncludeNonDefaultMapper INSTANCE = GWT.create( BeanJsonIncludeNonDefaultMapper.class );
+        BeanJsonIncludeNonDefaultMapper INSTANCE = GWT.create( BeanJsonIncludeNonDefaultMapper.class );
     }
 
     @Ignore("Include.NON_DEFAULT is not supported for Bean")
@@ -82,7 +82,7 @@ public class JsonIncludeGwtTest extends GwtJacksonTestCase {
     @JsonMixIns( value = {@JsonMixIn( target = BeanJsonInclude.class, mixIn = MixInIncludeNonEmpty.class )} )
     public interface BeanJsonIncludeNonEmptyMapper extends ObjectWriter<BeanJsonInclude>, ObjectWriterTester<BeanJsonInclude> {
 
-        static BeanJsonIncludeNonEmptyMapper INSTANCE = GWT.create( BeanJsonIncludeNonEmptyMapper.class );
+        BeanJsonIncludeNonEmptyMapper INSTANCE = GWT.create( BeanJsonIncludeNonEmptyMapper.class );
     }
 
     public void testSerializeNonEmpty() {
@@ -94,7 +94,7 @@ public class JsonIncludeGwtTest extends GwtJacksonTestCase {
     @JsonMixIns( value = {@JsonMixIn( target = BeanJsonInclude.class, mixIn = MixInIncludeNonNull.class )} )
     public interface BeanJsonIncludeNonNullMapper extends ObjectWriter<BeanJsonInclude>, ObjectWriterTester<BeanJsonInclude> {
 
-        static BeanJsonIncludeNonNullMapper INSTANCE = GWT.create( BeanJsonIncludeNonNullMapper.class );
+        BeanJsonIncludeNonNullMapper INSTANCE = GWT.create( BeanJsonIncludeNonNullMapper.class );
     }
 
     public void testSerializeNonNull() {
@@ -111,7 +111,7 @@ public class JsonIncludeGwtTest extends GwtJacksonTestCase {
     @JsonMixIns( value = {@JsonMixIn( target = BeanJsonInclude.class, mixIn = MixInIncludeNonAbsent.class )} )
     public interface BeanJsonIncludeNonAbsentMapper extends ObjectWriter<BeanJsonInclude>, ObjectWriterTester<BeanJsonInclude> {
 
-        static BeanJsonIncludeNonAbsentMapper INSTANCE = GWT.create( BeanJsonIncludeNonAbsentMapper.class );
+        BeanJsonIncludeNonAbsentMapper INSTANCE = GWT.create( BeanJsonIncludeNonAbsentMapper.class );
     }
 
     public void testSerializeNonAbsent() {
@@ -123,7 +123,7 @@ public class JsonIncludeGwtTest extends GwtJacksonTestCase {
     @JsonMixIns( value = {@JsonMixIn( target = BeanJsonInclude.class, mixIn = MixInIncludeUseDefaults.class )} )
     public interface BeanJsonIncludeUseDefaultsMapper extends ObjectWriter<BeanJsonInclude>, ObjectWriterTester<BeanJsonInclude> {
 
-        static BeanJsonIncludeUseDefaultsMapper INSTANCE = GWT.create( BeanJsonIncludeUseDefaultsMapper.class );
+        BeanJsonIncludeUseDefaultsMapper INSTANCE = GWT.create( BeanJsonIncludeUseDefaultsMapper.class );
     }
 
     public void testSerializeUseDefaults() {
@@ -135,7 +135,7 @@ public class JsonIncludeGwtTest extends GwtJacksonTestCase {
     public interface BeanJsonIncludeOnPropertiesMapper extends ObjectWriter<BeanJsonIncludeOnProperties>,
             ObjectWriterTester<BeanJsonIncludeOnProperties> {
 
-        static BeanJsonIncludeOnPropertiesMapper INSTANCE = GWT.create( BeanJsonIncludeOnPropertiesMapper.class );
+        BeanJsonIncludeOnPropertiesMapper INSTANCE = GWT.create( BeanJsonIncludeOnPropertiesMapper.class );
     }
 
     public void testSerializeProperties() {

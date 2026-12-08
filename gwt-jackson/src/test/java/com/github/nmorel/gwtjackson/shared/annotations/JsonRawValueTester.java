@@ -80,17 +80,17 @@ public final class JsonRawValueTester extends AbstractTester {
     /**********************************************************
      */
     public void testSimpleStringGetter( ObjectWriterTester<ClassGetter<String>> writer ) {
-        String result = writer.write( new ClassGetter<String>( "abc" ) );
+        String result = writer.write( new ClassGetter<>( "abc" ) );
         assertEquals( "{\"nonRaw\":\"abc\",\"raw\":abc,\"value\":abc}", result );
     }
 
     public void testSimpleNonStringGetter( ObjectWriterTester<ClassGetter<Integer>> writer ) {
-        String result = writer.write( new ClassGetter<Integer>( 123 ) );
+        String result = writer.write( new ClassGetter<>( 123 ) );
         assertEquals( "{\"nonRaw\":123,\"raw\":123,\"value\":123}", result );
     }
 
     public void testNullStringGetter( ObjectWriterTester<ClassGetter<String>> writer ) {
-        String result = writer.write( new ClassGetter<String>( null ) );
+        String result = writer.write( new ClassGetter<>( null ) );
         assertEquals( "{\"nonRaw\":null,\"raw\":null,\"value\":null}", result );
     }
 

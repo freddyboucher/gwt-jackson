@@ -33,7 +33,6 @@ public final class BooleanKeySerializer extends KeySerializer<Boolean> {
      *
      * @return an instance of {@link BooleanKeySerializer}
      */
-    @SuppressWarnings( "unchecked" )
     public static BooleanKeySerializer getInstance() {
         return INSTANCE;
     }

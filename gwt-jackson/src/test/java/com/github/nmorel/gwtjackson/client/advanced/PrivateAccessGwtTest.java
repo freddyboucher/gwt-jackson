@@ -30,7 +30,7 @@ public class PrivateAccessGwtTest extends GwtJacksonTestCase {
 
     public interface PrivateAccessMapper extends ObjectMapper<PrivateBean>, ObjectMapperTester<PrivateBean> {
 
-        static PrivateAccessMapper INSTANCE = GWT.create( PrivateAccessMapper.class );
+        PrivateAccessMapper INSTANCE = GWT.create( PrivateAccessMapper.class );
     }
 
     private PrivateAccessTester tester = PrivateAccessTester.INSTANCE;

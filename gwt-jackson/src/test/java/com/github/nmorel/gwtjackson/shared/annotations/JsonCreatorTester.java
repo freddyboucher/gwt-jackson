@@ -225,7 +225,7 @@ public final class JsonCreatorTester extends AbstractTester {
 
         @JsonCreator
         public BeanWithPropertiesOnlyPresentOnConstructor( @JsonProperty( "x" ) int x, @JsonProperty( "y" ) int y ) {
-            this.result = x * y;
+            result = x * y;
         }
 
         public int getResult() {
@@ -318,7 +318,7 @@ public final class JsonCreatorTester extends AbstractTester {
 
         @JsonValue
         public Map get() {
-            Map<String, Object> map = new LinkedHashMap<String, Object>();
+            Map<String, Object> map = new LinkedHashMap<>();
             map.put( "propertyA", a );
             map.put( "propertyB", b );
             return map;
@@ -460,7 +460,7 @@ public final class JsonCreatorTester extends AbstractTester {
         try {
             reader.read( input );
             fail( "Expected an exception because a required property is missing" );
-        } catch ( JsonDeserializationException e ) {
+        } catch ( JsonDeserializationException ignored ) {
         }
     }
 
@@ -603,7 +603,7 @@ public final class JsonCreatorTester extends AbstractTester {
     }
 
     public void testBeanWithMapConstructorDelegationAndTypeInfo( ObjectMapperTester<BeanWithMapConstructorDelegationAndTypeInfo> mapper ) {
-        Map<String, Object> map = new LinkedHashMap<String, Object>();
+        Map<String, Object> map = new LinkedHashMap<>();
         map.put( "propertyA", "string A" );
         map.put( "propertyB", 148 );
         BeanWithMapConstructorDelegationAndTypeInfo bean = new BeanWithMapConstructorDelegationAndTypeInfo( map );

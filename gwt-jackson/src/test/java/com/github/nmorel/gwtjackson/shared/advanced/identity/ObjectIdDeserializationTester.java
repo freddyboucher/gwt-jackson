@@ -106,7 +106,7 @@ public final class ObjectIdDeserializationTester extends AbstractTester {
 
         public IdParameterWrapper( @JsonProperty( "node" ) @JsonIdentityInfo( generator = ObjectIdGenerators.IntSequenceGenerator.class,
                 property = "@id" ) ValueParameterNode node ) {
-            this.test = node;
+            test = node;
         }
     }
 
@@ -179,7 +179,7 @@ public final class ObjectIdDeserializationTester extends AbstractTester {
 
         public IdParameterWrapperExt( @JsonProperty( "node" ) @JsonIdentityInfo( generator = ObjectIdGenerators.PropertyGenerator.class,
                 property = "customId" ) ValueParameterNodeExt node ) {
-            this.test = node;
+            test = node;
         }
     }
 

@@ -30,6 +30,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo.As;
 import com.github.nmorel.gwtjackson.client.JsonDeserializationContext;
 import com.github.nmorel.gwtjackson.client.JsonDeserializer;
 import com.github.nmorel.gwtjackson.client.JsonDeserializerParameters;
+import com.github.nmorel.gwtjackson.client.exception.JsonDeserializationException;
 import com.github.nmorel.gwtjackson.client.stream.JsonReader;
 import com.github.nmorel.gwtjackson.client.stream.JsonToken;
 
@@ -64,21 +65,21 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
      * <p>Constructor for AbstractBeanJsonDeserializer.</p>
      */
     protected AbstractBeanJsonDeserializer() {
-        this.instanceBuilder = initInstanceBuilder();
-        this.deserializers = initDeserializers();
-        this.backReferenceDeserializers = initBackReferenceDeserializers();
-        this.defaultIgnoredProperties = initIgnoredProperties();
-        this.requiredProperties = initRequiredProperties();
-        this.defaultIdentityInfo = initIdentityInfo();
-        this.defaultTypeInfo = initTypeInfo();
-        this.subtypeClassToDeserializer = initMapSubtypeClassToDeserializer();
-        this.anySetterDeserializer = initAnySetterDeserializer();
+        instanceBuilder = initInstanceBuilder();
+        deserializers = initDeserializers();
+        backReferenceDeserializers = initBackReferenceDeserializers();
+        defaultIgnoredProperties = initIgnoredProperties();
+        requiredProperties = initRequiredProperties();
+        defaultIdentityInfo = initIdentityInfo();
+        defaultTypeInfo = initTypeInfo();
+        subtypeClassToDeserializer = initMapSubtypeClassToDeserializer();
+        anySetterDeserializer = initAnySetterDeserializer();
     }
 
     /**
      * Initialize the {@link InstanceBuilder}. Returns null if the class isn't instantiable.
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.deser.bean.InstanceBuilder} object.
+     * @return a {@link InstanceBuilder} object.
      */
     protected InstanceBuilder<T> initInstanceBuilder() {
         return null;
@@ -88,7 +89,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
      * Initialize the {@link SimpleStringMap} containing the property deserializers. Returns an empty map if there are no properties to
      * deserialize.
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.deser.bean.SimpleStringMap} object.
+     * @return a {@link SimpleStringMap} object.
      */
     protected SimpleStringMap<BeanPropertyDeserializer<T, ?>> initDeserializers() {
         return SimpleStringMap.createObject().cast();
@@ -98,7 +99,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
      * Initialize the {@link SimpleStringMap} containing the back reference deserializers. Returns an empty map if there are no back
      * reference on the bean.
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.deser.bean.SimpleStringMap} object.
+     * @return a {@link SimpleStringMap} object.
      */
     protected SimpleStringMap<BackReferenceProperty<T, ?>> initBackReferenceDeserializers() {
         return SimpleStringMap.createObject().cast();
@@ -107,7 +108,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
     /**
      * Initialize the {@link Set} containing the ignored property names. Returns an empty set if there are no ignored properties.
      *
-     * @return a {@link java.util.Set} object.
+     * @return a {@link Set} object.
      */
     protected Set<String> initIgnoredProperties() {
         return Collections.emptySet();
@@ -116,7 +117,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
     /**
      * Initialize the {@link Set} containing the required property names. Returns an empty set if there are no required properties.
      *
-     * @return a {@link java.util.Set} object.
+     * @return a {@link Set} object.
      */
     protected Set<String> initRequiredProperties() {
         return Collections.emptySet();
@@ -125,7 +126,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
     /**
      * Initialize the {@link IdentityDeserializationInfo}. Returns null if there is no {@link JsonIdentityInfo} annotation on bean.
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.deser.bean.IdentityDeserializationInfo} object.
+     * @return a {@link IdentityDeserializationInfo} object.
      */
     protected IdentityDeserializationInfo<T> initIdentityInfo() {
         return null;
@@ -134,7 +135,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
     /**
      * Initialize the {@link TypeDeserializationInfo}. Returns null if there is no {@link JsonTypeInfo} annotation on bean.
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.deser.bean.TypeDeserializationInfo} object.
+     * @return a {@link TypeDeserializationInfo} object.
      */
     protected TypeDeserializationInfo<T> initTypeInfo() {
         return null;
@@ -143,7 +144,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
     /**
      * Initialize the {@link Map} containing the {@link SubtypeDeserializer}. Returns an empty map if the bean has no subtypes.
      *
-     * @return a {@link java.util.Map} object.
+     * @return a {@link Map} object.
      */
     protected Map<Class, SubtypeDeserializer> initMapSubtypeClassToDeserializer() {
         return Collections.emptyMap();
@@ -152,7 +153,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
     /**
      * Initialize the {@link AnySetterDeserializer}. Returns null if there is no method annoted with {@link JsonAnySetter} on bean.
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.deser.bean.AnySetterDeserializer} object.
+     * @return a {@link AnySetterDeserializer} object.
      */
     protected AnySetterDeserializer<T, ?> initAnySetterDeserializer() {
         return null;
@@ -161,7 +162,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
     /**
      * Whether encountering of unknown
      * properties should result in a failure (by throwing a
-     * {@link com.github.nmorel.gwtjackson.client.exception.JsonDeserializationException}) or not.
+     * {@link JsonDeserializationException}) or not.
      *
      * @return a boolean.
      */
@@ -172,7 +173,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
     /**
      * <p>getDeserializedType</p>
      *
-     * @return a {@link java.lang.Class} object.
+     * @return a {@link Class} object.
      */
     public abstract Class getDeserializedType();
 
@@ -181,8 +182,8 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
     public T doDeserialize( JsonReader reader, JsonDeserializationContext ctx, JsonDeserializerParameters params ) {
 
         // Processing the parameters. We fallback to default if parameter is not present.
-        final IdentityDeserializationInfo identityInfo = null == params.getIdentityInfo() ? defaultIdentityInfo : params.getIdentityInfo();
-        final TypeDeserializationInfo typeInfo = null == params.getTypeInfo() ? defaultTypeInfo : params.getTypeInfo();
+        IdentityDeserializationInfo identityInfo = null == params.getIdentityInfo() ? defaultIdentityInfo : params.getIdentityInfo();
+        TypeDeserializationInfo typeInfo = null == params.getTypeInfo() ? defaultTypeInfo : params.getTypeInfo();
 
         JsonToken token = reader.peek();
 
@@ -231,7 +232,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
                             break;
                         } else {
                             if ( null == bufferedProperties ) {
-                                bufferedProperties = new HashMap<String, String>();
+                                bufferedProperties = new HashMap<>();
                             }
                             bufferedProperties.put( name, reader.nextValue() );
                         }
@@ -302,21 +303,21 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
      * Deserializes all the properties of the bean. The {@link JsonReader} must be in a json object.
      */
     @Override
-    public final T deserializeInline( final JsonReader reader, final JsonDeserializationContext ctx, JsonDeserializerParameters params,
+    public final T deserializeInline( JsonReader reader, JsonDeserializationContext ctx, JsonDeserializerParameters params,
                                       IdentityDeserializationInfo identityInfo, TypeDeserializationInfo typeInfo, String type,
                                       Map<String, String> bufferedProperties ) {
-        final boolean ignoreUnknown = params.isIgnoreUnknown() || isDefaultIgnoreUnknown();
-        final Set<String> ignoredProperties;
+        boolean ignoreUnknown = params.isIgnoreUnknown() || isDefaultIgnoreUnknown();
+        Set<String> ignoredProperties;
         if ( null == params.getIgnoredProperties() ) {
             ignoredProperties = defaultIgnoredProperties;
         } else {
-            ignoredProperties = new HashSet<String>( defaultIgnoredProperties );
+            ignoredProperties = new HashSet<>( defaultIgnoredProperties );
             ignoredProperties.addAll( params.getIgnoredProperties() );
         }
 
         // we will remove the properties read from this list and check at the end it's empty
         Set<String> requiredPropertiesLeft = requiredProperties.isEmpty() ? Collections
-                .<String>emptySet() : new HashSet<String>( requiredProperties );
+                .emptySet() : new HashSet<>( requiredProperties );
 
         // we first look for identity. It can also buffer properties if it is not in current reader position.
         Object id = null;
@@ -349,7 +350,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
                         break;
                     } else {
                         if ( null == bufferedProperties ) {
-                            bufferedProperties = new HashMap<String, String>();
+                            bufferedProperties = new HashMap<>();
                         }
                         bufferedProperties.put( name, reader.nextValue() );
                     }
@@ -363,7 +364,7 @@ public abstract class AbstractBeanJsonDeserializer<T> extends JsonDeserializer<T
                         // the identity property is defined in constructor
                         propertyDeserializer = instanceBuilder.getParametersDeserializer().get( identityInfo.getPropertyName() );
                         id = propertyDeserializer.getDeserializer().deserialize( identityReader, ctx );
-                        bufferedPropertiesValues = new HashMap<String, Object>( 1 );
+                        bufferedPropertiesValues = new HashMap<>( 1 );
                         bufferedPropertiesValues.put( identityInfo.getPropertyName(), id );
                     } else {
                         id = propertyDeserializer.getDeserializer().deserialize( identityReader, ctx );

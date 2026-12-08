@@ -70,7 +70,7 @@ public final class PropertyAccessors {
     /**
      * <p>Getter for the field <code>propertyName</code>.</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getPropertyName() {
         return propertyName;
@@ -79,7 +79,7 @@ public final class PropertyAccessors {
     /**
      * <p>Getter for the field <code>field</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<JField> getField() {
         return field;
@@ -88,7 +88,7 @@ public final class PropertyAccessors {
     /**
      * <p>Getter for the field <code>getter</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<JMethod> getGetter() {
         return getter;
@@ -97,7 +97,7 @@ public final class PropertyAccessors {
     /**
      * <p>Getter for the field <code>setter</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<JMethod> getSetter() {
         return setter;
@@ -106,7 +106,7 @@ public final class PropertyAccessors {
     /**
      * <p>Getter for the field <code>parameter</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<JParameter> getParameter() {
         return parameter;
@@ -115,7 +115,7 @@ public final class PropertyAccessors {
     /**
      * <p>isAnnotationPresentOnField</p>
      *
-     * @param annotation a {@link java.lang.Class} object.
+     * @param annotation a {@link Class} object.
      * @param <T> the type
      * @return a boolean.
      */
@@ -126,7 +126,7 @@ public final class PropertyAccessors {
     /**
      * <p>isAnnotationPresentOnGetter</p>
      *
-     * @param annotation a {@link java.lang.Class} object.
+     * @param annotation a {@link Class} object.
      * @param <T> the type
      * @return a boolean.
      */
@@ -137,7 +137,7 @@ public final class PropertyAccessors {
     /**
      * <p>isAnnotationPresentOnSetter</p>
      *
-     * @param annotation a {@link java.lang.Class} object.
+     * @param annotation a {@link Class} object.
      * @param <T> the type
      * @return a boolean.
      */
@@ -148,9 +148,9 @@ public final class PropertyAccessors {
     /**
      * <p>getAnnotation</p>
      *
-     * @param annotation a {@link java.lang.String} object.
+     * @param annotation a {@link String} object.
      * @param <T> the type
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public <T extends Annotation> Optional<T> getAnnotation( String annotation ) {
         return CreatorUtils.getAnnotation( annotation, accessors );
@@ -159,9 +159,9 @@ public final class PropertyAccessors {
     /**
      * <p>getAnnotation</p>
      *
-     * @param annotation a {@link java.lang.Class} object.
+     * @param annotation a {@link Class} object.
      * @param <T> the type
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public <T extends Annotation> Optional<T> getAnnotation( Class<T> annotation ) {
         return CreatorUtils.getAnnotation( annotation, accessors );

@@ -35,12 +35,12 @@ public class JsonTypeWithEnumGwtTest extends GwtJacksonTestCase {
 
     public interface HasCodeWrapperBeanMapper extends ObjectMapper<HasCodeWrapperBean>, ObjectMapperTester<HasCodeWrapperBean> {
 
-        static HasCodeWrapperBeanMapper INSTANCE = GWT.create( HasCodeWrapperBeanMapper.class );
+        HasCodeWrapperBeanMapper INSTANCE = GWT.create( HasCodeWrapperBeanMapper.class );
     }
 
     public interface HasCodeListWriter extends ObjectWriter<List<HasCode>>, ObjectWriterTester<List<HasCode>> {
 
-        static HasCodeListWriter INSTANCE = GWT.create( HasCodeListWriter.class );
+        HasCodeListWriter INSTANCE = GWT.create( HasCodeListWriter.class );
     }
 
     private JsonTypeWithEnumTester tester = JsonTypeWithEnumTester.INSTANCE;

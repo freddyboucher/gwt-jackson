@@ -51,7 +51,7 @@ public final class BeanTypeInfo {
     /**
      * <p>Getter for the field <code>use</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonTypeInfo.Id} object.
+     * @return a {@link Id} object.
      */
     public Id getUse() {
         return use;
@@ -60,7 +60,7 @@ public final class BeanTypeInfo {
     /**
      * <p>Getter for the field <code>include</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonTypeInfo.As} object.
+     * @return a {@link As} object.
      */
     public As getInclude() {
         return include;
@@ -69,7 +69,7 @@ public final class BeanTypeInfo {
     /**
      * <p>Getter for the field <code>propertyName</code>.</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getPropertyName() {
         return propertyName;
@@ -78,7 +78,7 @@ public final class BeanTypeInfo {
     /**
      * <p>Getter for the field <code>mapTypeToSerializationMetadata</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableMap} object.
+     * @return a {@link ImmutableMap} object.
      */
     public ImmutableMap<JClassType, String> getMapTypeToSerializationMetadata() {
         return mapTypeToSerializationMetadata;
@@ -87,7 +87,7 @@ public final class BeanTypeInfo {
     /**
      * <p>Getter for the field <code>mapTypeToDeserializationMetadata</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableMap} object.
+     * @return a {@link ImmutableMap} object.
      */
     public ImmutableMap<JClassType, String> getMapTypeToDeserializationMetadata() {
         return mapTypeToDeserializationMetadata;

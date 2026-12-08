@@ -96,7 +96,7 @@ public final class RebindConfiguration {
             this.key = key;
         }
 
-        abstract Map<Class, Class> getMapperTypeConfiguration( final AbstractConfiguration configuration );
+        abstract Map<Class, Class> getMapperTypeConfiguration( AbstractConfiguration configuration );
 
         boolean isSerializer() {
             return serializer;
@@ -159,15 +159,15 @@ public final class RebindConfiguration {
 
     private final JacksonTypeOracle typeOracle;
 
-    private final Map<String, MapperInstance> serializers = new HashMap<String, MapperInstance>();
+    private final Map<String, MapperInstance> serializers = new HashMap<>();
 
-    private final Map<String, MapperInstance> deserializers = new HashMap<String, MapperInstance>();
+    private final Map<String, MapperInstance> deserializers = new HashMap<>();
 
-    private final Map<String, MapperInstance> keySerializers = new HashMap<String, MapperInstance>();
+    private final Map<String, MapperInstance> keySerializers = new HashMap<>();
 
-    private final Map<String, MapperInstance> keyDeserializers = new HashMap<String, MapperInstance>();
+    private final Map<String, MapperInstance> keyDeserializers = new HashMap<>();
 
-    private final Map<String, JClassType> mixInAnnotations = new HashMap<String, JClassType>();
+    private final Map<String, JClassType> mixInAnnotations = new HashMap<>();
 
     private final JClassType rootMapperClass;
 
@@ -175,7 +175,7 @@ public final class RebindConfiguration {
 
     // If the user adds an annotation on mapper, we have to make distinct serializer/deserializer for the impacted types.
     // For now, it means any types and associated subtypes targeted by a mix-in annotation
-    private final Set<JClassType> specificTypes = new HashSet<JClassType>();
+    private final Set<JClassType> specificTypes = new HashSet<>();
 
     private final ImmutableSet<JClassType> allSupportedSerializationClass;
 
@@ -196,11 +196,11 @@ public final class RebindConfiguration {
     /**
      * <p>Constructor for RebindConfiguration.</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param context a {@link com.google.gwt.core.ext.GeneratorContext} object.
-     * @param typeOracle a {@link com.github.nmorel.gwtjackson.rebind.JacksonTypeOracle} object.
-     * @param rootMapperClass a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
-     * @throws com.google.gwt.core.ext.UnableToCompleteException if any.
+     * @param logger a {@link TreeLogger} object.
+     * @param context a {@link GeneratorContext} object.
+     * @param typeOracle a {@link JacksonTypeOracle} object.
+     * @param rootMapperClass a {@link JClassType} object.
+     * @throws UnableToCompleteException if any.
      */
     public RebindConfiguration( TreeLogger logger, GeneratorContext context, JacksonTypeOracle typeOracle, JClassType rootMapperClass )
             throws UnableToCompleteException {
@@ -208,14 +208,14 @@ public final class RebindConfiguration {
         this.context = context;
         this.typeOracle = typeOracle;
         this.rootMapperClass = rootMapperClass;
-        this.rootMapperHash = new BigInteger( 1, Md5Utils.getMd5Digest( rootMapperClass.getQualifiedSourceName().getBytes() ) )
+        rootMapperHash = new BigInteger( 1, Md5Utils.getMd5Digest( rootMapperClass.getQualifiedSourceName().getBytes() ) )
                 .toString( 16 );
 
         List<AbstractConfiguration> configurations = getAllConfigurations();
 
         Builder<JClassType> allSupportedSerializationClassBuilder = ImmutableSet.builder();
         Builder<JClassType> allSupportedDeserializationClassBuilder = ImmutableSet.builder();
-        List<String> whitelist = new ArrayList<String>();
+        List<String> whitelist = new ArrayList<>();
 
         JsonAutoDetect.Visibility fieldVisibility = JsonAutoDetect.Visibility.DEFAULT;
         JsonAutoDetect.Visibility getterVisibility = JsonAutoDetect.Visibility.DEFAULT;
@@ -237,15 +237,15 @@ public final class RebindConfiguration {
             creatorVisibility = configuration.getCreatorVisibility();
         }
 
-        this.allSupportedSerializationClass = allSupportedSerializationClassBuilder.build();
-        this.allSupportedDeserializationClass = allSupportedDeserializationClassBuilder.build();
-        this.additionalSupportedTypes = new TypeFilter( logger, whitelist );
+        allSupportedSerializationClass = allSupportedSerializationClassBuilder.build();
+        allSupportedDeserializationClass = allSupportedDeserializationClassBuilder.build();
+        additionalSupportedTypes = new TypeFilter( logger, whitelist );
 
-        this.defaultFieldVisibility = fieldVisibility;
-        this.defaultGetterVisibility = getterVisibility;
-        this.defaultIsGetterVisibility = isGetterVisibility;
-        this.defaultSetterVisibility = setterVisibility;
-        this.defaultCreatorVisibility = creatorVisibility;
+        defaultFieldVisibility = fieldVisibility;
+        defaultGetterVisibility = getterVisibility;
+        defaultIsGetterVisibility = isGetterVisibility;
+        defaultSetterVisibility = setterVisibility;
+        defaultCreatorVisibility = creatorVisibility;
     }
 
     /**
@@ -284,7 +284,7 @@ public final class RebindConfiguration {
      * @param allSupportedSerializationClassBuilder builder aggregating all the types that have a serializer
      * @param allSupportedDeserializationClassBuilder builder aggregating all the types that have a deserializer
      */
-    private void addMappers( final AbstractConfiguration configuration, final MapperType mapperType, Builder<JClassType>
+    private void addMappers( AbstractConfiguration configuration, MapperType mapperType, Builder<JClassType>
             allSupportedSerializationClassBuilder, Builder<JClassType> allSupportedDeserializationClassBuilder ) throws
             UnableToCompleteException {
         Map<Class, Class> configuredMapper = mapperType.getMapperTypeConfiguration( configuration );
@@ -527,8 +527,8 @@ public final class RebindConfiguration {
     /**
      * Return a {@link MapperInstance} instantiating the serializer for the given type
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @param type a {@link JType} object.
+     * @return a {@link Optional} object.
      */
     public Optional<MapperInstance> getSerializer( JType type ) {
         return Optional.fromNullable( serializers.get( type.getQualifiedSourceName() ) );
@@ -537,8 +537,8 @@ public final class RebindConfiguration {
     /**
      * Return a {@link MapperInstance} instantiating the deserializer for the given type
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @param type a {@link JType} object.
+     * @return a {@link Optional} object.
      */
     public Optional<MapperInstance> getDeserializer( JType type ) {
         return Optional.fromNullable( deserializers.get( type.getQualifiedSourceName() ) );
@@ -547,8 +547,8 @@ public final class RebindConfiguration {
     /**
      * Return a {@link MapperInstance} instantiating the key serializer for the given type
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @param type a {@link JType} object.
+     * @return a {@link Optional} object.
      */
     public Optional<MapperInstance> getKeySerializer( JType type ) {
         return Optional.fromNullable( keySerializers.get( type.getQualifiedSourceName() ) );
@@ -557,8 +557,8 @@ public final class RebindConfiguration {
     /**
      * Return a {@link MapperInstance} instantiating the key deserializer for the given type
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @param type a {@link JType} object.
+     * @return a {@link Optional} object.
      */
     public Optional<MapperInstance> getKeyDeserializer( JType type ) {
         return Optional.fromNullable( keyDeserializers.get( type.getQualifiedSourceName() ) );
@@ -567,8 +567,8 @@ public final class RebindConfiguration {
     /**
      * Return the mixin type for the given type
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @param type a {@link JType} object.
+     * @return a {@link Optional} object.
      */
     public Optional<JClassType> getMixInAnnotations( JType type ) {
         return Optional.fromNullable( mixInAnnotations.get( type.getQualifiedSourceName() ) );
@@ -586,7 +586,7 @@ public final class RebindConfiguration {
     /**
      * <p>Getter for the field <code>rootMapperHash</code>.</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getRootMapperHash() {
         return rootMapperHash;
@@ -605,8 +605,8 @@ public final class RebindConfiguration {
     /**
      * <p>isTypeSupportedForSerialization</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param classType a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
+     * @param logger a {@link TreeLogger} object.
+     * @param classType a {@link JClassType} object.
      * @return a boolean.
      */
     public boolean isTypeSupportedForSerialization( TreeLogger logger, JClassType classType ) {
@@ -617,8 +617,8 @@ public final class RebindConfiguration {
     /**
      * <p>isTypeSupportedForDeserialization</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param classType a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
+     * @param logger a {@link TreeLogger} object.
+     * @param classType a {@link JClassType} object.
      * @return a boolean.
      */
     public boolean isTypeSupportedForDeserialization( TreeLogger logger, JClassType classType ) {
@@ -629,7 +629,7 @@ public final class RebindConfiguration {
     /**
      * <p>Getter for the field <code>defaultFieldVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getDefaultFieldVisibility() {
         return defaultFieldVisibility;
@@ -638,7 +638,7 @@ public final class RebindConfiguration {
     /**
      * <p>Getter for the field <code>defaultGetterVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getDefaultGetterVisibility() {
         return defaultGetterVisibility;
@@ -647,7 +647,7 @@ public final class RebindConfiguration {
     /**
      * <p>Getter for the field <code>defaultIsGetterVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getDefaultIsGetterVisibility() {
         return defaultIsGetterVisibility;
@@ -656,7 +656,7 @@ public final class RebindConfiguration {
     /**
      * <p>Getter for the field <code>defaultSetterVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getDefaultSetterVisibility() {
         return defaultSetterVisibility;
@@ -665,7 +665,7 @@ public final class RebindConfiguration {
     /**
      * <p>Getter for the field <code>defaultCreatorVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getDefaultCreatorVisibility() {
         return defaultCreatorVisibility;

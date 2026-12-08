@@ -17,11 +17,11 @@
 
 package com.github.nmorel.gwtjackson.client.stream.impl;
 
-import com.github.nmorel.gwtjackson.client.exception.JsonDeserializationException;
+import com.github.nmorel.gwtjackson.client.exception.JsonDeserializationException;import com.github.nmorel.gwtjackson.client.stream.JsonReader;
 
 /**
  * Thrown when a reader encounters malformed JSON. Some syntax errors can be
- * ignored by calling {@link com.github.nmorel.gwtjackson.client.stream.JsonReader#setLenient(boolean)}.
+ * ignored by calling {@link JsonReader#setLenient(boolean)}.
  *
  * @author nicolasmorel
  * @version $Id: $
@@ -35,7 +35,7 @@ public final class MalformedJsonException extends JsonDeserializationException
   /**
    * <p>Constructor for MalformedJsonException.</p>
    *
-   * @param msg a {@link java.lang.String} object.
+   * @param msg a {@link String} object.
    */
   public MalformedJsonException(String msg) {
     super(msg);

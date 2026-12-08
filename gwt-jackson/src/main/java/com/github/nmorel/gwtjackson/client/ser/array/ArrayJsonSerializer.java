@@ -38,7 +38,7 @@ public class ArrayJsonSerializer<T> extends JsonSerializer<T[]> {
      * @return a new instance of {@link ArrayJsonSerializer}
      */
     public static <T> ArrayJsonSerializer<T> newInstance( JsonSerializer<T> serializer ) {
-        return new ArrayJsonSerializer<T>( serializer );
+        return new ArrayJsonSerializer<>( serializer );
     }
 
     private final JsonSerializer<T> serializer;

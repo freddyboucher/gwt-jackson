@@ -71,9 +71,9 @@ public abstract class JMapperType {
      * <p>Constructor for JMapperType.</p>
      *
      * @param beanMapper a boolean.
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
-     * @param instance a {@link com.squareup.javapoet.CodeBlock} object.
-     * @param parameters a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableList} object.
+     * @param type a {@link JType} object.
+     * @param instance a {@link CodeBlock} object.
+     * @param parameters a {@link ImmutableList} object.
      */
     protected JMapperType( boolean beanMapper, JType type, CodeBlock instance, ImmutableList<? extends JMapperType> parameters ) {
         this.beanMapper = beanMapper;
@@ -94,7 +94,7 @@ public abstract class JMapperType {
     /**
      * <p>Getter for the field <code>type</code>.</p>
      *
-     * @return a {@link com.google.gwt.core.ext.typeinfo.JType} object.
+     * @return a {@link JType} object.
      */
     public final JType getType() {
         return type;
@@ -103,7 +103,7 @@ public abstract class JMapperType {
     /**
      * <p>Getter for the field <code>instance</code>.</p>
      *
-     * @return a {@link com.squareup.javapoet.CodeBlock} object.
+     * @return a {@link CodeBlock} object.
      */
     public final CodeBlock getInstance() {
         return instance;
@@ -112,7 +112,7 @@ public abstract class JMapperType {
     /**
      * <p>Getter for the field <code>parameters</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableList} object.
+     * @return a {@link ImmutableList} object.
      */
     public final ImmutableList<? extends JMapperType> getParameters() {
         return parameters;

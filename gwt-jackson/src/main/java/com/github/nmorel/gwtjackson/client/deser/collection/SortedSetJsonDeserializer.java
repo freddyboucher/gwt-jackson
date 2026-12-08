@@ -38,7 +38,7 @@ public final class SortedSetJsonDeserializer<T> extends BaseSortedSetJsonDeseria
      * @return a new instance of {@link SortedSetJsonDeserializer}
      */
     public static <T> SortedSetJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new SortedSetJsonDeserializer<T>( deserializer );
+        return new SortedSetJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -51,6 +51,6 @@ public final class SortedSetJsonDeserializer<T> extends BaseSortedSetJsonDeseria
     /** {@inheritDoc} */
     @Override
     protected SortedSet<T> newCollection() {
-        return new TreeSet<T>();
+        return new TreeSet<>();
     }
 }

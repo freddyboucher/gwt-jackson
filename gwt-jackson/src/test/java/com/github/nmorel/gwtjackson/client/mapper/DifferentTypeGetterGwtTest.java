@@ -10,7 +10,7 @@ import com.google.gwt.core.client.GWT;
 public class DifferentTypeGetterGwtTest extends GwtJacksonTestCase {
 	
 	public interface DifferentTypeGetterBeanMapper extends ObjectMapper<DifferentTypeGetterBean>, ObjectMapperTester<DifferentTypeGetterBean> {
-        static DifferentTypeGetterBeanMapper INSTANCE = GWT.create( DifferentTypeGetterBeanMapper.class );
+        DifferentTypeGetterBeanMapper INSTANCE = GWT.create( DifferentTypeGetterBeanMapper.class );
     }
 	
 	public void testDifferentTypeGetter() {

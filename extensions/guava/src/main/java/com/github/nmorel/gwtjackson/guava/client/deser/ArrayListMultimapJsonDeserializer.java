@@ -41,7 +41,7 @@ public final class ArrayListMultimapJsonDeserializer<K, V> extends BaseMultimapJ
      */
     public static <K, V> ArrayListMultimapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                               JsonDeserializer<V> valueDeserializer ) {
-        return new ArrayListMultimapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new ArrayListMultimapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**

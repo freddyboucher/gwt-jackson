@@ -82,7 +82,7 @@ public final class ObjectIdTester extends AbstractTester {
 
         public void add( Employee e ) {
             if ( employees == null ) {
-                employees = new ArrayList<Employee>();
+                employees = new ArrayList<>();
             }
             employees.add( e );
         }
@@ -109,7 +109,7 @@ public final class ObjectIdTester extends AbstractTester {
             this.id = id;
             this.name = name;
             this.manager = manager;
-            reports = new ArrayList<Employee>();
+            reports = new ArrayList<>();
         }
 
         public Employee addReport( Employee e ) {

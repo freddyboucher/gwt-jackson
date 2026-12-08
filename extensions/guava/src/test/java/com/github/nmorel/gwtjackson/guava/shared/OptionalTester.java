@@ -100,7 +100,7 @@ public final class OptionalTester extends AbstractTester {
     }
 
     public void testSerializeGeneric( ObjectWriterTester<Optional<OptionalGenericData<String>>> writer ) {
-        OptionalGenericData<String> data = new OptionalGenericData<String>();
+        OptionalGenericData<String> data = new OptionalGenericData<>();
         data.myData = Optional.of( "simpleString" );
         String value = writer.write( Optional.of( data ) );
         assertEquals( "{\"myData\":\"simpleString\"}", value );

@@ -23,7 +23,7 @@ import com.github.nmorel.gwtjackson.client.ser.map.key.EnumKeySerializerTest.Enu
  */
 public class EnumKeySerializerTest extends AbstractKeySerializerTest<EnumTest> {
 
-    protected static enum EnumTest {
+    protected enum EnumTest {
         ONE, TWO, THREE, FOUR
     }
 

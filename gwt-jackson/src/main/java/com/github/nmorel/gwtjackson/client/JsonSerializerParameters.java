@@ -16,6 +16,7 @@
 
 package com.github.nmorel.gwtjackson.client;
 
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -45,7 +46,7 @@ public final class JsonSerializerParameters {
     /**
      * Datatype-specific additional piece of configuration that may be used
      * to further refine formatting aspects. This may, for example, determine
-     * low-level format String used for {@link java.util.Date} serialization;
+     * low-level format String used for {@link Date} serialization;
      * however, exact use is determined by specific {@link JsonSerializer}
      */
     private String pattern;
@@ -96,7 +97,7 @@ public final class JsonSerializerParameters {
     /**
      * <p>Getter for the field <code>pattern</code>.</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getPattern() {
         return pattern;
@@ -105,8 +106,8 @@ public final class JsonSerializerParameters {
     /**
      * <p>Setter for the field <code>pattern</code>.</p>
      *
-     * @param pattern a {@link java.lang.String} object.
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @param pattern a {@link String} object.
+     * @return a {@link JsonSerializerParameters} object.
      */
     public JsonSerializerParameters setPattern( String pattern ) {
         this.pattern = pattern;
@@ -116,7 +117,7 @@ public final class JsonSerializerParameters {
     /**
      * <p>Getter for the field <code>shape</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonFormat.Shape} object.
+     * @return a {@link Shape} object.
      */
     public Shape getShape() {
         return shape;
@@ -125,8 +126,8 @@ public final class JsonSerializerParameters {
     /**
      * <p>Setter for the field <code>shape</code>.</p>
      *
-     * @param shape a {@link com.fasterxml.jackson.annotation.JsonFormat.Shape} object.
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @param shape a {@link Shape} object.
+     * @return a {@link JsonSerializerParameters} object.
      */
     public JsonSerializerParameters setShape( Shape shape ) {
         this.shape = shape;
@@ -136,7 +137,7 @@ public final class JsonSerializerParameters {
     /**
      * <p>Getter for the field <code>locale</code>.</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getLocale() {
         return locale;
@@ -145,8 +146,8 @@ public final class JsonSerializerParameters {
     /**
      * <p>Setter for the field <code>locale</code>.</p>
      *
-     * @param locale a {@link java.lang.String} object.
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @param locale a {@link String} object.
+     * @return a {@link JsonSerializerParameters} object.
      */
     public JsonSerializerParameters setLocale( String locale ) {
         this.locale = locale;
@@ -156,7 +157,7 @@ public final class JsonSerializerParameters {
     /**
      * <p>Getter for the field <code>timezone</code>.</p>
      *
-     * @return a {@link com.google.gwt.i18n.client.TimeZone} object.
+     * @return a {@link TimeZone} object.
      */
     public TimeZone getTimezone() {
         return timezone;
@@ -165,8 +166,8 @@ public final class JsonSerializerParameters {
     /**
      * <p>Setter for the field <code>timezone</code>.</p>
      *
-     * @param timezone a {@link com.google.gwt.i18n.client.TimeZone} object.
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @param timezone a {@link TimeZone} object.
+     * @return a {@link JsonSerializerParameters} object.
      */
     public JsonSerializerParameters setTimezone( TimeZone timezone ) {
         this.timezone = timezone;
@@ -176,7 +177,7 @@ public final class JsonSerializerParameters {
     /**
      * <p>Getter for the field <code>ignoredProperties</code>.</p>
      *
-     * @return a {@link java.util.Set} object.
+     * @return a {@link Set} object.
      */
     public Set<String> getIgnoredProperties() {
         return ignoredProperties;
@@ -185,12 +186,12 @@ public final class JsonSerializerParameters {
     /**
      * <p>addIgnoredProperty</p>
      *
-     * @param ignoredProperty a {@link java.lang.String} object.
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @param ignoredProperty a {@link String} object.
+     * @return a {@link JsonSerializerParameters} object.
      */
     public JsonSerializerParameters addIgnoredProperty( String ignoredProperty ) {
         if ( null == ignoredProperties ) {
-            ignoredProperties = new HashSet<String>();
+            ignoredProperties = new HashSet<>();
         }
         ignoredProperties.add( ignoredProperty );
         return this;
@@ -199,7 +200,7 @@ public final class JsonSerializerParameters {
     /**
      * <p>Getter for the field <code>include</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonInclude.Include} object.
+     * @return a {@link Include} object.
      */
     public Include getInclude() {
         return include;
@@ -208,8 +209,8 @@ public final class JsonSerializerParameters {
     /**
      * <p>Setter for the field <code>include</code>.</p>
      *
-     * @param include a {@link com.fasterxml.jackson.annotation.JsonInclude.Include} object.
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @param include a {@link Include} object.
+     * @return a {@link JsonSerializerParameters} object.
      */
     public JsonSerializerParameters setInclude( Include include ) {
         this.include = include;
@@ -219,7 +220,7 @@ public final class JsonSerializerParameters {
     /**
      * <p>Getter for the field <code>identityInfo</code>.</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.ser.bean.IdentitySerializationInfo} object.
+     * @return a {@link IdentitySerializationInfo} object.
      */
     public IdentitySerializationInfo getIdentityInfo() {
         return identityInfo;
@@ -228,8 +229,8 @@ public final class JsonSerializerParameters {
     /**
      * <p>Setter for the field <code>identityInfo</code>.</p>
      *
-     * @param identityInfo a {@link com.github.nmorel.gwtjackson.client.ser.bean.IdentitySerializationInfo} object.
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @param identityInfo a {@link IdentitySerializationInfo} object.
+     * @return a {@link JsonSerializerParameters} object.
      */
     public JsonSerializerParameters setIdentityInfo( IdentitySerializationInfo identityInfo ) {
         this.identityInfo = identityInfo;
@@ -239,7 +240,7 @@ public final class JsonSerializerParameters {
     /**
      * <p>Getter for the field <code>typeInfo</code>.</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.ser.bean.TypeSerializationInfo} object.
+     * @return a {@link TypeSerializationInfo} object.
      */
     public TypeSerializationInfo getTypeInfo() {
         return typeInfo;
@@ -248,8 +249,8 @@ public final class JsonSerializerParameters {
     /**
      * <p>Setter for the field <code>typeInfo</code>.</p>
      *
-     * @param typeInfo a {@link com.github.nmorel.gwtjackson.client.ser.bean.TypeSerializationInfo} object.
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @param typeInfo a {@link TypeSerializationInfo} object.
+     * @return a {@link JsonSerializerParameters} object.
      */
     public JsonSerializerParameters setTypeInfo( TypeSerializationInfo typeInfo ) {
         this.typeInfo = typeInfo;
@@ -269,7 +270,7 @@ public final class JsonSerializerParameters {
      * <p>Setter for the field <code>unwrapped</code>.</p>
      *
      * @param unwrapped a boolean.
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @return a {@link JsonSerializerParameters} object.
      */
     public JsonSerializerParameters setUnwrapped( boolean unwrapped ) {
         this.unwrapped = unwrapped;

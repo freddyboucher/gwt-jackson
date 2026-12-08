@@ -81,13 +81,13 @@ public abstract class AbstractTester extends Assert {
     public static class ObjectWrapper {
 
         @JsonCreator
-        static ObjectWrapper jsonValue( final Object object ) {
+        static ObjectWrapper jsonValue( Object object ) {
             return new ObjectWrapper( object );
         }
 
         private final Object object;
 
-        protected ObjectWrapper( final Object object ) {
+        protected ObjectWrapper( Object object ) {
             this.object = object;
         }
 
@@ -99,7 +99,7 @@ public abstract class AbstractTester extends Assert {
         public List<T> list;
 
         public ListWrapper( T... values ) {
-            list = new ArrayList<T>();
+            list = new ArrayList<>();
             for ( T value : values ) {
                 list.add( value );
             }
@@ -131,6 +131,50 @@ public abstract class AbstractTester extends Assert {
 
     public static Date getUTCDate( int year, int month, int day, int hour, int minute, int second, int milli ) {
         return new Date( getUTCTime( year, month, day, hour, minute, second, milli ) );
+    }
+
+    public void assertArrayEquals( boolean[] expected, boolean[] actual ) {
+        assertTrue( "Arrays not equal: expected " + Arrays.toString( expected ) + " but was " + Arrays.toString( actual ),
+                Arrays.equals( expected, actual ) );
+    }
+
+    public void assertArrayEquals( byte[] expected, byte[] actual ) {
+        assertTrue( "Arrays not equal: expected " + Arrays.toString( expected ) + " but was " + Arrays.toString( actual ),
+                Arrays.equals( expected, actual ) );
+    }
+
+    public void assertArrayEquals( char[] expected, char[] actual ) {
+        assertTrue( "Arrays not equal: expected " + Arrays.toString( expected ) + " but was " + Arrays.toString( actual ),
+                Arrays.equals( expected, actual ) );
+    }
+
+    public void assertArrayEquals( double[] expected, double[] actual, double delta ) {
+        assertEquals( expected.length, actual.length );
+        for ( int i = 0; i < expected.length; i++ ) {
+            assertEquals( expected[i], actual[i], delta );
+        }
+    }
+
+    public void assertArrayEquals( float[] expected, float[] actual, double delta ) {
+        assertEquals( expected.length, actual.length );
+        for ( int i = 0; i < expected.length; i++ ) {
+            assertEquals( expected[i], actual[i], delta );
+        }
+    }
+
+    public void assertArrayEquals( int[] expected, int[] actual ) {
+        assertTrue( "Arrays not equal: expected " + Arrays.toString( expected ) + " but was " + Arrays.toString( actual ),
+                Arrays.equals( expected, actual ) );
+    }
+
+    public void assertArrayEquals( long[] expected, long[] actual ) {
+        assertTrue( "Arrays not equal: expected " + Arrays.toString( expected ) + " but was " + Arrays.toString( actual ),
+                Arrays.equals( expected, actual ) );
+    }
+
+    public void assertArrayEquals( short[] expected, short[] actual ) {
+        assertTrue( "Arrays not equal: expected " + Arrays.toString( expected ) + " but was " + Arrays.toString( actual ),
+                Arrays.equals( expected, actual ) );
     }
 
     public boolean isArray2dEquals( Object[][] a1, Object[][] a2 ) {

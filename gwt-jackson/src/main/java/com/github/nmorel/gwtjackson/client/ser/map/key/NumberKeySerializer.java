@@ -33,7 +33,6 @@ public final class NumberKeySerializer extends KeySerializer<Number> {
      *
      * @return an instance of {@link NumberKeySerializer}
      */
-    @SuppressWarnings( "unchecked" )
     public static NumberKeySerializer getInstance() {
         return INSTANCE;
     }

@@ -31,7 +31,7 @@ public class DateOptionsGwtTest extends GwtJacksonTestCase {
 
     public interface BeanWithDatesMapper extends ObjectMapper<BeanWithDates> {
 
-        static BeanWithDatesMapper INSTANCE = GWT.create( BeanWithDatesMapper.class );
+        BeanWithDatesMapper INSTANCE = GWT.create( BeanWithDatesMapper.class );
     }
 
     private DateOptionsTester tester = DateOptionsTester.INSTANCE;

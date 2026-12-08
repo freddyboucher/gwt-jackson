@@ -28,9 +28,9 @@ import com.google.gwt.core.client.GWT;
  */
 public class SimpleBeanObjectWriterTest extends GwtJacksonTestCase {
 
-    public static interface SimpleBeanMapper extends ObjectWriter<SimpleBean> {
+    public interface SimpleBeanMapper extends ObjectWriter<SimpleBean> {
 
-        static SimpleBeanMapper INSTANCE = GWT.create( SimpleBeanMapper.class );
+        SimpleBeanMapper INSTANCE = GWT.create( SimpleBeanMapper.class );
     }
 
     private SimpleBeanJsonMapperTester tester = SimpleBeanJsonMapperTester.INSTANCE;

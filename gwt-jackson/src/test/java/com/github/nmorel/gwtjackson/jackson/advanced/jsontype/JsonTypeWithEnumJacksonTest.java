@@ -16,12 +16,9 @@
 
 package com.github.nmorel.gwtjackson.jackson.advanced.jsontype;
 
-import java.util.List;
-
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.nmorel.gwtjackson.jackson.AbstractJacksonTest;
 import com.github.nmorel.gwtjackson.shared.advanced.jsontype.JsonTypeWithEnumTester;
-import com.github.nmorel.gwtjackson.shared.advanced.jsontype.JsonTypeWithEnumTester.HasCode;
 import com.github.nmorel.gwtjackson.shared.advanced.jsontype.JsonTypeWithEnumTester.HasCodeWrapperBean;
 import org.junit.Test;
 
@@ -37,6 +34,6 @@ public class JsonTypeWithEnumJacksonTest extends AbstractJacksonTest {
 
     @Test
     public void testSerializeWithoutJsonTypeInfo() {
-        JsonTypeWithEnumTester.INSTANCE.testSerializeWithoutJsonTypeInfo( createWriter( new TypeReference<List<HasCode>>() {} ) );
+        JsonTypeWithEnumTester.INSTANCE.testSerializeWithoutJsonTypeInfo( createWriter( new TypeReference<>() {} ) );
     }
 }

@@ -58,7 +58,7 @@ public class ProxyAndAnonymousClassSerializationGwtTest extends GwtJacksonTestCa
     }
 
     @ProxyFor(RfBean.class)
-    public static interface RfBeanProxy extends ValueProxy {
+    public interface RfBeanProxy extends ValueProxy {
 
         int getId();
 
@@ -77,17 +77,17 @@ public class ProxyAndAnonymousClassSerializationGwtTest extends GwtJacksonTestCa
     }
 
     @Service(RfBeanService.class)
-    public static interface ServiceContext extends RequestContext {
+    public interface ServiceContext extends RequestContext {
 
         Request<Void> save( RfBeanProxy bean );
     }
 
-    public static interface TestRequestFactory extends RequestFactory {
+    public interface TestRequestFactory extends RequestFactory {
 
         ServiceContext serviceContext();
     }
 
-    public static interface RfBeanProxyWriter extends ObjectWriter<RfBeanProxy> {}
+    public interface RfBeanProxyWriter extends ObjectWriter<RfBeanProxy> {}
 
     public void testSerializationProxy() {
         TestRequestFactory requestFactory = GWT.create( TestRequestFactory.class );
@@ -112,7 +112,7 @@ public class ProxyAndAnonymousClassSerializationGwtTest extends GwtJacksonTestCa
         public abstract String getName();
     }
 
-    public static interface AbstractBeanWriter extends ObjectWriter<AbstractBean> {}
+    public interface AbstractBeanWriter extends ObjectWriter<AbstractBean> {}
 
     public void testSerializationAnonymousClass() {
         AbstractBeanWriter writer = GWT.create( AbstractBeanWriter.class );

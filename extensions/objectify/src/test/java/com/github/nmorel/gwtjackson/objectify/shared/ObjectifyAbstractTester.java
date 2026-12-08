@@ -28,7 +28,7 @@ public abstract class ObjectifyAbstractTester extends AbstractTester {
 
     public static final Bean BEAN = new Bean( 1L, "string1", Collections.singleton( 1 ) );
 
-    public static final Ref<Bean> BEAN_REF = new DeadRef<Bean>( Key.<Bean>create( KeyFactory.createKey( null, "Bean", 1L ) ), BEAN );
+    public static final Ref<Bean> BEAN_REF = new DeadRef<>( Key.create( KeyFactory.createKey( null, "Bean", 1L ) ), BEAN );
 
     public static final Map<com.google.appengine.api.datastore.Key, Object> RAW_KEY_MAP1;
 
@@ -47,14 +47,14 @@ public abstract class ObjectifyAbstractTester extends AbstractTester {
         RAW_KEY2 = KeyFactory.createKey( RAW_KEY1, "Foo", "foo" );
         KEY1 = Key.create( RAW_KEY1 );
         KEY2 = Key.create( RAW_KEY2 );
-        REF1 = new DeadRef<Object>( KEY1 );
-        REF2 = new DeadRef<Object>( KEY2 );
+        REF1 = new DeadRef<>( KEY1 );
+        REF2 = new DeadRef<>( KEY2 );
         RAW_KEY_MAP1 = Collections.singletonMap( RAW_KEY1, null );
-        RAW_KEY_MAP2 = Collections.singletonMap( RAW_KEY2, (Object) "value2" );
+        RAW_KEY_MAP2 = Collections.singletonMap( RAW_KEY2, "value2" );
         KEY_MAP1 = Collections.singletonMap( KEY1, null );
-        KEY_MAP2 = Collections.singletonMap( KEY2, (Object) "value2" );
+        KEY_MAP2 = Collections.singletonMap( KEY2, "value2" );
         REF_MAP1 = Collections.singletonMap( REF1, null );
-        REF_MAP2 = Collections.singletonMap( REF2, (Object) "value2" );
+        REF_MAP2 = Collections.singletonMap( REF2, "value2" );
     }
 
     @Entity

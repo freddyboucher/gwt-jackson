@@ -39,7 +39,7 @@ public class MixinDeserForClassGwtTest extends GwtJacksonTestCase {
     @JsonMixIns( {@JsonMixIn( target = LeafClass.class, mixIn = MixIn.class )} )
     public interface LeafClassTopLevelReader extends ObjectReader<LeafClass>, ObjectReaderTester<LeafClass> {
 
-        static LeafClassTopLevelReader INSTANCE = GWT.create( LeafClassTopLevelReader.class );
+        LeafClassTopLevelReader INSTANCE = GWT.create( LeafClassTopLevelReader.class );
     }
 
     public void testClassMixInsTopLevel() {
@@ -51,13 +51,13 @@ public class MixinDeserForClassGwtTest extends GwtJacksonTestCase {
     @JsonMixIns( {@JsonMixIn( target = BaseClass.class, mixIn = MixIn.class )} )
     public interface BaseClassMidLevelReader extends ObjectReader<BaseClass>, ObjectReaderTester<BaseClass> {
 
-        static BaseClassMidLevelReader INSTANCE = GWT.create( BaseClassMidLevelReader.class );
+        BaseClassMidLevelReader INSTANCE = GWT.create( BaseClassMidLevelReader.class );
     }
 
     @JsonMixIns( {@JsonMixIn( target = BaseClass.class, mixIn = MixIn.class )} )
     public interface LeafClassMidLevelReader extends ObjectReader<LeafClass>, ObjectReaderTester<LeafClass> {
 
-        static LeafClassMidLevelReader INSTANCE = GWT.create( LeafClassMidLevelReader.class );
+        LeafClassMidLevelReader INSTANCE = GWT.create( LeafClassMidLevelReader.class );
     }
 
     public void testClassMixInsMidLevel() {
@@ -69,13 +69,13 @@ public class MixinDeserForClassGwtTest extends GwtJacksonTestCase {
     @JsonMixIns( {@JsonMixIn( target = Object.class, mixIn = MixIn.class )} )
     public interface BaseClassObjectMixInReader extends ObjectReader<BaseClass>, ObjectReaderTester<BaseClass> {
 
-        static BaseClassObjectMixInReader INSTANCE = GWT.create( BaseClassObjectMixInReader.class );
+        BaseClassObjectMixInReader INSTANCE = GWT.create( BaseClassObjectMixInReader.class );
     }
 
     @JsonMixIns( {@JsonMixIn( target = Object.class, mixIn = MixIn.class )} )
     public interface LeafClassObjectReader extends ObjectReader<LeafClass>, ObjectReaderTester<LeafClass> {
 
-        static LeafClassObjectReader INSTANCE = GWT.create( LeafClassObjectReader.class );
+        LeafClassObjectReader INSTANCE = GWT.create( LeafClassObjectReader.class );
     }
 
     public void testClassMixInsForObjectClass() {

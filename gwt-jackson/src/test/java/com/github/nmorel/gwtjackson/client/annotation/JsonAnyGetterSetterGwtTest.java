@@ -31,7 +31,7 @@ public class JsonAnyGetterSetterGwtTest extends GwtJacksonTestCase {
     public interface BeanWithAnyGetterAndAnySetterMapper extends ObjectMapper<BeanWithAnyGetterAndAnySetter>,
             ObjectMapperTester<BeanWithAnyGetterAndAnySetter> {
 
-        static BeanWithAnyGetterAndAnySetterMapper INSTANCE = GWT.create( BeanWithAnyGetterAndAnySetterMapper.class );
+        BeanWithAnyGetterAndAnySetterMapper INSTANCE = GWT.create( BeanWithAnyGetterAndAnySetterMapper.class );
     }
 
     private JsonAnyGetterSetterTester tester = JsonAnyGetterSetterTester.INSTANCE;

@@ -54,7 +54,7 @@ public abstract class SubtypeSerializer<T, S extends JsonSerializer<T>> extends 
         public void serializeInternally( JsonWriter writer, T value, JsonSerializationContext ctx, JsonSerializerParameters params,
                                          IdentitySerializationInfo<T> defaultIdentityInfo, TypeSerializationInfo<T> defaultTypeInfo ) {
 
-            final TypeSerializationInfo typeInfo = null == params.getTypeInfo() ? defaultTypeInfo : params.getTypeInfo();
+            TypeSerializationInfo typeInfo = null == params.getTypeInfo() ? defaultTypeInfo : params.getTypeInfo();
 
             if ( null != typeInfo ) {
                 String typeInformation = typeInfo.getTypeInfo( value.getClass() );

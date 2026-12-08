@@ -31,9 +31,9 @@ public class GenericsAndInheritanceGwtTest extends GwtJacksonTestCase {
 
     private GenericsAndInheritanceTester tester = GenericsAndInheritanceTester.INSTANCE;
 
-    public static interface ListResultMapper extends ObjectMapper<Result<Integer>[]>, ObjectMapperTester<Result<Integer>[]> {
+    public interface ListResultMapper extends ObjectMapper<Result<Integer>[]>, ObjectMapperTester<Result<Integer>[]> {
 
-        static ListResultMapper INSTANCE = GWT.create( ListResultMapper.class );
+        ListResultMapper INSTANCE = GWT.create( ListResultMapper.class );
     }
 
     public void test() {
@@ -42,9 +42,9 @@ public class GenericsAndInheritanceGwtTest extends GwtJacksonTestCase {
 
     //#######
 
-    public static interface OwnerMapper extends ObjectMapper<Owner>, ObjectMapperTester<Owner> {
+    public interface OwnerMapper extends ObjectMapper<Owner>, ObjectMapperTester<Owner> {
 
-        static OwnerMapper INSTANCE = GWT.create( OwnerMapper.class );
+        OwnerMapper INSTANCE = GWT.create( OwnerMapper.class );
     }
 
     public void testMap() {

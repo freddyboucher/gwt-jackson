@@ -33,17 +33,17 @@ public class JsonRawValueGwtTest extends GwtJacksonTestCase {
 
     public interface ClassGetterString extends ObjectWriter<ClassGetter<String>>, ObjectWriterTester<ClassGetter<String>> {
 
-        static ClassGetterString INSTANCE = GWT.create( ClassGetterString.class );
+        ClassGetterString INSTANCE = GWT.create( ClassGetterString.class );
     }
 
     public interface ClassGetterInteger extends ObjectWriter<ClassGetter<Integer>>, ObjectWriterTester<ClassGetter<Integer>> {
 
-        static ClassGetterInteger INSTANCE = GWT.create( ClassGetterInteger.class );
+        ClassGetterInteger INSTANCE = GWT.create( ClassGetterInteger.class );
     }
 
     public interface ClassWithJsonAsStringMapper extends ObjectMapper<ClassWithJsonAsString>, ObjectMapperTester<ClassWithJsonAsString> {
 
-        static ClassWithJsonAsStringMapper INSTANCE = GWT.create( ClassWithJsonAsStringMapper.class );
+        ClassWithJsonAsStringMapper INSTANCE = GWT.create( ClassWithJsonAsStringMapper.class );
     }
 
     private JsonRawValueTester tester = JsonRawValueTester.INSTANCE;

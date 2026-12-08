@@ -45,7 +45,7 @@ public abstract class KeySerializer<T> {
      * @param value Object to serialize
      * @param ctx Context for the full serialization process
      * @return the key
-     * @throws com.github.nmorel.gwtjackson.client.exception.JsonSerializationException if an error occurs during the serialization
+     * @throws JsonSerializationException if an error occurs during the serialization
      */
     public String serialize( T value, JsonSerializationContext ctx ) throws JsonSerializationException {
         if ( null == value ) {

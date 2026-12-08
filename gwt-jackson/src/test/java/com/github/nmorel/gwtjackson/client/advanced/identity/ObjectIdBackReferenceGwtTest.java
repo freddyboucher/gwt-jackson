@@ -30,7 +30,7 @@ public class ObjectIdBackReferenceGwtTest extends GwtJacksonTestCase {
 
     public interface OwnerMapper extends ObjectMapper<Owner>, ObjectMapperTester<Owner> {
 
-        static OwnerMapper INSTANCE = GWT.create( OwnerMapper.class );
+        OwnerMapper INSTANCE = GWT.create( OwnerMapper.class );
     }
 
     private ObjectIdBackReferenceTester tester = ObjectIdBackReferenceTester.INSTANCE;

@@ -17,11 +17,8 @@
 package com.github.nmorel.gwtjackson.client.mapper;
 
 import com.github.nmorel.gwtjackson.client.GwtJacksonTestCase;
-import com.github.nmorel.gwtjackson.client.JsonDeserializationContext.Builder;
 import com.github.nmorel.gwtjackson.client.ObjectMapper;
 import com.github.nmorel.gwtjackson.shared.ObjectMapperTester;
-import com.github.nmorel.gwtjackson.shared.mapper.IgnoreStaticTester;
-import com.github.nmorel.gwtjackson.shared.mapper.IgnoreStaticTester.IgnoreStaticBean;
 import com.github.nmorel.gwtjackson.shared.mapper.PropertyNamingTester;
 import com.github.nmorel.gwtjackson.shared.mapper.PropertyNamingTester.PropertyNamingBean;
 import com.google.gwt.core.client.GWT;
@@ -33,7 +30,7 @@ public class PropertyNamingGwtTest extends GwtJacksonTestCase {
 
     public interface PropertyNamingBeanMapper extends ObjectMapper<PropertyNamingBean>, ObjectMapperTester<PropertyNamingBean> {
 
-        static PropertyNamingBeanMapper INSTANCE = GWT.create( PropertyNamingBeanMapper.class );
+        PropertyNamingBeanMapper INSTANCE = GWT.create( PropertyNamingBeanMapper.class );
     }
 
     public void testValue() {

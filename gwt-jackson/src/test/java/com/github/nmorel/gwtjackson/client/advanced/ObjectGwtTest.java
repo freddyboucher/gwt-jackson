@@ -30,7 +30,7 @@ public class ObjectGwtTest extends GwtJacksonTestCase {
 
     public interface ObjectWrapperMapper extends ObjectMapper<ObjectWrapper>, ObjectMapperTester<ObjectWrapper> {
 
-        static ObjectWrapperMapper INSTANCE = GWT.create( ObjectWrapperMapper.class );
+        ObjectWrapperMapper INSTANCE = GWT.create( ObjectWrapperMapper.class );
     }
 
     private ObjectTester tester = ObjectTester.INSTANCE;

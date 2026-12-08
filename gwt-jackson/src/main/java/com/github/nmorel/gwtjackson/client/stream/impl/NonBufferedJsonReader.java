@@ -23,7 +23,7 @@ import java.util.logging.Logger;
 
 import com.github.nmorel.gwtjackson.client.arrays.FastArrayInteger;
 import com.github.nmorel.gwtjackson.client.exception.JsonDeserializationException;
-import com.github.nmorel.gwtjackson.client.stream.JsonToken;
+import com.github.nmorel.gwtjackson.client.stream.JsonReader;import com.github.nmorel.gwtjackson.client.stream.JsonToken;
 import com.github.nmorel.gwtjackson.client.stream.JsonWriter;
 import com.google.gwt.core.client.JavaScriptObject;
 import com.google.gwt.core.client.JsonUtils;
@@ -193,7 +193,7 @@ import com.google.gwt.core.client.JsonUtils;
  * @since 1.6
  * @version $Id: $
  */
-public class NonBufferedJsonReader implements com.github.nmorel.gwtjackson.client.stream.JsonReader
+public class NonBufferedJsonReader implements JsonReader
 {
   private static final Logger logger = Logger.getLogger( "JsonReader" );
 
@@ -201,8 +201,8 @@ public class NonBufferedJsonReader implements com.github.nmorel.gwtjackson.clien
   private static final char[] NON_EXECUTE_PREFIX = ")]}'\n".toCharArray();
   private static final long MIN_INCOMPLETE_INTEGER = Long.MIN_VALUE / 10;
 
-  private final static long MIN_INT_L = (long) Integer.MIN_VALUE;
-  private final static long MAX_INT_L = (long) Integer.MAX_VALUE;
+  private final static long MIN_INT_L = Integer.MIN_VALUE;
+  private final static long MAX_INT_L = Integer.MAX_VALUE;
 
   private final static BigInteger MIN_LONG_BIGINTEGER = new BigInteger("" + Long.MIN_VALUE);
   private final static BigInteger MAX_LONG_BIGINTEGER = new BigInteger("" + Long.MAX_VALUE);
@@ -278,14 +278,14 @@ public class NonBufferedJsonReader implements com.github.nmorel.gwtjackson.clien
   /**
    * Creates a new instance that reads a JSON-encoded stream from {@code in}.
    *
-   * @param in a {@link java.lang.String} object.
+   * @param in a {@link String} object.
    */
   public NonBufferedJsonReader( String in ) {
     if (in == null) {
       throw new NullPointerException("in == null");
     }
     this.in = in;
-    this.limit = in.length();
+    limit = in.length();
     if (limit > 0 && in.charAt( 0 ) == '\ufeff') {
       pos++;
       lineStart++;

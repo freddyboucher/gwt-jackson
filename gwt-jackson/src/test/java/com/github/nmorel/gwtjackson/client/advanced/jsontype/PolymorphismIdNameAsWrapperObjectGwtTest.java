@@ -30,7 +30,7 @@ public class PolymorphismIdNameAsWrapperObjectGwtTest extends GwtJacksonTestCase
 
     public interface PolymorphismMapper extends ObjectMapper<Person[]>, ObjectMapperTester<Person[]> {
 
-        static PolymorphismMapper INSTANCE = GWT.create( PolymorphismMapper.class );
+        PolymorphismMapper INSTANCE = GWT.create( PolymorphismMapper.class );
     }
 
     private PolymorphismIdNameAsWrapperObjectTester tester = PolymorphismIdNameAsWrapperObjectTester.INSTANCE;

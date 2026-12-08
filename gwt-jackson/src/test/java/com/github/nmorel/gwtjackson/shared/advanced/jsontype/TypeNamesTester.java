@@ -115,7 +115,7 @@ public final class TypeNamesTester extends AbstractTester {
      */
     public static class MaineCoon extends Cat {
 
-        public MaineCoon() { super(); }
+        public MaineCoon() {}
 
         public MaineCoon( String n, boolean p ) {
             super( n, p );
@@ -125,7 +125,7 @@ public final class TypeNamesTester extends AbstractTester {
     @JsonTypeName( "persialaisKissa" )
     public static class Persian extends Cat {
 
-        public Persian() { super(); }
+        public Persian() {}
 
         public Persian( String n, boolean p ) {
             super( n, p );
@@ -169,7 +169,7 @@ public final class TypeNamesTester extends AbstractTester {
     }
 
     public void testRoundTripMap( ObjectMapperTester<LinkedHashMap<String, Animal>> mapper ) {
-        LinkedHashMap<String, Animal> input = new LinkedHashMap<String, Animal>();
+        LinkedHashMap<String, Animal> input = new LinkedHashMap<>();
         input.put( "venla", new MaineCoon( "Venla", true ) );
         input.put( "ama", new Dog( "Amadeus", 13 ) );
 

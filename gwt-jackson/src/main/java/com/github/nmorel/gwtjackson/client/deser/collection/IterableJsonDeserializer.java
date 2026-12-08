@@ -42,7 +42,7 @@ public class IterableJsonDeserializer<T> extends BaseIterableJsonDeserializer<It
      * @return a new instance of {@link IterableJsonDeserializer}
      */
     public static <T> IterableJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new IterableJsonDeserializer<T>( deserializer );
+        return new IterableJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -57,7 +57,7 @@ public class IterableJsonDeserializer<T> extends BaseIterableJsonDeserializer<It
     public Iterable<T> doDeserialize( JsonReader reader, JsonDeserializationContext ctx, JsonDeserializerParameters params ) {
         if ( JsonToken.BEGIN_ARRAY == reader.peek() ) {
 
-            Collection<T> result = new ArrayList<T>();
+            Collection<T> result = new ArrayList<>();
 
             reader.beginArray();
             while ( JsonToken.END_ARRAY != reader.peek() ) {
@@ -68,7 +68,7 @@ public class IterableJsonDeserializer<T> extends BaseIterableJsonDeserializer<It
 
         } else if ( ctx.isAcceptSingleValueAsArray() ) {
 
-            Collection<T> result = new ArrayList<T>();
+            Collection<T> result = new ArrayList<>();
             result.add( deserializer.deserialize( reader, ctx, params ) );
             return result;
 

@@ -36,7 +36,6 @@ public class EnumJsonSerializer<E extends Enum<E>> extends JsonSerializer<E> {
      *
      * @return an instance of {@link EnumJsonSerializer}
      */
-    @SuppressWarnings("unchecked")
     public static JsonSerializer getInstance() {
         return INSTANCE;
     }

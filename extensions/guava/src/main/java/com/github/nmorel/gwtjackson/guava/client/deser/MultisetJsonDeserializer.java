@@ -36,7 +36,7 @@ public final class MultisetJsonDeserializer<T> extends BaseMultisetJsonDeseriali
      * @return a new instance of {@link MultisetJsonDeserializer}
      */
     public static <T> MultisetJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new MultisetJsonDeserializer<T>( deserializer );
+        return new MultisetJsonDeserializer<>( deserializer );
     }
 
     /**

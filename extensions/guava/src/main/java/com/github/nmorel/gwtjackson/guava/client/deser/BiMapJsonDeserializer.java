@@ -43,7 +43,7 @@ public final class BiMapJsonDeserializer<K, V> extends BaseMapJsonDeserializer<B
      */
     public static <K, V> BiMapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                   JsonDeserializer<V> valueDeserializer ) {
-        return new BiMapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new BiMapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**

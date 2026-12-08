@@ -39,7 +39,7 @@ public static class Owner {
     private List<Child> children;
 
     Owner() {
-        this.children = new ArrayList<Child>();
+        children = new ArrayList<>();
     }
 
     Owner( List<Child> children ) {

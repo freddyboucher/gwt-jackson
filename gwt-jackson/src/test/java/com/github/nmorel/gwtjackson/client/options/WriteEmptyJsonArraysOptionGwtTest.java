@@ -31,12 +31,12 @@ public class WriteEmptyJsonArraysOptionGwtTest extends GwtJacksonTestCase {
 
     public interface EmptyListBeanWriter extends ObjectWriter<EmptyListBean> {
 
-        static EmptyListBeanWriter INSTANCE = GWT.create( EmptyListBeanWriter.class );
+        EmptyListBeanWriter INSTANCE = GWT.create( EmptyListBeanWriter.class );
     }
 
     public interface EmptyArrayBeanWriter extends ObjectWriter<EmptyArrayBean> {
 
-        static EmptyArrayBeanWriter INSTANCE = GWT.create( EmptyArrayBeanWriter.class );
+        EmptyArrayBeanWriter INSTANCE = GWT.create( EmptyArrayBeanWriter.class );
     }
 
     private WriteEmptyJsonArraysOptionTester tester = WriteEmptyJsonArraysOptionTester.INSTANCE;

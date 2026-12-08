@@ -18,7 +18,6 @@ package com.github.nmorel.gwtjackson.guava.jackson;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.nmorel.gwtjackson.guava.shared.FluentIterableTester;
-import com.google.common.collect.FluentIterable;
 import org.junit.Test;
 
 /**
@@ -28,6 +27,6 @@ public class FluentIterableJacksonTest extends AbstractJacksonGuavaTest {
 
     @Test
     public void testSerialization() {
-        FluentIterableTester.INSTANCE.testSerialization( createWriter( new TypeReference<FluentIterable<Integer>>() {} ) );
+        FluentIterableTester.INSTANCE.testSerialization( createWriter( new TypeReference<>() {} ) );
     }
 }

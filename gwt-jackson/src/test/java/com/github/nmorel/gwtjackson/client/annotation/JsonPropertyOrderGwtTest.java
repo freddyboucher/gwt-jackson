@@ -35,30 +35,30 @@ public class JsonPropertyOrderGwtTest extends GwtJacksonTestCase {
     public interface BeanWithPropertiesNotOrderedMapper extends ObjectMapper<BeanWithPropertiesNotOrdered>,
             ObjectMapperTester<BeanWithPropertiesNotOrdered> {
 
-        static BeanWithPropertiesNotOrderedMapper INSTANCE = GWT.create( BeanWithPropertiesNotOrderedMapper.class );
+        BeanWithPropertiesNotOrderedMapper INSTANCE = GWT.create( BeanWithPropertiesNotOrderedMapper.class );
     }
 
     public interface BeanWithDefinedOrderMapper extends ObjectMapper<BeanWithDefinedOrder>, ObjectMapperTester<BeanWithDefinedOrder> {
 
-        static BeanWithDefinedOrderMapper INSTANCE = GWT.create( BeanWithDefinedOrderMapper.class );
+        BeanWithDefinedOrderMapper INSTANCE = GWT.create( BeanWithDefinedOrderMapper.class );
     }
 
     public interface BeanWithSomeDefinedOrderMapper extends ObjectMapper<BeanWithSomeDefinedOrder>,
             ObjectMapperTester<BeanWithSomeDefinedOrder> {
 
-        static BeanWithSomeDefinedOrderMapper INSTANCE = GWT.create( BeanWithSomeDefinedOrderMapper.class );
+        BeanWithSomeDefinedOrderMapper INSTANCE = GWT.create( BeanWithSomeDefinedOrderMapper.class );
     }
 
     public interface BeanWithAlphabeticOrderMapper extends ObjectMapper<BeanWithAlphabeticOrder>,
             ObjectMapperTester<BeanWithAlphabeticOrder> {
 
-        static BeanWithAlphabeticOrderMapper INSTANCE = GWT.create( BeanWithAlphabeticOrderMapper.class );
+        BeanWithAlphabeticOrderMapper INSTANCE = GWT.create( BeanWithAlphabeticOrderMapper.class );
     }
 
     public interface BeanWithSomeDefinedAndRestAlphabeticOrderMapper extends ObjectMapper<BeanWithSomeDefinedAndRestAlphabeticOrder>,
             ObjectMapperTester<BeanWithSomeDefinedAndRestAlphabeticOrder> {
 
-        static BeanWithSomeDefinedAndRestAlphabeticOrderMapper INSTANCE = GWT
+        BeanWithSomeDefinedAndRestAlphabeticOrderMapper INSTANCE = GWT
                 .create( BeanWithSomeDefinedAndRestAlphabeticOrderMapper.class );
     }
 

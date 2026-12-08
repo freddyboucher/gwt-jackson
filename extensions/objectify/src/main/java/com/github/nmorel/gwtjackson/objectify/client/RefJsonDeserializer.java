@@ -28,7 +28,7 @@ import com.googlecode.objectify.impl.ref.DeadRef;
 public class RefJsonDeserializer<T> extends JsonDeserializer<Ref<T>> {
 
     public static <T> RefJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new RefJsonDeserializer<T>( deserializer );
+        return new RefJsonDeserializer<>( deserializer );
     }
 
     private final JsonDeserializer<T> deserializer;
@@ -59,6 +59,6 @@ public class RefJsonDeserializer<T> extends JsonDeserializer<Ref<T>> {
         if ( key == null ) {
             throw ctx.traceError( "Missing " + RefConstant.KEY + " property.", reader );
         }
-        return new DeadRef<T>( key, value );
+        return new DeadRef<>( key, value );
     }
 }

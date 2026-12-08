@@ -31,12 +31,12 @@ public class ObjectIdGwtTest extends GwtJacksonTestCase {
 
     public interface WrapperMapper extends ObjectMapper<Wrapper>, ObjectMapperTester<Wrapper> {
 
-        static WrapperMapper INSTANCE = GWT.create( WrapperMapper.class );
+        WrapperMapper INSTANCE = GWT.create( WrapperMapper.class );
     }
 
     public interface CompanyMapper extends ObjectMapper<Company>, ObjectMapperTester<Company> {
 
-        static CompanyMapper INSTANCE = GWT.create( CompanyMapper.class );
+        CompanyMapper INSTANCE = GWT.create( CompanyMapper.class );
     }
 
     private ObjectIdTester tester = ObjectIdTester.INSTANCE;

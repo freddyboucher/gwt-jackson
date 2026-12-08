@@ -209,7 +209,7 @@ public class JsonManagedAndBackReferenceTester extends AbstractTester {
     public static class Parent {
 
         @JsonManagedReference
-        private final List<Child> children = new ArrayList<Child>();
+        private final List<Child> children = new ArrayList<>();
 
         public List<Child> getChildren() {
             return children;
@@ -421,7 +421,7 @@ public class JsonManagedAndBackReferenceTester extends AbstractTester {
         NodeMap root = new NodeMap();
         NodeForMap node1 = new NodeForMap( "a" );
         NodeForMap node2 = new NodeForMap( "b" );
-        Map<String, NodeForMap> nodes = new HashMap<String, NodeForMap>();
+        Map<String, NodeForMap> nodes = new HashMap<>();
         nodes.put( "a1", node1 );
         nodes.put( "b2", node2 );
         root.nodes = nodes;

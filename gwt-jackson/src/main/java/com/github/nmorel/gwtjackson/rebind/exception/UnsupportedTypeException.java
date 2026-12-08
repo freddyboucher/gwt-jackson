@@ -27,7 +27,7 @@ public class UnsupportedTypeException extends Exception {
     /**
      * <p>Constructor for UnsupportedTypeException.</p>
      *
-     * @param message a {@link java.lang.String} object.
+     * @param message a {@link String} object.
      */
     public UnsupportedTypeException( String message ) {
         super( message );

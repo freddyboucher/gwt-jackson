@@ -46,13 +46,13 @@ public class BeanJsonMapperInfo {
     /**
      * <p>Constructor for BeanJsonMapperInfo.</p>
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
-     * @param packageName a {@link java.lang.String} object.
+     * @param type a {@link JClassType} object.
+     * @param packageName a {@link String} object.
      * @param samePackage a boolean.
-     * @param simpleSerializerClassName a {@link java.lang.String} object.
-     * @param simpleDeserializerClassName a {@link java.lang.String} object.
-     * @param beanInfo a {@link com.github.nmorel.gwtjackson.rebind.bean.BeanInfo} object.
-     * @param properties a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableMap} object.
+     * @param simpleSerializerClassName a {@link String} object.
+     * @param simpleDeserializerClassName a {@link String} object.
+     * @param beanInfo a {@link BeanInfo} object.
+     * @param properties a {@link ImmutableMap} object.
      */
     public BeanJsonMapperInfo( JClassType type, String packageName, boolean samePackage, String simpleSerializerClassName,
                                String simpleDeserializerClassName, BeanInfo beanInfo, ImmutableMap<String, PropertyInfo> properties ) {
@@ -68,7 +68,7 @@ public class BeanJsonMapperInfo {
     /**
      * <p>Getter for the field <code>type</code>.</p>
      *
-     * @return a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
+     * @return a {@link JClassType} object.
      */
     public JClassType getType() {
         return type;
@@ -77,7 +77,7 @@ public class BeanJsonMapperInfo {
     /**
      * <p>Getter for the field <code>packageName</code>.</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getPackageName() {
         return packageName;
@@ -95,7 +95,7 @@ public class BeanJsonMapperInfo {
     /**
      * <p>Getter for the field <code>simpleSerializerClassName</code>.</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getSimpleSerializerClassName() {
         return simpleSerializerClassName;
@@ -104,7 +104,7 @@ public class BeanJsonMapperInfo {
     /**
      * <p>Getter for the field <code>simpleDeserializerClassName</code>.</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getSimpleDeserializerClassName() {
         return simpleDeserializerClassName;
@@ -113,7 +113,7 @@ public class BeanJsonMapperInfo {
     /**
      * <p>Getter for the field <code>beanInfo</code>.</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.rebind.bean.BeanInfo} object.
+     * @return a {@link BeanInfo} object.
      */
     public BeanInfo getBeanInfo() {
         return beanInfo;
@@ -122,7 +122,7 @@ public class BeanJsonMapperInfo {
     /**
      * <p>Getter for the field <code>properties</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableMap} object.
+     * @return a {@link ImmutableMap} object.
      */
     public ImmutableMap<String, PropertyInfo> getProperties() {
         return properties;

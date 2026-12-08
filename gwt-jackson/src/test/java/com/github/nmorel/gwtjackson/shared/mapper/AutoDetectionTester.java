@@ -42,7 +42,7 @@ public final class AutoDetectionTester extends AbstractTester {
         }
 
         public AutoDetectionBeanBuilder setStringValue( String stringValue ) {
-            this.aStringValue = stringValue;
+            aStringValue = stringValue;
             return this;
         }
 
@@ -52,7 +52,7 @@ public final class AutoDetectionTester extends AbstractTester {
         }
 
         public AutoDetectionBeanBuilder intValue( int intValue ) {
-            this.anIntValue = intValue;
+            anIntValue = intValue;
             return this;
         }
 
@@ -62,7 +62,7 @@ public final class AutoDetectionTester extends AbstractTester {
 
         @JsonProperty // will for the detection of this setter
         public AutoDetectionBeanBuilder longValue( long longValue ) {
-            this.aLongValue = longValue;
+            aLongValue = longValue;
             return this;
         }
 
@@ -123,7 +123,7 @@ public final class AutoDetectionTester extends AbstractTester {
         try {
             mapper.read( "{\"stringValue\":\"Hello World\",\"intValue\":8451,\"longValue\":874}" );
             fail( "intValue should be unknown in deserialization process" );
-        } catch ( JsonDeserializationException e ) {
+        } catch ( JsonDeserializationException ignored ) {
         }
     }
 }

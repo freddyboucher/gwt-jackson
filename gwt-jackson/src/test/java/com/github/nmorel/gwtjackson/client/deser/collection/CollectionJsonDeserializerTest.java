@@ -37,7 +37,7 @@ public class CollectionJsonDeserializerTest extends AbstractJsonDeserializerTest
     @Override
     public void testDeserializeValue() {
         assertDeserialization( Arrays.asList( "Hello", " ", "World", "!" ), "[Hello, \" \", \"World\", \"!\"]" );
-        assertDeserialization( Collections.<String>emptyList(), "[]" );
+        assertDeserialization( Collections.emptyList(), "[]" );
     }
 
 }

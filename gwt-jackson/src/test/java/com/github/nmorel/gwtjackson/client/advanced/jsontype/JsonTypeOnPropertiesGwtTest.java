@@ -37,42 +37,42 @@ public class JsonTypeOnPropertiesGwtTest extends GwtJacksonTestCase {
 
     public interface FieldWrapperBeanMapper extends ObjectMapper<FieldWrapperBean>, ObjectMapperTester<FieldWrapperBean> {
 
-        static FieldWrapperBeanMapper INSTANCE = GWT.create( FieldWrapperBeanMapper.class );
+        FieldWrapperBeanMapper INSTANCE = GWT.create( FieldWrapperBeanMapper.class );
     }
 
     public interface MethodWrapperBeanMapper extends ObjectMapper<MethodWrapperBean>, ObjectMapperTester<MethodWrapperBean> {
 
-        static MethodWrapperBeanMapper INSTANCE = GWT.create( MethodWrapperBeanMapper.class );
+        MethodWrapperBeanMapper INSTANCE = GWT.create( MethodWrapperBeanMapper.class );
     }
 
     public interface FieldWrapperBeanListMapper extends ObjectMapper<FieldWrapperBeanList>, ObjectMapperTester<FieldWrapperBeanList> {
 
-        static FieldWrapperBeanListMapper INSTANCE = GWT.create( FieldWrapperBeanListMapper.class );
+        FieldWrapperBeanListMapper INSTANCE = GWT.create( FieldWrapperBeanListMapper.class );
     }
 
     public interface MethodWrapperBeanListMapper extends ObjectMapper<MethodWrapperBeanList>, ObjectMapperTester<MethodWrapperBeanList> {
 
-        static MethodWrapperBeanListMapper INSTANCE = GWT.create( MethodWrapperBeanListMapper.class );
+        MethodWrapperBeanListMapper INSTANCE = GWT.create( MethodWrapperBeanListMapper.class );
     }
 
     public interface FieldWrapperBeanArrayMapper extends ObjectMapper<FieldWrapperBeanArray>, ObjectMapperTester<FieldWrapperBeanArray> {
 
-        static FieldWrapperBeanArrayMapper INSTANCE = GWT.create( FieldWrapperBeanArrayMapper.class );
+        FieldWrapperBeanArrayMapper INSTANCE = GWT.create( FieldWrapperBeanArrayMapper.class );
     }
 
     public interface MethodWrapperBeanArrayMapper extends ObjectMapper<MethodWrapperBeanArray>, ObjectMapperTester<MethodWrapperBeanArray> {
 
-        static MethodWrapperBeanArrayMapper INSTANCE = GWT.create( MethodWrapperBeanArrayMapper.class );
+        MethodWrapperBeanArrayMapper INSTANCE = GWT.create( MethodWrapperBeanArrayMapper.class );
     }
 
     public interface FieldWrapperBeanMapMapper extends ObjectMapper<FieldWrapperBeanMap>, ObjectMapperTester<FieldWrapperBeanMap> {
 
-        static FieldWrapperBeanMapMapper INSTANCE = GWT.create( FieldWrapperBeanMapMapper.class );
+        FieldWrapperBeanMapMapper INSTANCE = GWT.create( FieldWrapperBeanMapMapper.class );
     }
 
     public interface MethodWrapperBeanMapMapper extends ObjectMapper<MethodWrapperBeanMap>, ObjectMapperTester<MethodWrapperBeanMap> {
 
-        static MethodWrapperBeanMapMapper INSTANCE = GWT.create( MethodWrapperBeanMapMapper.class );
+        MethodWrapperBeanMapMapper INSTANCE = GWT.create( MethodWrapperBeanMapMapper.class );
     }
 
     private JsonTypeOnPropertiesTester tester = JsonTypeOnPropertiesTester.INSTANCE;

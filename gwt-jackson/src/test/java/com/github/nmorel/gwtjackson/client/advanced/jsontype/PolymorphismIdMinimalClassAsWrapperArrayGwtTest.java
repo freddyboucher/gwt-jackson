@@ -30,7 +30,7 @@ public class PolymorphismIdMinimalClassAsWrapperArrayGwtTest extends GwtJacksonT
 
     public interface PolymorphismMapper extends ObjectMapper<Person[]>, ObjectMapperTester<Person[]> {
 
-        static PolymorphismMapper INSTANCE = GWT.create( PolymorphismMapper.class );
+        PolymorphismMapper INSTANCE = GWT.create( PolymorphismMapper.class );
     }
 
     private PolymorphismIdMinimalClassAsWrapperArrayTester tester = PolymorphismIdMinimalClassAsWrapperArrayTester.INSTANCE;

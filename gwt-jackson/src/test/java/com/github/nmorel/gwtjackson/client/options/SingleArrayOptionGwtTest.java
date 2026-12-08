@@ -31,7 +31,6 @@ import com.github.nmorel.gwtjackson.client.ObjectWriter;
 import com.github.nmorel.gwtjackson.client.deser.BaseNumberJsonDeserializer.IntegerJsonDeserializer;
 import com.github.nmorel.gwtjackson.client.deser.StringJsonDeserializer;
 import com.github.nmorel.gwtjackson.client.deser.array.ArrayJsonDeserializer;
-import com.github.nmorel.gwtjackson.client.deser.array.ArrayJsonDeserializer.ArrayCreator;
 import com.github.nmorel.gwtjackson.client.deser.array.PrimitiveIntegerArrayJsonDeserializer;
 import com.github.nmorel.gwtjackson.client.deser.collection.ListJsonDeserializer;
 import com.github.nmorel.gwtjackson.client.ser.BaseNumberJsonSerializer.IntegerJsonSerializer;
@@ -52,17 +51,17 @@ public class SingleArrayOptionGwtTest extends GwtJacksonTestCase {
 
     public interface StringListBeanWriter extends ObjectWriter<StringListBean> {
 
-        static StringListBeanWriter INSTANCE = GWT.create( StringListBeanWriter.class );
+        StringListBeanWriter INSTANCE = GWT.create( StringListBeanWriter.class );
     }
 
     public interface ListXBeanReader extends ObjectReader<List<XBean>> {
 
-        static ListXBeanReader INSTANCE = GWT.create( ListXBeanReader.class );
+        ListXBeanReader INSTANCE = GWT.create( ListXBeanReader.class );
     }
 
     public interface ArrayXBeanReader extends ObjectReader<XBean[]> {
 
-        static ArrayXBeanReader INSTANCE = GWT.create( ArrayXBeanReader.class );
+        ArrayXBeanReader INSTANCE = GWT.create( ArrayXBeanReader.class );
     }
 
     static class StringListBean {
@@ -87,20 +86,20 @@ public class SingleArrayOptionGwtTest extends GwtJacksonTestCase {
         JsonSerializationContext context = createSerializationContext();
 
         // Lists:
-        ArrayList<String> strs = new ArrayList<String>();
+        ArrayList<String> strs = new ArrayList<>();
         strs.add( "xyz" );
         JsonWriter writer = context.newJsonWriter();
         IterableJsonSerializer.newInstance( StringJsonSerializer.getInstance() ).serialize( writer, strs, context );
         assertEquals( ("\"xyz\""), writer.getOutput() );
 
-        ArrayList<Integer> ints = new ArrayList<Integer>();
+        ArrayList<Integer> ints = new ArrayList<>();
         ints.add( 13 );
         writer = context.newJsonWriter();
         IterableJsonSerializer.newInstance( IntegerJsonSerializer.getInstance() ).serialize( writer, ints, context );
         assertEquals( "13", writer.getOutput() );
 
         // other Collections, like Sets:
-        HashSet<Long> longs = new HashSet<Long>();
+        HashSet<Long> longs = new HashSet<>();
         longs.add( 42L );
         writer = context.newJsonWriter();
         IterableJsonSerializer.newInstance( LongJsonSerializer.getInstance() ).serialize( writer, longs, context );
@@ -111,7 +110,7 @@ public class SingleArrayOptionGwtTest extends GwtJacksonTestCase {
         assertEquals( EXP_STRINGS, StringListBeanWriter.INSTANCE.write( new StringListBean( Collections
                 .singletonList( "foo" ) ), createSerializationContext() ) );
 
-        final Set<String> SET = new HashSet<String>();
+        Set<String> SET = new HashSet<>();
         SET.add( "foo" );
         assertEquals( EXP_STRINGS, StringListBeanWriter.INSTANCE.write( new StringListBean( SET ), createSerializationContext() ) );
 
@@ -156,12 +155,7 @@ public class SingleArrayOptionGwtTest extends GwtJacksonTestCase {
         assertEquals( 1, intArray.length );
         assertEquals( -7, intArray[0] );
 
-        String[] stringArray = ArrayJsonDeserializer.newInstance( StringJsonDeserializer.getInstance(), new ArrayCreator<String>() {
-            @Override
-            public String[] create( int length ) {
-                return new String[length];
-            }
-        } ).deserialize( context.newJsonReader( "\"xyz\"" ), context );
+        String[] stringArray = ArrayJsonDeserializer.newInstance( StringJsonDeserializer.getInstance(), String[]::new ).deserialize( context.newJsonReader( "\"xyz\"" ), context );
         assertEquals( 1, stringArray.length );
         assertEquals( "xyz", stringArray[0] );
 

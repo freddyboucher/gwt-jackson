@@ -35,13 +35,13 @@ public class JsonTypeWithGenericsGwtTest extends GwtJacksonTestCase {
     public interface ContainerWithGetterAnimalMapper extends ObjectMapper<ContainerWithGetter<Animal>>,
             ObjectMapperTester<ContainerWithGetter<Animal>> {
 
-        static ContainerWithGetterAnimalMapper INSTANCE = GWT.create( ContainerWithGetterAnimalMapper.class );
+        ContainerWithGetterAnimalMapper INSTANCE = GWT.create( ContainerWithGetterAnimalMapper.class );
     }
 
     public interface ContainerWithFieldAnimalMapper extends ObjectWriter<ContainerWithField<Animal>>,
             ObjectWriterTester<ContainerWithField<Animal>> {
 
-        static ContainerWithFieldAnimalMapper INSTANCE = GWT.create( ContainerWithFieldAnimalMapper.class );
+        ContainerWithFieldAnimalMapper INSTANCE = GWT.create( ContainerWithFieldAnimalMapper.class );
     }
 
     private JsonTypeWithGenericsTester tester = JsonTypeWithGenericsTester.INSTANCE;

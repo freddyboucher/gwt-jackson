@@ -38,7 +38,7 @@ public class AbstractSequentialListJsonDeserializer<T> extends BaseListJsonDeser
      * @return a new instance of {@link AbstractSequentialListJsonDeserializer}
      */
     public static <T> AbstractSequentialListJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new AbstractSequentialListJsonDeserializer<T>( deserializer );
+        return new AbstractSequentialListJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -50,6 +50,6 @@ public class AbstractSequentialListJsonDeserializer<T> extends BaseListJsonDeser
 
     @Override
     protected AbstractSequentialList<T> newCollection() {
-        return new LinkedList<T>();
+        return new LinkedList<>();
     }
 }

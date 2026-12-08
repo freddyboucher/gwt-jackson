@@ -31,7 +31,7 @@ public class OrderMapEntriesByKeysOptionGwtTest extends GwtJacksonTestCase {
 
     public interface LinkedHashMapStringIntegerWriter extends ObjectWriter<LinkedHashMap<String, Integer>> {
 
-        static LinkedHashMapStringIntegerWriter INSTANCE = GWT.create( LinkedHashMapStringIntegerWriter.class );
+        LinkedHashMapStringIntegerWriter INSTANCE = GWT.create( LinkedHashMapStringIntegerWriter.class );
     }
 
     public void testWriteUnordered() {

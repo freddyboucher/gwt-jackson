@@ -44,7 +44,7 @@ public final class AbstractMapJsonDeserializer<K, V> extends BaseMapJsonDeserial
      */
     public static <K, V> AbstractMapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                         JsonDeserializer<V> valueDeserializer ) {
-        return new AbstractMapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new AbstractMapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**
@@ -58,6 +58,6 @@ public final class AbstractMapJsonDeserializer<K, V> extends BaseMapJsonDeserial
     /** {@inheritDoc} */
     @Override
     protected AbstractMap<K, V> newMap() {
-        return new LinkedHashMap<K, V>();
+        return new LinkedHashMap<>();
     }
 }

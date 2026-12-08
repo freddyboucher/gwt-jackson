@@ -25,7 +25,7 @@ import com.googlecode.objectify.Ref;
 public class RefKeyDeserializer<T> extends KeyDeserializer<Ref<T>> {
 
     public static <T> RefKeyDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new RefKeyDeserializer<T>( deserializer );
+        return new RefKeyDeserializer<>( deserializer );
     }
 
     private final JsonDeserializer<T> deserializer;

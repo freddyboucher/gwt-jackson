@@ -31,7 +31,7 @@ public class AutoDetectionGwtTest extends GwtJacksonTestCase {
     public interface AutoDetectionBeanBuilderMapper extends ObjectMapper<AutoDetectionBeanBuilder>,
             ObjectMapperTester<AutoDetectionBeanBuilder> {
 
-        static AutoDetectionBeanBuilderMapper INSTANCE = GWT.create( AutoDetectionBeanBuilderMapper.class );
+        AutoDetectionBeanBuilderMapper INSTANCE = GWT.create( AutoDetectionBeanBuilderMapper.class );
     }
 
     public void test() {

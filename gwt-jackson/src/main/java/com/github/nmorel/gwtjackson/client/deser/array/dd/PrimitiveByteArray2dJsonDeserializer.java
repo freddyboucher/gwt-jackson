@@ -66,7 +66,7 @@ public class PrimitiveByteArray2dJsonDeserializer extends AbstractArray2dJsonDes
 
             // byte[] are encoded as String
 
-            List<byte[]> list = new ArrayList<byte[]>();
+            List<byte[]> list = new ArrayList<>();
             int size = 0;
             while ( JsonToken.END_ARRAY != token ) {
                 byte[] decoded = Base64Utils.fromBase64( reader.nextString() );

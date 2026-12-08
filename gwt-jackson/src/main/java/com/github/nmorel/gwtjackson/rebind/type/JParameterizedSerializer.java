@@ -31,8 +31,8 @@ public class JParameterizedSerializer extends JParameterizedMapper<JSerializerTy
     /**
      * <p>Constructor for JParameterizedSerializer.</p>
      *
-     * @param key a {@link com.github.nmorel.gwtjackson.rebind.type.JSerializerType} object.
-     * @param json a {@link com.github.nmorel.gwtjackson.rebind.type.JSerializerType} object.
+     * @param key a {@link JSerializerType} object.
+     * @param json a {@link JSerializerType} object.
      */
     public JParameterizedSerializer( JSerializerType key, JSerializerType json ) {
         super( key, json );

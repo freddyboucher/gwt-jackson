@@ -45,13 +45,13 @@ public class JsonCreatorGwtTest extends GwtJacksonTestCase {
     public interface BeanWithDefaultConstructorPrivateMapper extends ObjectMapper<BeanWithDefaultConstructorPrivate>,
             ObjectMapperTester<BeanWithDefaultConstructorPrivate> {
 
-        static BeanWithDefaultConstructorPrivateMapper INSTANCE = GWT.create( BeanWithDefaultConstructorPrivateMapper.class );
+        BeanWithDefaultConstructorPrivateMapper INSTANCE = GWT.create( BeanWithDefaultConstructorPrivateMapper.class );
     }
 
     public interface BeanWithoutDefaultConstructorAndNoAnnotationMapper extends
             ObjectMapper<BeanWithoutDefaultConstructorAndNoAnnotation>, ObjectMapperTester<BeanWithoutDefaultConstructorAndNoAnnotation> {
 
-        static BeanWithoutDefaultConstructorAndNoAnnotationMapper INSTANCE = GWT
+        BeanWithoutDefaultConstructorAndNoAnnotationMapper INSTANCE = GWT
                 .create( BeanWithoutDefaultConstructorAndNoAnnotationMapper.class );
     }
 
@@ -59,31 +59,31 @@ public class JsonCreatorGwtTest extends GwtJacksonTestCase {
             ObjectMapper<BeanWithoutDefaultConstructorAndPropertiesAnnotation>,
             ObjectMapperTester<BeanWithoutDefaultConstructorAndPropertiesAnnotation> {
 
-        static BeanWithoutDefaultConstructorAndPropertiesAnnotationMapper INSTANCE = GWT
+        BeanWithoutDefaultConstructorAndPropertiesAnnotationMapper INSTANCE = GWT
                 .create( BeanWithoutDefaultConstructorAndPropertiesAnnotationMapper.class );
     }
 
     public interface BeanWithConstructorAnnotatedMapper extends ObjectMapper<BeanWithConstructorAnnotated>,
             ObjectMapperTester<BeanWithConstructorAnnotated> {
 
-        static BeanWithConstructorAnnotatedMapper INSTANCE = GWT.create( BeanWithConstructorAnnotatedMapper.class );
+        BeanWithConstructorAnnotatedMapper INSTANCE = GWT.create( BeanWithConstructorAnnotatedMapper.class );
     }
 
     public interface BeanWithFactoryMethodMapper extends ObjectMapper<BeanWithFactoryMethod>, ObjectMapperTester<BeanWithFactoryMethod> {
 
-        static BeanWithFactoryMethodMapper INSTANCE = GWT.create( BeanWithFactoryMethodMapper.class );
+        BeanWithFactoryMethodMapper INSTANCE = GWT.create( BeanWithFactoryMethodMapper.class );
     }
 
     public interface BeanWithPrivateFactoryMethodMapper extends ObjectMapper<BeanWithPrivateFactoryMethod>,
             ObjectMapperTester<BeanWithPrivateFactoryMethod> {
 
-        static BeanWithPrivateFactoryMethodMapper INSTANCE = GWT.create( BeanWithPrivateFactoryMethodMapper.class );
+        BeanWithPrivateFactoryMethodMapper INSTANCE = GWT.create( BeanWithPrivateFactoryMethodMapper.class );
     }
 
     public interface BeanWithPropertiesOnlyPresentOnConstructorMapper extends ObjectMapper<BeanWithPropertiesOnlyPresentOnConstructor>,
             ObjectMapperTester<BeanWithPropertiesOnlyPresentOnConstructor> {
 
-        static BeanWithPropertiesOnlyPresentOnConstructorMapper INSTANCE = GWT
+        BeanWithPropertiesOnlyPresentOnConstructorMapper INSTANCE = GWT
                 .create( BeanWithPropertiesOnlyPresentOnConstructorMapper.class );
     }
 
@@ -158,7 +158,7 @@ public class JsonCreatorGwtTest extends GwtJacksonTestCase {
 
     public interface BeanWithBooleanFactoryDelegationReader extends ObjectReader<BeanWithBooleanFactoryDelegation>, ObjectReaderTester<BeanWithBooleanFactoryDelegation> {
 
-        static BeanWithBooleanFactoryDelegationReader INSTANCE = GWT
+        BeanWithBooleanFactoryDelegationReader INSTANCE = GWT
                 .create( BeanWithBooleanFactoryDelegationReader.class );
     }
 
@@ -172,7 +172,7 @@ public class JsonCreatorGwtTest extends GwtJacksonTestCase {
     public interface BeanWithBooleanConstructorDelegationReader extends ObjectReader<BeanWithBooleanConstructorDelegation>,
             ObjectReaderTester<BeanWithBooleanConstructorDelegation> {
 
-        static BeanWithBooleanConstructorDelegationReader INSTANCE = GWT
+        BeanWithBooleanConstructorDelegationReader INSTANCE = GWT
                 .create( BeanWithBooleanConstructorDelegationReader.class );
     }
 
@@ -186,7 +186,7 @@ public class JsonCreatorGwtTest extends GwtJacksonTestCase {
     public interface BeanWithBooleanConstructorDelegationAndTypeInfoMapper extends ObjectMapper<BeanWithBooleanConstructorDelegationAndTypeInfo>,
             ObjectMapperTester<BeanWithBooleanConstructorDelegationAndTypeInfo> {
 
-        static BeanWithBooleanConstructorDelegationAndTypeInfoMapper INSTANCE = GWT
+        BeanWithBooleanConstructorDelegationAndTypeInfoMapper INSTANCE = GWT
                 .create( BeanWithBooleanConstructorDelegationAndTypeInfoMapper.class );
     }
 
@@ -200,7 +200,7 @@ public class JsonCreatorGwtTest extends GwtJacksonTestCase {
     public interface BeanWithObjectConstructorDelegationReader extends ObjectReader<BeanWithObjectConstructorDelegation>,
             ObjectReaderTester<BeanWithObjectConstructorDelegation> {
 
-        static BeanWithObjectConstructorDelegationReader INSTANCE = GWT
+        BeanWithObjectConstructorDelegationReader INSTANCE = GWT
                 .create( BeanWithObjectConstructorDelegationReader.class );
     }
 
@@ -214,7 +214,7 @@ public class JsonCreatorGwtTest extends GwtJacksonTestCase {
     public interface BeanWithMapConstructorDelegationAndTypeInfoMapper extends ObjectMapper<BeanWithMapConstructorDelegationAndTypeInfo>,
             ObjectMapperTester<BeanWithMapConstructorDelegationAndTypeInfo> {
 
-        static BeanWithMapConstructorDelegationAndTypeInfoMapper INSTANCE = GWT
+        BeanWithMapConstructorDelegationAndTypeInfoMapper INSTANCE = GWT
                 .create( BeanWithMapConstructorDelegationAndTypeInfoMapper.class );
     }
 
@@ -228,7 +228,7 @@ public class JsonCreatorGwtTest extends GwtJacksonTestCase {
     public interface AbstractBeanWithFactoryMethodMapper extends ObjectReader<AbstractBeanWithFactoryMethod>,
             ObjectReaderTester<AbstractBeanWithFactoryMethod> {
 
-        static AbstractBeanWithFactoryMethodMapper INSTANCE = GWT
+        AbstractBeanWithFactoryMethodMapper INSTANCE = GWT
                 .create( AbstractBeanWithFactoryMethodMapper.class );
     }
 

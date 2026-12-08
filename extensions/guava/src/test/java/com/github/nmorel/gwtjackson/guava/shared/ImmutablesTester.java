@@ -85,8 +85,8 @@ public final class ImmutablesTester extends AbstractTester {
 
         ImmutableMap<Integer, Boolean> map = mapper.read( json );
         assertEquals( 2, map.size() );
-        assertEquals( Boolean.TRUE, map.get( Integer.valueOf( 12 ) ) );
-        assertEquals( Boolean.FALSE, map.get( Integer.valueOf( 4 ) ) );
+        assertEquals( Boolean.TRUE, map.get( 12 ) );
+        assertEquals( Boolean.FALSE, map.get( 4 ) );
 
         map = mapper.read( "{}" );
         assertNotNull( map );
@@ -99,8 +99,8 @@ public final class ImmutablesTester extends AbstractTester {
 
         ImmutableSortedMap<Integer, Boolean> map = mapper.read( "{\"12\":true,\"4\":false}" );
         assertEquals( 2, map.size() );
-        assertEquals( Boolean.TRUE, map.get( Integer.valueOf( 12 ) ) );
-        assertEquals( Boolean.FALSE, map.get( Integer.valueOf( 4 ) ) );
+        assertEquals( Boolean.TRUE, map.get( 12 ) );
+        assertEquals( Boolean.FALSE, map.get( 4 ) );
 
         Iterator<Entry<Integer, Boolean>> iterator = map.entrySet().iterator();
 

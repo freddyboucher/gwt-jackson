@@ -16,6 +16,7 @@
 
 package com.github.nmorel.gwtjackson.client.stream;
 
+import java.io.Reader;
 import java.math.BigInteger;
 
 import com.google.gwt.core.client.JavaScriptObject;
@@ -97,7 +98,7 @@ public interface JsonReader
     /**
      * Returns the type of the next token without consuming it.
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.stream.JsonToken} object.
+     * @return a {@link JsonToken} object.
      */
     JsonToken peek();
 
@@ -105,7 +106,7 @@ public interface JsonReader
      * Returns the next token, a {@link JsonToken#NAME property name}, and
      * consumes it.
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     String nextName();
 
@@ -114,9 +115,9 @@ public interface JsonReader
      * consuming it. If the next token is a number, this method will return its
      * string form.
      *
-     * @throws java.lang.IllegalStateException if the next token is not a string or if
+     * @throws IllegalStateException if the next token is not a string or if
      *     this reader is closed.
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     String nextString();
 
@@ -124,7 +125,7 @@ public interface JsonReader
      * Returns the {@link JsonToken#BOOLEAN boolean} value of the next token,
      * consuming it.
      *
-     * @throws java.lang.IllegalStateException if the next token is not a boolean or if
+     * @throws IllegalStateException if the next token is not a boolean or if
      *     this reader is closed.
      * @return a boolean.
      */
@@ -134,7 +135,7 @@ public interface JsonReader
      * Consumes the next token from the JSON stream and asserts that it is a
      * literal null.
      *
-     * @throws java.lang.IllegalStateException if the next token is not null or if this
+     * @throws IllegalStateException if the next token is not null or if this
      *     reader is closed.
      */
     void nextNull();
@@ -144,8 +145,8 @@ public interface JsonReader
      * consuming it. If the next token is a string, this method will attempt to
      * parse it as a double using {@link Double#parseDouble(String)}.
      *
-     * @throws java.lang.IllegalStateException if the next token is not a literal value.
-     * @throws java.lang.NumberFormatException if the next literal value cannot be parsed
+     * @throws IllegalStateException if the next token is not a literal value.
+     * @throws NumberFormatException if the next literal value cannot be parsed
      *     as a double, or is non-finite.
      * @return a double.
      */
@@ -157,8 +158,8 @@ public interface JsonReader
      * parse it as a long. If the next token's numeric value cannot be exactly
      * represented by a Java {@code long}, this method throws.
      *
-     * @throws java.lang.IllegalStateException if the next token is not a literal value.
-     * @throws java.lang.NumberFormatException if the next literal value cannot be parsed
+     * @throws IllegalStateException if the next token is not a literal value.
+     * @throws NumberFormatException if the next literal value cannot be parsed
      *     as a number, or exactly represented as a long.
      * @return a long.
      */
@@ -170,15 +171,15 @@ public interface JsonReader
      * parse it as an int. If the next token's numeric value cannot be exactly
      * represented by a Java {@code int}, this method throws.
      *
-     * @throws java.lang.IllegalStateException if the next token is not a literal value.
-     * @throws java.lang.NumberFormatException if the next literal value cannot be parsed
+     * @throws IllegalStateException if the next token is not a literal value.
+     * @throws NumberFormatException if the next literal value cannot be parsed
      *     as a number, or exactly represented as an int.
      * @return a int.
      */
     int nextInt();
 
     /**
-     * Closes this JSON reader and the underlying {@link java.io.Reader}.
+     * Closes this JSON reader and the underlying {@link Reader}.
      */
     void close();
 
@@ -193,7 +194,7 @@ public interface JsonReader
      * Reads the next value recursively and returns it as a String. If it is an object or array, all nested
      * elements are read.
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     String nextValue();
 
@@ -214,7 +215,7 @@ public interface JsonReader
     /**
      * <p>getInput</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     String getInput();
 
@@ -226,9 +227,9 @@ public interface JsonReader
      * For decimal number, a double is returned.
      * If the next token's numeric value cannot be exactly represented by a Java {@link Number}, this method throws.
      *
-     * @throws java.lang.IllegalStateException if the next token is not a number.
-     * @throws java.lang.NumberFormatException if the next value cannot be parsed as a number.
-     * @return a {@link java.lang.Number} object.
+     * @throws IllegalStateException if the next token is not a number.
+     * @throws NumberFormatException if the next value cannot be parsed as a number.
+     * @return a {@link Number} object.
      */
     Number nextNumber();
 

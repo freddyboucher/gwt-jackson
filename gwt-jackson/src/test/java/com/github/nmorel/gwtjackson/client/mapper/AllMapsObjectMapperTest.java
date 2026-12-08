@@ -36,9 +36,9 @@ import com.google.gwt.core.client.GWT;
  */
 public class AllMapsObjectMapperTest extends GwtJacksonTestCase {
 
-    public static interface BeanWithMapsTypeMapper extends ObjectMapper<BeanWithMapsType> {
+    public interface BeanWithMapsTypeMapper extends ObjectMapper<BeanWithMapsType> {
 
-        static BeanWithMapsTypeMapper INSTANCE = GWT.create( BeanWithMapsTypeMapper.class );
+        BeanWithMapsTypeMapper INSTANCE = GWT.create( BeanWithMapsTypeMapper.class );
     }
 
     public static class BeanWithMapsType {
@@ -75,7 +75,7 @@ public class AllMapsObjectMapperTest extends GwtJacksonTestCase {
         BeanWithMapsType bean = BeanWithMapsTypeMapper.INSTANCE.read( input );
         assertNotNull( bean );
 
-        LinkedHashMap<String, Integer> linkedHashMap = new LinkedHashMap<String, Integer>();
+        LinkedHashMap<String, Integer> linkedHashMap = new LinkedHashMap<>();
         linkedHashMap.put( "one", 1 );
         linkedHashMap.put( "two", 2 );
         linkedHashMap.put( "three", 3 );
@@ -90,7 +90,7 @@ public class AllMapsObjectMapperTest extends GwtJacksonTestCase {
         assertEquals( "three", entry.getKey() );
         assertEquals( 3, (int) entry.getValue() );
 
-        TreeMap<String, Integer> treeMap = new TreeMap<String, Integer>();
+        TreeMap<String, Integer> treeMap = new TreeMap<>();
         treeMap.put( "one", 1 );
         treeMap.put( "two", 2 );
         treeMap.put( "three", 3 );
@@ -98,7 +98,7 @@ public class AllMapsObjectMapperTest extends GwtJacksonTestCase {
         assertEquals( treeMap, bean.treeMap );
         assertEquals( treeMap, bean.sortedMap );
 
-        EnumMap<AnEnum, Integer> enumMap = new EnumMap<AnEnum, Integer>( AnEnum.class );
+        EnumMap<AnEnum, Integer> enumMap = new EnumMap<>( AnEnum.class );
         enumMap.put( AnEnum.A, 1 );
         enumMap.put( AnEnum.D, 5 );
         enumMap.put( AnEnum.C, 3 );
@@ -110,7 +110,7 @@ public class AllMapsObjectMapperTest extends GwtJacksonTestCase {
 
         BeanWithMapsType bean = new BeanWithMapsType();
 
-        LinkedHashMap<String, Integer> linkedHashMap = new LinkedHashMap<String, Integer>();
+        LinkedHashMap<String, Integer> linkedHashMap = new LinkedHashMap<>();
         linkedHashMap.put( "one", 1 );
         linkedHashMap.put( "two", 2 );
         linkedHashMap.put( "three", 3 );
@@ -121,12 +121,12 @@ public class AllMapsObjectMapperTest extends GwtJacksonTestCase {
         bean.linkedHashMap = linkedHashMap;
         bean.map = linkedHashMap;
 
-        IdentityHashMap<String, Integer> identityHashMap = new IdentityHashMap<String, Integer>();
+        IdentityHashMap<String, Integer> identityHashMap = new IdentityHashMap<>();
         identityHashMap.put( "one", 1 );
 
         bean.identityHashMap = identityHashMap;
 
-        TreeMap<String, Integer> treeMap = new TreeMap<String, Integer>();
+        TreeMap<String, Integer> treeMap = new TreeMap<>();
         treeMap.put( "one", 1 );
         treeMap.put( "two", 2 );
         treeMap.put( "three", 3 );
@@ -135,7 +135,7 @@ public class AllMapsObjectMapperTest extends GwtJacksonTestCase {
         bean.sortedMap = treeMap;
         bean.treeMap = treeMap;
 
-        EnumMap<AnEnum, Integer> enumMap = new EnumMap<AnEnum, Integer>( AnEnum.class );
+        EnumMap<AnEnum, Integer> enumMap = new EnumMap<>( AnEnum.class );
         enumMap.put( AnEnum.A, 1 );
         enumMap.put( AnEnum.D, 4 );
         enumMap.put( AnEnum.C, 3 );

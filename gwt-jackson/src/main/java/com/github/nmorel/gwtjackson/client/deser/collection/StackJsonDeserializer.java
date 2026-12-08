@@ -37,7 +37,7 @@ public class StackJsonDeserializer<T> extends BaseListJsonDeserializer<Stack<T>,
      * @return a new instance of {@link StackJsonDeserializer}
      */
     public static <T> StackJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new StackJsonDeserializer<T>( deserializer );
+        return new StackJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -50,6 +50,6 @@ public class StackJsonDeserializer<T> extends BaseListJsonDeserializer<Stack<T>,
     /** {@inheritDoc} */
     @Override
     protected Stack<T> newCollection() {
-        return new Stack<T>();
+        return new Stack<>();
     }
 }

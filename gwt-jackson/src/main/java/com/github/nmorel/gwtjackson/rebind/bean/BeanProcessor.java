@@ -77,12 +77,12 @@ public final class BeanProcessor {
     /**
      * <p>processBean</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param typeOracle a {@link com.github.nmorel.gwtjackson.rebind.JacksonTypeOracle} object.
-     * @param configuration a {@link com.github.nmorel.gwtjackson.rebind.RebindConfiguration} object.
-     * @param beanType a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
-     * @return a {@link com.github.nmorel.gwtjackson.rebind.bean.BeanInfo} object.
-     * @throws com.google.gwt.core.ext.UnableToCompleteException if any.
+     * @param logger a {@link TreeLogger} object.
+     * @param typeOracle a {@link JacksonTypeOracle} object.
+     * @param configuration a {@link RebindConfiguration} object.
+     * @param beanType a {@link JClassType} object.
+     * @return a {@link BeanInfo} object.
+     * @throws UnableToCompleteException if any.
      */
     public static BeanInfo processBean( TreeLogger logger, JacksonTypeOracle typeOracle, RebindConfiguration configuration, JClassType
             beanType ) throws UnableToCompleteException {
@@ -90,7 +90,7 @@ public final class BeanProcessor {
         builder.setType( beanType );
 
         if ( null != beanType.isGenericType() ) {
-            builder.setParameterizedTypes( Arrays.<JClassType>asList( beanType.isGenericType().getTypeParameters() ) );
+            builder.setParameterizedTypes( Arrays.asList( beanType.isGenericType().getTypeParameters() ) );
         }
 
         determineInstanceCreator( configuration, typeOracle, logger, beanType, builder );
@@ -108,7 +108,7 @@ public final class BeanProcessor {
         Optional<JsonIgnoreProperties> jsonIgnoreProperties = findFirstEncounteredAnnotationsOnAllHierarchy( configuration, beanType,
                 JsonIgnoreProperties.class );
         if ( jsonIgnoreProperties.isPresent() ) {
-            builder.setIgnoredFields( new LinkedHashSet<String>( Arrays.asList( jsonIgnoreProperties.get().value() ) ) );
+            builder.setIgnoredFields( new LinkedHashSet<>( Arrays.asList( jsonIgnoreProperties.get().value() ) ) );
             builder.setIgnoreUnknown( jsonIgnoreProperties.get().ignoreUnknown() );
         }
 
@@ -118,7 +118,7 @@ public final class BeanProcessor {
         if ( jsonPropertyOrder.isPresent() && jsonPropertyOrder.get().value().length > 0 ) {
             builder.setPropertyOrderList( Arrays.asList( jsonPropertyOrder.get().value() ) );
         } else if ( !builder.getCreatorParameters().isEmpty() ) {
-            List<String> propertyOrderList = new ArrayList<String>( builder.getCreatorParameters().keySet() );
+            List<String> propertyOrderList = new ArrayList<>( builder.getCreatorParameters().keySet() );
             builder.setPropertyOrderList( propertyOrderList );
             if ( builder.isPropertyOrderAlphabetic() ) {
                 Collections.sort( propertyOrderList );
@@ -154,7 +154,7 @@ public final class BeanProcessor {
 
         Optional<JClassType> mixinClass = configuration.getMixInAnnotations( beanType );
 
-        List<JClassType> accessors = new ArrayList<JClassType>();
+        List<JClassType> accessors = new ArrayList<>();
         if ( mixinClass.isPresent() ) {
             accessors.add( mixinClass.get() );
         }
@@ -190,7 +190,7 @@ public final class BeanProcessor {
                 //   * or it has only one parameter
                 // - or all its parameters are annotated with JsonProperty
 
-                List<JConstructor> constructors = new ArrayList<JConstructor>();
+                List<JConstructor> constructors = new ArrayList<>();
                 if ( mixinClass.isPresent() && null == mixinClass.get().isInterface() ) {
                     JConstructor mixinConstructor = mixinClass.get().findConstructor( constructor.getParameterTypes() );
                     if ( null != mixinConstructor ) {
@@ -221,7 +221,7 @@ public final class BeanProcessor {
             for ( JMethod method : beanType.getMethods() ) {
                 if ( method.isStatic() ) {
 
-                    List<JMethod> methods = new ArrayList<JMethod>();
+                    List<JMethod> methods = new ArrayList<>();
                     if ( mixinClass.isPresent() && null == mixinClass.get().isInterface() ) {
                         JMethod mixinMethod = mixinClass.get().findMethod( method.getName(), method.getParameterTypes() );
                         if ( null != mixinMethod && mixinMethod.isStatic() ) {
@@ -245,16 +245,16 @@ public final class BeanProcessor {
             }
         }
 
-        final Optional<JAbstractMethod> creatorMethod;
+        Optional<JAbstractMethod> creatorMethod;
         boolean defaultConstructor = false;
 
         if ( null != creatorConstructor ) {
-            creatorMethod = Optional.<JAbstractMethod>of( creatorConstructor );
+            creatorMethod = Optional.of( creatorConstructor );
         } else if ( null != creatorFactory ) {
-            creatorMethod = Optional.<JAbstractMethod>of( creatorFactory );
+            creatorMethod = Optional.of( creatorFactory );
         } else if ( null != creatorDefaultConstructor ) {
             defaultConstructor = true;
-            creatorMethod = Optional.<JAbstractMethod>of( creatorDefaultConstructor );
+            creatorMethod = Optional.of( creatorDefaultConstructor );
         } else {
             creatorMethod = Optional.absent();
         }
@@ -293,22 +293,22 @@ public final class BeanProcessor {
 
     private static Optional<BeanIdentityInfo> processIdentity( TreeLogger logger, JacksonTypeOracle typeOracle, RebindConfiguration
             configuration, JClassType type ) throws UnableToCompleteException {
-        return processIdentity( logger, typeOracle, configuration, type, Optional.<JsonIdentityInfo>absent(), Optional
-                .<JsonIdentityReference>absent() );
+        return processIdentity( logger, typeOracle, configuration, type, Optional.absent(), Optional
+                .absent() );
     }
 
     /**
      * <p>processIdentity</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param typeOracle a {@link com.github.nmorel.gwtjackson.rebind.JacksonTypeOracle} object.
-     * @param configuration a {@link com.github.nmorel.gwtjackson.rebind.RebindConfiguration} object.
-     * @param typeOracle a {@link com.github.nmorel.gwtjackson.rebind.JacksonTypeOracle} object.
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
-     * @param jsonIdentityInfo a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
-     * @param jsonIdentityReference a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
-     * @throws com.google.gwt.core.ext.UnableToCompleteException if any.
+     * @param logger a {@link TreeLogger} object.
+     * @param typeOracle a {@link JacksonTypeOracle} object.
+     * @param configuration a {@link RebindConfiguration} object.
+     * @param typeOracle a {@link JacksonTypeOracle} object.
+     * @param type a {@link JClassType} object.
+     * @param jsonIdentityInfo a {@link Optional} object.
+     * @param jsonIdentityReference a {@link Optional} object.
+     * @return a {@link Optional} object.
+     * @throws UnableToCompleteException if any.
      */
     public static Optional<BeanIdentityInfo> processIdentity( TreeLogger logger, JacksonTypeOracle typeOracle, RebindConfiguration
             configuration, JClassType type, Optional<JsonIdentityInfo> jsonIdentityInfo, Optional<JsonIdentityReference>
@@ -359,21 +359,21 @@ public final class BeanProcessor {
 
     private static Optional<BeanTypeInfo> processType( TreeLogger logger, JacksonTypeOracle typeOracle, RebindConfiguration
             configuration, JClassType type ) throws UnableToCompleteException {
-        return processType( logger, typeOracle, configuration, type, Optional.<JsonTypeInfo>absent(), Optional.<JsonSubTypes>absent() );
+        return processType( logger, typeOracle, configuration, type, Optional.absent(), Optional.absent() );
     }
 
     /**
      * <p>processType</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param typeOracle a {@link com.github.nmorel.gwtjackson.rebind.JacksonTypeOracle} object.
-     * @param configuration a {@link com.github.nmorel.gwtjackson.rebind.RebindConfiguration} object.
-     * @param typeOracle a {@link com.github.nmorel.gwtjackson.rebind.JacksonTypeOracle} object.
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
-     * @param jsonTypeInfo a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
-     * @param propertySubTypes a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
-     * @throws com.google.gwt.core.ext.UnableToCompleteException if any.
+     * @param logger a {@link TreeLogger} object.
+     * @param typeOracle a {@link JacksonTypeOracle} object.
+     * @param configuration a {@link RebindConfiguration} object.
+     * @param typeOracle a {@link JacksonTypeOracle} object.
+     * @param type a {@link JClassType} object.
+     * @param jsonTypeInfo a {@link Optional} object.
+     * @param propertySubTypes a {@link Optional} object.
+     * @return a {@link Optional} object.
+     * @throws UnableToCompleteException if any.
      */
     public static Optional<BeanTypeInfo> processType( TreeLogger logger, JacksonTypeOracle typeOracle, RebindConfiguration configuration,
                                                       JClassType type, Optional<JsonTypeInfo> jsonTypeInfo, Optional<JsonSubTypes>

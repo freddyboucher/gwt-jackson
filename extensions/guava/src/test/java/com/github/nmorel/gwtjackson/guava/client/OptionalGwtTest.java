@@ -32,13 +32,13 @@ public class OptionalGwtTest extends GwtJacksonGuavaTestCase {
 
     public interface BeanWithOptionalMapper extends ObjectMapper<BeanWithOptional>, ObjectMapperTester<BeanWithOptional> {
 
-        static BeanWithOptionalMapper INSTANCE = GWT.create( BeanWithOptionalMapper.class );
+        BeanWithOptionalMapper INSTANCE = GWT.create( BeanWithOptionalMapper.class );
     }
 
     public interface OptionalGenericDataMapper extends ObjectMapper<Optional<OptionalGenericData<String>>>,
             ObjectMapperTester<Optional<OptionalGenericData<String>>> {
 
-        static OptionalGenericDataMapper INSTANCE = GWT.create( OptionalGenericDataMapper.class );
+        OptionalGenericDataMapper INSTANCE = GWT.create( OptionalGenericDataMapper.class );
     }
 
     private OptionalTester tester = OptionalTester.INSTANCE;

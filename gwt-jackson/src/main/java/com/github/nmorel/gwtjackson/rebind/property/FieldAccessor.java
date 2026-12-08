@@ -16,6 +16,7 @@
 
 package com.github.nmorel.gwtjackson.rebind.property;
 
+import com.github.nmorel.gwtjackson.rebind.property.FieldAccessor.Accessor;
 import com.google.gwt.core.ext.typeinfo.JField;
 import com.google.gwt.core.ext.typeinfo.JMethod;
 import com.google.gwt.thirdparty.guava.common.base.Optional;
@@ -40,7 +41,7 @@ public abstract class FieldAccessor {
         public Accessor( CodeBlock accessor ) {
             Preconditions.checkNotNull( accessor );
             this.accessor = accessor;
-            this.additionalMethod = Optional.absent();
+            additionalMethod = Optional.absent();
         }
 
         public Accessor( CodeBlock accessor, MethodSpec additionalMethod ) {
@@ -73,14 +74,14 @@ public abstract class FieldAccessor {
     /**
      * <p>Constructor for FieldAccessor.</p>
      *
-     * @param propertyName a {@link java.lang.String} object.
+     * @param propertyName a {@link String} object.
      * @param samePackage a boolean.
      * @param fieldAutoDetect a boolean.
      * @param fieldAutoDetect a boolean.
-     * @param field a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @param field a {@link Optional} object.
      * @param methodAutoDetect a boolean.
      * @param methodAutoDetect a boolean.
-     * @param method a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @param method a {@link Optional} object.
      */
     protected FieldAccessor( String propertyName, boolean samePackage, boolean fieldAutoDetect, Optional<JField> field,
                              boolean methodAutoDetect, Optional<JMethod> method ) {
@@ -105,7 +106,7 @@ public abstract class FieldAccessor {
     /**
      * <p>Getter for the field <code>field</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<JField> getField() {
         return field;
@@ -114,7 +115,7 @@ public abstract class FieldAccessor {
     /**
      * <p>Getter for the field <code>method</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<JMethod> getMethod() {
         return method;
@@ -123,12 +124,12 @@ public abstract class FieldAccessor {
     /**
      * <p>getAccessor</p>
      *
-     * @param beanName a {@link java.lang.String} object.
-     * @param params a {@link java.lang.Object} object.
-     * @return a {@link com.github.nmorel.gwtjackson.rebind.property.FieldAccessor.Accessor} object.
+     * @param beanName a {@link String} object.
+     * @param params a {@link Object} object.
+     * @return a {@link Accessor} object.
      */
-    public Accessor getAccessor( final String beanName, Object... params ) {
-        final boolean useJsni;
+    public Accessor getAccessor( String beanName, Object... params ) {
+        boolean useJsni;
         if ( useMethod ) {
             useJsni = method.get().isPrivate() || (!samePackage && !method.get().isPublic());
         }
@@ -142,11 +143,11 @@ public abstract class FieldAccessor {
     /**
      * <p>getAccessor</p>
      *
-     * @param beanName a {@link java.lang.String} object.
+     * @param beanName a {@link String} object.
      * @param useMethod a boolean.
      * @param useJsni a boolean.
-     * @param params a {@link java.lang.Object} object.
-     * @return a {@link com.github.nmorel.gwtjackson.rebind.property.FieldAccessor.Accessor} object.
+     * @param params a {@link Object} object.
+     * @return a {@link Accessor} object.
      */
-    protected abstract Accessor getAccessor( final String beanName, final boolean useMethod, final boolean useJsni, Object... params );
+    protected abstract Accessor getAccessor( String beanName, boolean useMethod, boolean useJsni, Object... params );
 }

@@ -83,12 +83,12 @@ public class BeanJsonSerializerCreator extends AbstractBeanJsonCreator {
     /**
      * <p>Constructor for BeanJsonSerializerCreator.</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param context a {@link com.google.gwt.core.ext.GeneratorContext} object.
-     * @param configuration a {@link com.github.nmorel.gwtjackson.rebind.RebindConfiguration} object.
-     * @param typeOracle a {@link com.github.nmorel.gwtjackson.rebind.JacksonTypeOracle} object.
-     * @param beanType a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
-     * @throws com.google.gwt.core.ext.UnableToCompleteException if any.
+     * @param logger a {@link TreeLogger} object.
+     * @param context a {@link GeneratorContext} object.
+     * @param configuration a {@link RebindConfiguration} object.
+     * @param typeOracle a {@link JacksonTypeOracle} object.
+     * @param beanType a {@link JClassType} object.
+     * @throws UnableToCompleteException if any.
      */
     public BeanJsonSerializerCreator( TreeLogger logger, GeneratorContext context, RebindConfiguration configuration, JacksonTypeOracle
             typeOracle, JClassType beanType ) throws UnableToCompleteException {
@@ -109,7 +109,7 @@ public class BeanJsonSerializerCreator extends AbstractBeanJsonCreator {
             if ( beanInfo.getValuePropertyInfo().isPresent() ) {
                 typeBuilder.addMethod( buildInitValueSerializerMethod( beanInfo.getValuePropertyInfo().get() ) );
             } else {
-                Map<PropertyInfo, JSerializerType> propertiesMap = new LinkedHashMap<PropertyInfo, JSerializerType>();
+                Map<PropertyInfo, JSerializerType> propertiesMap = new LinkedHashMap<>();
                 for ( PropertyInfo propertyInfo : properties.values() ) {
                     JSerializerType serializerType = getJsonSerializerFromProperty( propertyInfo );
                     if ( null != serializerType ) {

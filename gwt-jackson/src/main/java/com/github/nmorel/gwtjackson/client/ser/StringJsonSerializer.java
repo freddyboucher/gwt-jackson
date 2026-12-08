@@ -45,7 +45,7 @@ public class StringJsonSerializer extends JsonSerializer<String> {
     /** {@inheritDoc} */
     @Override
     protected boolean isEmpty( String value ) {
-        return null == value || value.length() == 0;
+        return null == value || value.isEmpty();
     }
 
     /** {@inheritDoc} */

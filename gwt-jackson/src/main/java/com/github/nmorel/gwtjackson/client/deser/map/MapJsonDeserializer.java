@@ -44,7 +44,7 @@ public final class MapJsonDeserializer<K, V> extends BaseMapJsonDeserializer<Map
      */
     public static <K, V> MapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                 JsonDeserializer<V> valueDeserializer ) {
-        return new MapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new MapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**
@@ -58,6 +58,6 @@ public final class MapJsonDeserializer<K, V> extends BaseMapJsonDeserializer<Map
     /** {@inheritDoc} */
     @Override
     protected Map<K, V> newMap() {
-        return new LinkedHashMap<K, V>();
+        return new LinkedHashMap<>();
     }
 }

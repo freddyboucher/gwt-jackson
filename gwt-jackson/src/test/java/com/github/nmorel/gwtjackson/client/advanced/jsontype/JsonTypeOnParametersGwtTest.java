@@ -31,12 +31,12 @@ public class JsonTypeOnParametersGwtTest extends GwtJacksonTestCase {
 
     public interface FieldWrapperBeanMapper extends ObjectMapper<FieldWrapperBean>, ObjectMapperTester<FieldWrapperBean> {
 
-        static FieldWrapperBeanMapper INSTANCE = GWT.create( FieldWrapperBeanMapper.class );
+        FieldWrapperBeanMapper INSTANCE = GWT.create( FieldWrapperBeanMapper.class );
     }
 
     public interface FieldWrapperBeanListMapper extends ObjectMapper<FieldWrapperBeanList>, ObjectMapperTester<FieldWrapperBeanList> {
 
-        static FieldWrapperBeanListMapper INSTANCE = GWT.create( FieldWrapperBeanListMapper.class );
+        FieldWrapperBeanListMapper INSTANCE = GWT.create( FieldWrapperBeanListMapper.class );
     }
 
     private JsonTypeOnParametersTester tester = JsonTypeOnParametersTester.INSTANCE;

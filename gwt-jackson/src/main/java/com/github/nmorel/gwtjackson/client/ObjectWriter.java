@@ -51,7 +51,7 @@ public interface ObjectWriter<T> {
      *
      * @param value Object to write
      * @return the JSON output
-     * @throws com.github.nmorel.gwtjackson.client.exception.JsonSerializationException if an exception occurs while writing the output
+     * @throws JsonSerializationException if an exception occurs while writing the output
      */
     String write( T value ) throws JsonSerializationException;
 
@@ -60,8 +60,8 @@ public interface ObjectWriter<T> {
      *
      * @param value Object to write
      * @param ctx Context for the full writing process
-     * @throws com.github.nmorel.gwtjackson.client.exception.JsonSerializationException if an exception occurs while writing the output
-     * @return a {@link java.lang.String} object.
+     * @throws JsonSerializationException if an exception occurs while writing the output
+     * @return a {@link String} object.
      */
     String write( T value, JsonSerializationContext ctx ) throws JsonSerializationException;
 }

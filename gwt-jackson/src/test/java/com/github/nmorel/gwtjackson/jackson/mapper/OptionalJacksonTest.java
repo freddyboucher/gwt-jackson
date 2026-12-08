@@ -16,14 +16,11 @@
 
 package com.github.nmorel.gwtjackson.jackson.mapper;
 
-import java.util.Optional;
-
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.nmorel.gwtjackson.jackson.AbstractJacksonTest;
 import com.github.nmorel.gwtjackson.shared.mapper.OptionalTester;
 import com.github.nmorel.gwtjackson.shared.mapper.OptionalTester.BeanWithOptional;
-import com.github.nmorel.gwtjackson.shared.mapper.OptionalTester.OptionalGenericData;
 import org.junit.Ignore;
 import org.junit.Test;
 
@@ -51,11 +48,11 @@ public class OptionalJacksonTest extends AbstractJacksonTest {
 
     @Test
     public void testDeserializeGeneric() {
-        OptionalTester.INSTANCE.testDeserializeGeneric( createReader( new TypeReference<Optional<OptionalGenericData<String>>>() {} ) );
+        OptionalTester.INSTANCE.testDeserializeGeneric( createReader( new TypeReference<>() {} ) );
     }
 
     @Test
     public void testSerializeGeneric() {
-        OptionalTester.INSTANCE.testSerializeGeneric( createWriter( new TypeReference<Optional<OptionalGenericData<String>>>() {} ) );
+        OptionalTester.INSTANCE.testSerializeGeneric( createWriter( new TypeReference<>() {} ) );
     }
 }

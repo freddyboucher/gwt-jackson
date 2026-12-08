@@ -45,7 +45,7 @@ public final class ImmutableBiMapJsonDeserializer<K, V> extends BaseImmutableMap
      */
     public static <K, V> ImmutableBiMapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                            JsonDeserializer<V> valueDeserializer ) {
-        return new ImmutableBiMapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new ImmutableBiMapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**

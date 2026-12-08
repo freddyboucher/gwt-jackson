@@ -65,7 +65,7 @@ public class PrimitiveCharacterArray2dJsonDeserializer extends AbstractArray2dJs
 
             // char[] are encoded as String
 
-            List<char[]> list = new ArrayList<char[]>();
+            List<char[]> list = new ArrayList<>();
             int size = 0;
             while ( JsonToken.END_ARRAY != token ) {
                 char[] decoded = reader.nextString().toCharArray();

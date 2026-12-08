@@ -16,8 +16,6 @@
 
 package com.github.nmorel.gwtjackson.jackson.advanced.jsontype;
 
-import java.util.LinkedHashMap;
-
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.nmorel.gwtjackson.jackson.AbstractJacksonTest;
 import com.github.nmorel.gwtjackson.shared.advanced.jsontype.TypeNamesTester;
@@ -43,6 +41,6 @@ public class TypeNamesJacksonTest extends AbstractJacksonTest {
     @Test
     @Ignore("for some reasons, jackson don't add type info. It works on original jackson test with a class extending LinkedHashMap")
     public void testRoundTripMap() {
-        TypeNamesTester.INSTANCE.testRoundTripMap( createMapper( new TypeReference<LinkedHashMap<String, Animal>>() {} ) );
+        TypeNamesTester.INSTANCE.testRoundTripMap( createMapper( new TypeReference<>() {} ) );
     }
 }

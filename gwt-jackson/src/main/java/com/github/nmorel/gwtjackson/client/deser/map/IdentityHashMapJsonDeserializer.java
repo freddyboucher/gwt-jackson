@@ -43,7 +43,7 @@ public final class IdentityHashMapJsonDeserializer<K, V> extends BaseMapJsonDese
      */
     public static <K, V> IdentityHashMapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                             JsonDeserializer<V> valueDeserializer ) {
-        return new IdentityHashMapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new IdentityHashMapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**
@@ -57,6 +57,6 @@ public final class IdentityHashMapJsonDeserializer<K, V> extends BaseMapJsonDese
     /** {@inheritDoc} */
     @Override
     protected IdentityHashMap<K, V> newMap() {
-        return new IdentityHashMap<K, V>();
+        return new IdentityHashMap<>();
     }
 }

@@ -43,7 +43,7 @@ public final class TreeMapJsonDeserializer<K, V> extends BaseMapJsonDeserializer
      */
     public static <K, V> TreeMapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                     JsonDeserializer<V> valueDeserializer ) {
-        return new TreeMapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new TreeMapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**
@@ -57,6 +57,6 @@ public final class TreeMapJsonDeserializer<K, V> extends BaseMapJsonDeserializer
     /** {@inheritDoc} */
     @Override
     protected TreeMap<K, V> newMap() {
-        return new TreeMap<K, V>();
+        return new TreeMap<>();
     }
 }

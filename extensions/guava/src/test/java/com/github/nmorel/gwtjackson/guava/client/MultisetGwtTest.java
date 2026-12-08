@@ -20,13 +20,13 @@ import com.google.gwt.core.client.GWT;
  */
 public class MultisetGwtTest extends GwtJacksonGuavaTestCase {
 
-    public static enum AlphaEnum {
+    public enum AlphaEnum {
         A, B, C, D
     }
 
     public interface BeanWithMultisetTypesMapper extends ObjectMapper<BeanWithMultisetTypes>, ObjectMapperTester<BeanWithMultisetTypes> {
 
-        static BeanWithMultisetTypesMapper INSTANCE = GWT.create( BeanWithMultisetTypesMapper.class );
+        BeanWithMultisetTypesMapper INSTANCE = GWT.create( BeanWithMultisetTypesMapper.class );
     }
 
     public static class BeanWithMultisetTypes {

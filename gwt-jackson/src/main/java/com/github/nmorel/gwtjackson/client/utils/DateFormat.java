@@ -37,7 +37,7 @@ public final class DateFormat {
         protected final DateTimeFormat dateTimeFormat;
 
         protected DateParser( String pattern ) {
-            this.dateTimeFormat = DateTimeFormat.getFormat( pattern );
+            dateTimeFormat = DateTimeFormat.getFormat( pattern );
         }
 
         protected Date parse( String date ) {
@@ -86,7 +86,7 @@ public final class DateFormat {
      */
     public static final TimeZone UTC_TIMEZONE = TimeZone.createTimeZone( 0 );
 
-    private static final Map<String, DateParser> CACHE_PARSERS = new HashMap<String, DateParser>();
+    private static final Map<String, DateParser> CACHE_PARSERS = new HashMap<>();
 
     /**
      * Format a date using {@link #DATE_FORMAT_STR_ISO8601} and {@link #UTC_TIMEZONE}
@@ -103,7 +103,7 @@ public final class DateFormat {
      *
      * @param date date to format
      * @return the formatted date
-     * @param params a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @param params a {@link JsonSerializerParameters} object.
      */
     public static String format( JsonSerializerParameters params, Date date ) {
         DateTimeFormat format;
@@ -184,7 +184,7 @@ public final class DateFormat {
             String patternCacheKey = pattern + useBrowserTimezone;
             DateParser parser = CACHE_PARSERS.get( patternCacheKey );
             if ( null == parser ) {
-                boolean patternHasTz = useBrowserTimezone || (hasTz == null ? hasTz(pattern) : hasTz.booleanValue());
+                boolean patternHasTz = useBrowserTimezone || (hasTz == null ? hasTz(pattern) : hasTz);
                 if ( patternHasTz ) {
                     parser = new DateParser( pattern );
                 } else {

@@ -44,22 +44,22 @@ public class TypeSerializationInfo<T> {
     /**
      * <p>Constructor for TypeSerializationInfo.</p>
      *
-     * @param include a {@link com.fasterxml.jackson.annotation.JsonTypeInfo.As} object.
-     * @param propertyName a {@link java.lang.String} object.
+     * @param include a {@link As} object.
+     * @param propertyName a {@link String} object.
      */
     public TypeSerializationInfo( As include, String propertyName ) {
         this.include = include;
         this.propertyName = propertyName;
-        this.typeClassToInfo = new HashMap<Class<? extends T>, String>();
+        typeClassToInfo = new HashMap<>();
     }
 
     /**
      * <p>addTypeInfo</p>
      *
-     * @param clazz a {@link java.lang.Class} object.
-     * @param typeInfo a {@link java.lang.String} object.
+     * @param clazz a {@link Class} object.
+     * @param typeInfo a {@link String} object.
      * @param <S> the type
-     * @return a {@link com.github.nmorel.gwtjackson.client.ser.bean.TypeSerializationInfo} object.
+     * @return a {@link TypeSerializationInfo} object.
      */
     public <S extends T> TypeSerializationInfo<T> addTypeInfo( Class<S> clazz, String typeInfo ) {
         typeClassToInfo.put( clazz, typeInfo );
@@ -69,7 +69,7 @@ public class TypeSerializationInfo<T> {
     /**
      * <p>Getter for the field <code>include</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonTypeInfo.As} object.
+     * @return a {@link As} object.
      */
     public As getInclude() {
         return include;
@@ -78,7 +78,7 @@ public class TypeSerializationInfo<T> {
     /**
      * <p>Getter for the field <code>propertyName</code>.</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getPropertyName() {
         return propertyName;
@@ -87,8 +87,8 @@ public class TypeSerializationInfo<T> {
     /**
      * <p>getTypeInfo</p>
      *
-     * @param aClass a {@link java.lang.Class} object.
-     * @return a {@link java.lang.String} object.
+     * @param aClass a {@link Class} object.
+     * @return a {@link String} object.
      */
     public String getTypeInfo( Class aClass ) {
         return typeClassToInfo.get( aClass );

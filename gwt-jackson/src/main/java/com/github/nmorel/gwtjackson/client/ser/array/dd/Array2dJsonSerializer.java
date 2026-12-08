@@ -38,7 +38,7 @@ public class Array2dJsonSerializer<T> extends JsonSerializer<T[][]> {
      * @return a new instance of {@link Array2dJsonSerializer}
      */
     public static <T> Array2dJsonSerializer<T> newInstance( JsonSerializer<T> serializer ) {
-        return new Array2dJsonSerializer<T>( serializer );
+        return new Array2dJsonSerializer<>( serializer );
     }
 
     private final JsonSerializer<T> serializer;

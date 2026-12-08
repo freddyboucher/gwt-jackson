@@ -44,7 +44,7 @@ public final class SortedSetMultimapJsonDeserializer<K extends Comparable<K>, V 
      */
     public static <K extends Comparable<K>, V extends Comparable<V>> SortedSetMultimapJsonDeserializer<K,
             V> newInstance( KeyDeserializer<K> keyDeserializer, JsonDeserializer<V> valueDeserializer ) {
-        return new SortedSetMultimapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new SortedSetMultimapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**

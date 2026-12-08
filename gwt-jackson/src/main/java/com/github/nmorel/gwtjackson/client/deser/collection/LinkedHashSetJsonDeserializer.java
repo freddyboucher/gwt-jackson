@@ -37,7 +37,7 @@ public class LinkedHashSetJsonDeserializer<T> extends BaseSetJsonDeserializer<Li
      * @return a new instance of {@link LinkedHashSetJsonDeserializer}
      */
     public static <T> LinkedHashSetJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new LinkedHashSetJsonDeserializer<T>( deserializer );
+        return new LinkedHashSetJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -50,6 +50,6 @@ public class LinkedHashSetJsonDeserializer<T> extends BaseSetJsonDeserializer<Li
     /** {@inheritDoc} */
     @Override
     protected LinkedHashSet<T> newCollection() {
-        return new LinkedHashSet<T>();
+        return new LinkedHashSet<>();
     }
 }

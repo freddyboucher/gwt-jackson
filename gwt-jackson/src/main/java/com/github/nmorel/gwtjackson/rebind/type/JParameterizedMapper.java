@@ -63,28 +63,28 @@ public abstract class JParameterizedMapper<T extends JMapperType> {
     /**
      * <p>getMainClass</p>
      *
-     * @return a {@link java.lang.Class} object.
+     * @return a {@link Class} object.
      */
     protected abstract Class getMainClass();
 
     /**
      * <p>getKeyClass</p>
      *
-     * @return a {@link java.lang.Class} object.
+     * @return a {@link Class} object.
      */
     protected abstract Class getKeyClass();
 
     /**
      * <p>getJsonClass</p>
      *
-     * @return a {@link java.lang.Class} object.
+     * @return a {@link Class} object.
      */
     protected abstract Class getJsonClass();
 
     /**
      * <p>getInstance</p>
      *
-     * @return a {@link com.squareup.javapoet.CodeBlock} object.
+     * @return a {@link CodeBlock} object.
      */
     public CodeBlock getInstance() {
         return CodeBlock.builder()

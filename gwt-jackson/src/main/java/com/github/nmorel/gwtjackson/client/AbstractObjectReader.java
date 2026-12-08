@@ -28,7 +28,7 @@ public abstract class AbstractObjectReader<T> extends AbstractObjectMapper<T> im
     /**
      * <p>Constructor for AbstractObjectReader.</p>
      *
-     * @param rootName a {@link java.lang.String} object.
+     * @param rootName a {@link String} object.
      */
     public AbstractObjectReader( String rootName ) {
         super( rootName );

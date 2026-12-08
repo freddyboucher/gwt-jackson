@@ -88,7 +88,7 @@ public final class JsonAnyGetterSetterTester extends AbstractTester {
         bean.aString = "visibleString";
         bean.anInt = 478552;
         bean.notVisibleDouble = 85.24d;
-        bean.notVisibleList = new ArrayList<String>( Arrays.asList( "Hello", "World", "!" ) );
+        bean.notVisibleList = new ArrayList<>( Arrays.asList( "Hello", "World", "!" ) );
 
         String expected = "{\"aString\":\"visibleString\"," +
                 "\"anInt\":478552," +

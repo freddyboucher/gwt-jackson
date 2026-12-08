@@ -38,10 +38,10 @@ public class PropertiesContainer {
     /**
      * <p>Constructor for PropertiesContainer.</p>
      *
-     * @param properties a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableMap} object.
-     * @param valuePropertyInfo a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
-     * @param anyGetterPropertyInfo a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
-     * @param anySetterPropertyInfo a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @param properties a {@link ImmutableMap} object.
+     * @param valuePropertyInfo a {@link Optional} object.
+     * @param anyGetterPropertyInfo a {@link Optional} object.
+     * @param anySetterPropertyInfo a {@link Optional} object.
      */
     public PropertiesContainer( ImmutableMap<String, PropertyInfo> properties, Optional<PropertyInfo> valuePropertyInfo,
                                 Optional<PropertyInfo> anyGetterPropertyInfo, Optional<PropertyInfo> anySetterPropertyInfo ) {
@@ -54,7 +54,7 @@ public class PropertiesContainer {
     /**
      * <p>Getter for the field <code>properties</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableMap} object.
+     * @return a {@link ImmutableMap} object.
      */
     public ImmutableMap<String, PropertyInfo> getProperties() {
         return properties;
@@ -63,7 +63,7 @@ public class PropertiesContainer {
     /**
      * <p>Getter for the field <code>valuePropertyInfo</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<PropertyInfo> getValuePropertyInfo() {
         return valuePropertyInfo;
@@ -72,7 +72,7 @@ public class PropertiesContainer {
     /**
      * <p>Getter for the field <code>anyGetterPropertyInfo</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<PropertyInfo> getAnyGetterPropertyInfo() {
         return anyGetterPropertyInfo;
@@ -81,7 +81,7 @@ public class PropertiesContainer {
     /**
      * <p>Getter for the field <code>anySetterPropertyInfo</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<PropertyInfo> getAnySetterPropertyInfo() {
         return anySetterPropertyInfo;

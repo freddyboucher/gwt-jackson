@@ -26,7 +26,7 @@ import com.googlecode.objectify.Ref;
 public class RefJsonSerializer<T> extends JsonSerializer<Ref<T>> {
 
     public static <T> RefJsonSerializer<T> newInstance( JsonSerializer<T> serializer ) {
-        return new RefJsonSerializer<T>( serializer );
+        return new RefJsonSerializer<>( serializer );
     }
 
     private final JsonSerializer<T> serializer;

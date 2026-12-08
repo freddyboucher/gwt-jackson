@@ -19,10 +19,7 @@ package com.github.nmorel.gwtjackson.jackson.advanced;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.nmorel.gwtjackson.jackson.AbstractJacksonTest;
 import com.github.nmorel.gwtjackson.shared.advanced.WildcardTester;
-import com.github.nmorel.gwtjackson.shared.advanced.WildcardTester.Animal;
 import com.github.nmorel.gwtjackson.shared.advanced.WildcardTester.AnimalWildcard;
-import com.github.nmorel.gwtjackson.shared.advanced.WildcardTester.BeanWithCustomEnumMap;
-import com.github.nmorel.gwtjackson.shared.advanced.WildcardTester.GenericWildcard;
 import com.github.nmorel.gwtjackson.shared.advanced.WildcardTester.SimpleWildcard;
 import org.junit.Test;
 
@@ -53,22 +50,22 @@ public class WildcardJacksonTest extends AbstractJacksonTest {
 
     @Test
     public void testSerializeGenericWildcard() {
-        WildcardTester.INSTANCE.testSerializeGenericWildcard( createWriter( new TypeReference<GenericWildcard<Animal>>() {} ) );
+        WildcardTester.INSTANCE.testSerializeGenericWildcard( createWriter( new TypeReference<>() {} ) );
     }
 
     @Test
     public void testDeserializeGenericWildcard() {
-        WildcardTester.INSTANCE.testDeserializeGenericWildcard( createReader( new TypeReference<GenericWildcard<Animal>>() {} ) );
+        WildcardTester.INSTANCE.testDeserializeGenericWildcard( createReader( new TypeReference<>() {} ) );
     }
 
     @Test
     public void testSerializeBeanWithCustomEnumMap() {
-        WildcardTester.INSTANCE.testSerializeBeanWithCustomEnumMap( createWriter( new TypeReference<BeanWithCustomEnumMap<String>>() {} ) );
+        WildcardTester.INSTANCE.testSerializeBeanWithCustomEnumMap( createWriter( new TypeReference<>() {} ) );
     }
 
     @Test
     public void testDeserializeBeanWithCustomEnumMap() {
         WildcardTester.INSTANCE
-                .testDeserializeBeanWithCustomEnumMap( createReader( new TypeReference<BeanWithCustomEnumMap<String>>() {} ) );
+                .testDeserializeBeanWithCustomEnumMap( createReader( new TypeReference<>() {} ) );
     }
 }

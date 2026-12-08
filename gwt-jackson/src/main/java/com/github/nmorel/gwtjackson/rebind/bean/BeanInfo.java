@@ -121,7 +121,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>type</code>.</p>
      *
-     * @return a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
+     * @return a {@link JClassType} object.
      */
     public JClassType getType() {
         return type;
@@ -130,7 +130,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>parameterizedTypes</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableList} object.
+     * @return a {@link ImmutableList} object.
      */
     public ImmutableList<JClassType> getParameterizedTypes() {
         return parameterizedTypes;
@@ -139,7 +139,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>builder</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<JClassType> getBuilder() {
         return builder;
@@ -148,7 +148,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>creatorMethod</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<JAbstractMethod> getCreatorMethod() {
         return creatorMethod;
@@ -157,7 +157,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>creatorParameters</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableMap} object.
+     * @return a {@link ImmutableMap} object.
      */
     public ImmutableMap<String, JParameter> getCreatorParameters() {
         return creatorParameters;
@@ -184,7 +184,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>typeInfo</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<BeanTypeInfo> getTypeInfo() {
         return typeInfo;
@@ -193,7 +193,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>valuePropertyInfo</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<PropertyInfo> getValuePropertyInfo() {
         return valuePropertyInfo;
@@ -202,7 +202,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>anyGetterPropertyInfo</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<PropertyInfo> getAnyGetterPropertyInfo() {
         return anyGetterPropertyInfo;
@@ -211,7 +211,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>anySetterPropertyInfo</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<PropertyInfo> getAnySetterPropertyInfo() {
         return anySetterPropertyInfo;
@@ -220,7 +220,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>ignoredFields</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableSet} object.
+     * @return a {@link ImmutableSet} object.
      */
     public ImmutableSet<String> getIgnoredFields() {
         return ignoredFields;
@@ -229,7 +229,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>fieldVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getFieldVisibility() {
         return fieldVisibility;
@@ -238,7 +238,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>getterVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getGetterVisibility() {
         return getterVisibility;
@@ -247,7 +247,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>isGetterVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getIsGetterVisibility() {
         return isGetterVisibility;
@@ -256,7 +256,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>setterVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getSetterVisibility() {
         return setterVisibility;
@@ -265,7 +265,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>creatorVisibility</code>.</p>
      *
-     * @return a {@link com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility} object.
+     * @return a {@link Visibility} object.
      */
     public Visibility getCreatorVisibility() {
         return creatorVisibility;
@@ -283,7 +283,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>propertyOrderList</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableList} object.
+     * @return a {@link ImmutableList} object.
      */
     public ImmutableList<String> getPropertyOrderList() {
         return propertyOrderList;
@@ -301,7 +301,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>identityInfo</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<BeanIdentityInfo> getIdentityInfo() {
         return identityInfo;
@@ -310,7 +310,7 @@ public final class BeanInfo {
     /**
      * <p>Getter for the field <code>include</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<Include> getInclude() {
         return include;

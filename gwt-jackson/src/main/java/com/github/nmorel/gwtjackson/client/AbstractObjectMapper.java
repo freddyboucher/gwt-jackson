@@ -39,7 +39,7 @@ public abstract class AbstractObjectMapper<T> implements ObjectMapper<T> {
     /**
      * <p>Constructor for AbstractObjectMapper.</p>
      *
-     * @param rootName a {@link java.lang.String} object.
+     * @param rootName a {@link String} object.
      */
     protected AbstractObjectMapper( String rootName ) {
         this.rootName = rootName;

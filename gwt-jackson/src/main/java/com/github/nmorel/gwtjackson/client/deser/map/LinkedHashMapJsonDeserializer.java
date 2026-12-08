@@ -43,7 +43,7 @@ public final class LinkedHashMapJsonDeserializer<K, V> extends BaseMapJsonDeseri
      */
     public static <K, V> LinkedHashMapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                           JsonDeserializer<V> valueDeserializer ) {
-        return new LinkedHashMapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new LinkedHashMapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**
@@ -57,6 +57,6 @@ public final class LinkedHashMapJsonDeserializer<K, V> extends BaseMapJsonDeseri
     /** {@inheritDoc} */
     @Override
     protected LinkedHashMap<K, V> newMap() {
-        return new LinkedHashMap<K, V>();
+        return new LinkedHashMap<>();
     }
 }

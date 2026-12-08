@@ -73,37 +73,37 @@ public class JacksonTypeOracle {
 
     private final JClassType stringType;
 
-    private final Map<JClassType, BeanJsonMapperInfo> typeToMapperInfo = new HashMap<JClassType, BeanJsonMapperInfo>();
+    private final Map<JClassType, BeanJsonMapperInfo> typeToMapperInfo = new HashMap<>();
 
     /**
      * <p>Constructor for JacksonTypeOracle.</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param typeOracle a {@link com.google.gwt.core.ext.typeinfo.TypeOracle} object.
+     * @param logger a {@link TreeLogger} object.
+     * @param typeOracle a {@link TypeOracle} object.
      */
     public JacksonTypeOracle( TreeLogger logger, TypeOracle typeOracle ) {
         this.logger = logger;
         this.typeOracle = typeOracle;
 
-        this.objectReaderType = typeOracle.findType( ObjectReader.class.getCanonicalName() );
-        this.objectWriterType = typeOracle.findType( ObjectWriter.class.getCanonicalName() );
-        this.keySerializerType = typeOracle.findType( KeySerializer.class.getCanonicalName() );
-        this.keyDeserializerType = typeOracle.findType( KeyDeserializer.class.getCanonicalName() );
-        this.jsonSerializerType = typeOracle.findType( JsonSerializer.class.getCanonicalName() );
-        this.jsonDeserializerType = typeOracle.findType( JsonDeserializer.class.getCanonicalName() );
-        this.mapType = typeOracle.findType( Map.class.getCanonicalName() );
-        this.iterableType = typeOracle.findType( Iterable.class.getCanonicalName() );
-        this.jsoType = typeOracle.findType( JavaScriptObject.class.getCanonicalName() );
-        this.enumType = typeOracle.findType( Enum.class.getCanonicalName() );
-        this.stringType = typeOracle.findType( String.class.getCanonicalName() );
+        objectReaderType = typeOracle.findType( ObjectReader.class.getCanonicalName() );
+        objectWriterType = typeOracle.findType( ObjectWriter.class.getCanonicalName() );
+        keySerializerType = typeOracle.findType( KeySerializer.class.getCanonicalName() );
+        keyDeserializerType = typeOracle.findType( KeyDeserializer.class.getCanonicalName() );
+        jsonSerializerType = typeOracle.findType( JsonSerializer.class.getCanonicalName() );
+        jsonDeserializerType = typeOracle.findType( JsonDeserializer.class.getCanonicalName() );
+        mapType = typeOracle.findType( Map.class.getCanonicalName() );
+        iterableType = typeOracle.findType( Iterable.class.getCanonicalName() );
+        jsoType = typeOracle.findType( JavaScriptObject.class.getCanonicalName() );
+        enumType = typeOracle.findType( Enum.class.getCanonicalName() );
+        stringType = typeOracle.findType( String.class.getCanonicalName() );
     }
 
     /**
      * <p>getType</p>
      *
-     * @param type a {@link java.lang.String} object.
-     * @return a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
-     * @throws com.google.gwt.core.ext.UnableToCompleteException if any.
+     * @param type a {@link String} object.
+     * @return a {@link JClassType} object.
+     * @throws UnableToCompleteException if any.
      */
     public JClassType getType( String type ) throws UnableToCompleteException {
         try {
@@ -117,7 +117,7 @@ public class JacksonTypeOracle {
     /**
      * <p>isObjectReader</p>
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
+     * @param type a {@link JClassType} object.
      * @return a boolean.
      */
     public boolean isObjectReader( JClassType type ) {
@@ -127,7 +127,7 @@ public class JacksonTypeOracle {
     /**
      * <p>isObjectWriter</p>
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
+     * @param type a {@link JClassType} object.
      * @return a boolean.
      */
     public boolean isObjectWriter( JClassType type ) {
@@ -137,7 +137,7 @@ public class JacksonTypeOracle {
     /**
      * <p>isMap</p>
      *
-     * @param parameterizedType a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
+     * @param parameterizedType a {@link JClassType} object.
      * @return a boolean.
      */
     public boolean isMap( JClassType parameterizedType ) {
@@ -147,7 +147,7 @@ public class JacksonTypeOracle {
     /**
      * <p>isIterable</p>
      *
-     * @param parameterizedType a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
+     * @param parameterizedType a {@link JClassType} object.
      * @return a boolean.
      */
     public boolean isIterable( JClassType parameterizedType ) {
@@ -157,7 +157,7 @@ public class JacksonTypeOracle {
     /**
      * <p>isKeySerializer</p>
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
+     * @param type a {@link JType} object.
      * @return a boolean.
      */
     public boolean isKeySerializer( JType type ) {
@@ -167,7 +167,7 @@ public class JacksonTypeOracle {
     /**
      * <p>isKeyDeserializer</p>
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
+     * @param type a {@link JType} object.
      * @return a boolean.
      */
     public boolean isKeyDeserializer( JType type ) {
@@ -177,7 +177,7 @@ public class JacksonTypeOracle {
     /**
      * <p>isJsonSerializer</p>
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
+     * @param type a {@link JType} object.
      * @return a boolean.
      */
     public boolean isJsonSerializer( JType type ) {
@@ -187,7 +187,7 @@ public class JacksonTypeOracle {
     /**
      * <p>isJsonDeserializer</p>
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
+     * @param type a {@link JType} object.
      * @return a boolean.
      */
     public boolean isJsonDeserializer( JType type ) {
@@ -197,7 +197,7 @@ public class JacksonTypeOracle {
     /**
      * <p>isJavaScriptObject</p>
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
+     * @param type a {@link JType} object.
      * @return a boolean.
      */
     public boolean isJavaScriptObject( JType type ) {
@@ -207,7 +207,7 @@ public class JacksonTypeOracle {
     /**
      * <p>getJavaScriptObject</p>
      *
-     * @return a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
+     * @return a {@link JClassType} object.
      */
     public JClassType getJavaScriptObject() {
         return jsoType;
@@ -216,7 +216,7 @@ public class JacksonTypeOracle {
     /**
      * <p>getJavaLangObject</p>
      *
-     * @return a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
+     * @return a {@link JClassType} object.
      */
     public JClassType getJavaLangObject() {
         return typeOracle.getJavaLangObject();
@@ -225,7 +225,7 @@ public class JacksonTypeOracle {
     /**
      * <p>getString</p>
      *
-     * @return a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
+     * @return a {@link JClassType} object.
      */
     public JClassType getString() {
         return stringType;
@@ -234,7 +234,7 @@ public class JacksonTypeOracle {
     /**
      * <p>isEnumSupertype</p>
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
+     * @param type a {@link JType} object.
      * @return a boolean.
      */
     public boolean isEnumSupertype( JType type ) {
@@ -244,7 +244,7 @@ public class JacksonTypeOracle {
     /**
      * <p>isEnum</p>
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
+     * @param type a {@link JType} object.
      * @return a boolean.
      */
     public boolean isEnum( JType type ) {
@@ -254,7 +254,7 @@ public class JacksonTypeOracle {
     /**
      * <p>getEnum</p>
      *
-     * @return a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
+     * @return a {@link JClassType} object.
      */
     public JClassType getEnum() {
         return enumType;
@@ -263,8 +263,8 @@ public class JacksonTypeOracle {
     /**
      * <p>getBeanJsonMapperInfo</p>
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
-     * @return a {@link com.github.nmorel.gwtjackson.rebind.BeanJsonMapperInfo} object.
+     * @param type a {@link JClassType} object.
+     * @return a {@link BeanJsonMapperInfo} object.
      */
     public BeanJsonMapperInfo getBeanJsonMapperInfo( JClassType type ) {
         return typeToMapperInfo.get( type );
@@ -273,8 +273,8 @@ public class JacksonTypeOracle {
     /**
      * <p>addBeanJsonMapperInfo</p>
      *
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
-     * @param info a {@link com.github.nmorel.gwtjackson.rebind.BeanJsonMapperInfo} object.
+     * @param type a {@link JClassType} object.
+     * @param info a {@link BeanJsonMapperInfo} object.
      */
     public void addBeanJsonMapperInfo( JClassType type, BeanJsonMapperInfo info ) {
         typeToMapperInfo.put( type, info );
@@ -283,11 +283,11 @@ public class JacksonTypeOracle {
     /**
      * <p>replaceType</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JType} object.
-     * @param deserializeAs a {@link java.lang.annotation.Annotation} object.
-     * @return a {@link com.google.gwt.core.ext.typeinfo.JType} object.
-     * @throws com.google.gwt.core.ext.UnableToCompleteException if any.
+     * @param logger a {@link TreeLogger} object.
+     * @param type a {@link JType} object.
+     * @param deserializeAs a {@link Annotation} object.
+     * @return a {@link JType} object.
+     * @throws UnableToCompleteException if any.
      */
     public JType replaceType( TreeLogger logger, JType type, Annotation deserializeAs ) throws UnableToCompleteException {
         JClassType classType = type.isClassOrInterface();
@@ -356,10 +356,10 @@ public class JacksonTypeOracle {
     /**
      * <p>getClassFromJsonDeserializeAnnotation</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param annotation a {@link java.lang.annotation.Annotation} object.
-     * @param name a {@link java.lang.String} object.
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @param logger a {@link TreeLogger} object.
+     * @param annotation a {@link Annotation} object.
+     * @param name a {@link String} object.
+     * @return a {@link Optional} object.
      */
     public Optional<JClassType> getClassFromJsonDeserializeAnnotation( TreeLogger logger, Annotation annotation, String name ) {
         try {

@@ -22,7 +22,7 @@ import java.util.logging.Logger;
 
 import com.github.nmorel.gwtjackson.client.arrays.FastArrayInteger;
 import com.github.nmorel.gwtjackson.client.exception.JsonSerializationException;
-import com.google.gwt.core.client.JavaScriptObject;
+import com.github.nmorel.gwtjackson.client.stream.JsonWriter;import com.google.gwt.core.client.JavaScriptObject;
 import com.google.gwt.core.client.JsonUtils;
 
 /**
@@ -31,7 +31,7 @@ import com.google.gwt.core.client.JsonUtils;
  * @author nicolasmorel
  * @version $Id: $
  */
-public class FastJsonWriter implements com.github.nmorel.gwtjackson.client.stream.JsonWriter {
+public class FastJsonWriter implements JsonWriter {
 
   private static final Logger logger = Logger.getLogger( "JsonWriter" );
 
@@ -66,7 +66,7 @@ public class FastJsonWriter implements com.github.nmorel.gwtjackson.client.strea
   /**
    * Creates a new instance that writes a JSON-encoded stream to {@code out}.
    *
-   * @param out a {@link java.lang.StringBuilder} object.
+   * @param out a {@link StringBuilder} object.
    */
   public FastJsonWriter( StringBuilder out ) {
     if (out == null) {
@@ -78,12 +78,12 @@ public class FastJsonWriter implements com.github.nmorel.gwtjackson.client.strea
   /** {@inheritDoc} */
   @Override
   public final void setIndent( String indent ) {
-    if (indent.length() == 0) {
+    if (indent.isEmpty()) {
       this.indent = null;
-      this.separator = ":";
+      separator = ":";
     } else {
       this.indent = indent;
-      this.separator = ": ";
+      separator = ": ";
     }
   }
 
@@ -306,9 +306,9 @@ public class FastJsonWriter implements com.github.nmorel.gwtjackson.client.strea
     writeDeferredName();
     beforeValue(false);
     if (Double.isNaN(value) || Double.isInfinite(value)) {
-      out.append('\"').append(Double.toString(value)).append('\"');
+      out.append('\"').append(value).append('\"');
     } else {
-      out.append(Double.toString(value));
+      out.append(value);
     }
     return this;
   }
@@ -318,7 +318,7 @@ public class FastJsonWriter implements com.github.nmorel.gwtjackson.client.strea
   public FastJsonWriter value( long value ) {
     writeDeferredName();
     beforeValue(false);
-    out.append(Long.toString(value));
+    out.append(value);
     return this;
   }
 
@@ -425,7 +425,6 @@ public class FastJsonWriter implements com.github.nmorel.gwtjackson.client.strea
    * @param root true if the value is a new array or object, the two values
    *     permitted as top-level elements.
    */
-  @SuppressWarnings("fallthrough")
   private void beforeValue(boolean root) {
     switch (peek()) {
     case JsonScope.NONEMPTY_DOCUMENT:

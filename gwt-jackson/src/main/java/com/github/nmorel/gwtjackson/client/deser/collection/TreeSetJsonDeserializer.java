@@ -37,7 +37,7 @@ public class TreeSetJsonDeserializer<T> extends BaseSortedSetJsonDeserializer<Tr
      * @return a new instance of {@link TreeSetJsonDeserializer}
      */
     public static <T> TreeSetJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new TreeSetJsonDeserializer<T>( deserializer );
+        return new TreeSetJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -50,6 +50,6 @@ public class TreeSetJsonDeserializer<T> extends BaseSortedSetJsonDeserializer<Tr
     /** {@inheritDoc} */
     @Override
     protected TreeSet<T> newCollection() {
-        return new TreeSet<T>();
+        return new TreeSet<>();
     }
 }

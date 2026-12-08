@@ -30,7 +30,7 @@ public class JsonFormatGwtTest extends GwtJacksonTestCase {
 
     public interface JsonFormatDateMapper extends ObjectMapper<FormatDateBean> {
 
-        static JsonFormatDateMapper INSTANCE = GWT.create( JsonFormatDateMapper.class );
+        JsonFormatDateMapper INSTANCE = GWT.create( JsonFormatDateMapper.class );
     }
 
     private JsonFormatTester tester = JsonFormatTester.INSTANCE;

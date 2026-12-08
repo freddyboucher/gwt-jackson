@@ -35,14 +35,13 @@ public abstract class AbstractValueBeanJsonSerializer<T> extends AbstractBeanJso
      * <p>Constructor for AbstractValueBeanJsonSerializer.</p>
      */
     protected AbstractValueBeanJsonSerializer() {
-        super();
-        this.serializer = initValueSerializer();
+        serializer = initValueSerializer();
     }
 
     /**
      * <p>initValueSerializer</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.ser.bean.BeanPropertySerializer} object.
+     * @return a {@link BeanPropertySerializer} object.
      */
     protected abstract BeanPropertySerializer<T, ?> initValueSerializer();
 

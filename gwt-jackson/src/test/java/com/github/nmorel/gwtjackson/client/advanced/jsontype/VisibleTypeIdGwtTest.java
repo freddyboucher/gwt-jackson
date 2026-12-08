@@ -39,53 +39,53 @@ public class VisibleTypeIdGwtTest extends GwtJacksonTestCase {
 
     public interface PropertyBeanMapper extends ObjectMapper<PropertyBean>, ObjectMapperTester<PropertyBean> {
 
-        static PropertyBeanMapper INSTANCE = GWT.create( PropertyBeanMapper.class );
+        PropertyBeanMapper INSTANCE = GWT.create( PropertyBeanMapper.class );
     }
 
     public interface WrapperArrayBeanMapper extends ObjectMapper<WrapperArrayBean>, ObjectMapperTester<WrapperArrayBean> {
 
-        static WrapperArrayBeanMapper INSTANCE = GWT.create( WrapperArrayBeanMapper.class );
+        WrapperArrayBeanMapper INSTANCE = GWT.create( WrapperArrayBeanMapper.class );
     }
 
     public interface WrapperObjectBeanMapper extends ObjectMapper<WrapperObjectBean>, ObjectMapperTester<WrapperObjectBean> {
 
-        static WrapperObjectBeanMapper INSTANCE = GWT.create( WrapperObjectBeanMapper.class );
+        WrapperObjectBeanMapper INSTANCE = GWT.create( WrapperObjectBeanMapper.class );
     }
 
     public interface TypeIdFromFieldPropertyMapper extends ObjectMapper<TypeIdFromFieldProperty>,
             ObjectMapperTester<TypeIdFromFieldProperty> {
 
-        static TypeIdFromFieldPropertyMapper INSTANCE = GWT.create( TypeIdFromFieldPropertyMapper.class );
+        TypeIdFromFieldPropertyMapper INSTANCE = GWT.create( TypeIdFromFieldPropertyMapper.class );
     }
 
     public interface TypeIdFromFieldArrayMapper extends ObjectMapper<TypeIdFromFieldArray>, ObjectMapperTester<TypeIdFromFieldArray> {
 
-        static TypeIdFromFieldArrayMapper INSTANCE = GWT.create( TypeIdFromFieldArrayMapper.class );
+        TypeIdFromFieldArrayMapper INSTANCE = GWT.create( TypeIdFromFieldArrayMapper.class );
     }
 
     public interface TypeIdFromMethodObjectMapper extends ObjectMapper<TypeIdFromMethodObject>, ObjectMapperTester<TypeIdFromMethodObject> {
 
-        static TypeIdFromMethodObjectMapper INSTANCE = GWT.create( TypeIdFromMethodObjectMapper.class );
+        TypeIdFromMethodObjectMapper INSTANCE = GWT.create( TypeIdFromMethodObjectMapper.class );
     }
 
     public interface ExternalIdWrapper2Mapper extends ObjectMapper<ExternalIdWrapper2>, ObjectMapperTester<ExternalIdWrapper2> {
 
-        static ExternalIdWrapper2Mapper INSTANCE = GWT.create( ExternalIdWrapper2Mapper.class );
+        ExternalIdWrapper2Mapper INSTANCE = GWT.create( ExternalIdWrapper2Mapper.class );
     }
 
     public interface I263BaseMapper extends ObjectMapper<I263Base>, ObjectMapperTester<I263Base> {
 
-        static I263BaseMapper INSTANCE = GWT.create( I263BaseMapper.class );
+        I263BaseMapper INSTANCE = GWT.create( I263BaseMapper.class );
     }
 
     public interface ExternalBeanWithIdMapper extends ObjectMapper<ExternalBeanWithId>, ObjectMapperTester<ExternalBeanWithId> {
 
-        static ExternalBeanWithIdMapper INSTANCE = GWT.create( ExternalBeanWithIdMapper.class );
+        ExternalBeanWithIdMapper INSTANCE = GWT.create( ExternalBeanWithIdMapper.class );
     }
 
     public interface MultipleIdsMapper extends ObjectMapper<MultipleIds>, ObjectMapperTester<MultipleIds> {
 
-        static MultipleIdsMapper INSTANCE = GWT.create( MultipleIdsMapper.class );
+        MultipleIdsMapper INSTANCE = GWT.create( MultipleIdsMapper.class );
     }
 
     private VisibleTypeIdTester tester = VisibleTypeIdTester.INSTANCE;

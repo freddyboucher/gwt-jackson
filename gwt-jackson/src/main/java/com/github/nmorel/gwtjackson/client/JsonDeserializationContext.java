@@ -217,7 +217,7 @@ public class JsonDeserializationContext extends JsonMappingContext {
     /**
      * <p>builder</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonDeserializationContext.Builder} object.
+     * @return a {@link JsonDeserializationContext.Builder} object.
      */
     public static Builder builder() {
         return GWT.create( Builder.class );
@@ -327,9 +327,9 @@ public class JsonDeserializationContext extends JsonMappingContext {
     /**
      * <p>newJsonReader</p>
      *
-     * @param input a {@link java.lang.String} object.
+     * @param input a {@link String} object.
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.stream.JsonReader} object.
+     * @return a {@link JsonReader} object.
      */
     public JsonReader newJsonReader( String input ) {
         JsonReader reader = new NonBufferedJsonReader( input );
@@ -405,12 +405,12 @@ public class JsonDeserializationContext extends JsonMappingContext {
     /**
      * <p>addObjectId</p>
      *
-     * @param id a {@link com.fasterxml.jackson.annotation.ObjectIdGenerator.IdKey} object.
-     * @param instance a {@link java.lang.Object} object.
+     * @param id a {@link IdKey} object.
+     * @param instance a {@link Object} object.
      */
     public void addObjectId( IdKey id, Object instance ) {
         if ( null == idToObject ) {
-            idToObject = new HashMap<IdKey, Object>();
+            idToObject = new HashMap<>();
         }
         idToObject.put( id, instance );
     }
@@ -418,9 +418,9 @@ public class JsonDeserializationContext extends JsonMappingContext {
     /**
      * <p>getObjectWithId</p>
      *
-     * @param id a {@link com.fasterxml.jackson.annotation.ObjectIdGenerator.IdKey} object.
+     * @param id a {@link IdKey} object.
      *
-     * @return a {@link java.lang.Object} object.
+     * @return a {@link Object} object.
      */
     public Object getObjectWithId( IdKey id ) {
         if ( null != idToObject ) {

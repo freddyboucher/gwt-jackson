@@ -31,7 +31,7 @@ public class IgnoreStaticGwtTest extends GwtJacksonTestCase {
 
     public interface IgnoreStaticBeanMapper extends ObjectMapper<IgnoreStaticBean>, ObjectMapperTester<IgnoreStaticBean> {
 
-        static IgnoreStaticBeanMapper INSTANCE = GWT.create( IgnoreStaticBeanMapper.class );
+        IgnoreStaticBeanMapper INSTANCE = GWT.create( IgnoreStaticBeanMapper.class );
     }
 
     public void testDeserializeValue() {

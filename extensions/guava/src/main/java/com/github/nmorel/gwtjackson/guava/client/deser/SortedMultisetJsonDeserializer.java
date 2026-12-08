@@ -36,7 +36,7 @@ public final class SortedMultisetJsonDeserializer<T extends Comparable<T>> exten
      * @return a new instance of {@link SortedMultisetJsonDeserializer}
      */
     public static <T extends Comparable<T>> SortedMultisetJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new SortedMultisetJsonDeserializer<T>( deserializer );
+        return new SortedMultisetJsonDeserializer<>( deserializer );
     }
 
     /**

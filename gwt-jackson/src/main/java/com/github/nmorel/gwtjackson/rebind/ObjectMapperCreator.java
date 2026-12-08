@@ -64,11 +64,11 @@ public class ObjectMapperCreator extends AbstractCreator {
     /**
      * <p>Constructor for ObjectMapperCreator.</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param context a {@link com.google.gwt.core.ext.GeneratorContext} object.
-     * @param configuration a {@link com.github.nmorel.gwtjackson.rebind.RebindConfiguration} object.
-     * @param typeOracle a {@link com.github.nmorel.gwtjackson.rebind.JacksonTypeOracle} object.
-     * @throws com.google.gwt.core.ext.UnableToCompleteException if any.
+     * @param logger a {@link TreeLogger} object.
+     * @param context a {@link GeneratorContext} object.
+     * @param configuration a {@link RebindConfiguration} object.
+     * @param typeOracle a {@link JacksonTypeOracle} object.
+     * @throws UnableToCompleteException if any.
      */
     public ObjectMapperCreator( TreeLogger logger, GeneratorContext context, RebindConfiguration configuration, JacksonTypeOracle
             typeOracle ) throws UnableToCompleteException {
@@ -86,7 +86,7 @@ public class ObjectMapperCreator extends AbstractCreator {
      *
      * @param interfaceClass the interface to generate an implementation
      * @return the fully qualified name of the created class
-     * @throws com.google.gwt.core.ext.UnableToCompleteException if any.
+     * @throws UnableToCompleteException if any.
      */
     public String create( JClassType interfaceClass ) throws UnableToCompleteException {
         // We concatenate the name of all the enclosing class.
@@ -103,11 +103,11 @@ public class ObjectMapperCreator extends AbstractCreator {
 
         PrintWriter printWriter = getPrintWriter( packageName, mapperClassSimpleName );
         // The class already exists, no need to continue.
-        if ( printWriter == null ) {
-            return qualifiedMapperClassName;
-        }
 
-        try {
+        try ( printWriter ) {
+            if ( printWriter == null ) {
+                return qualifiedMapperClassName;
+            }
             // Extract the type of the object to map.
             JClassType mappedTypeClass = extractMappedType( interfaceClass );
 
@@ -139,8 +139,6 @@ public class ObjectMapperCreator extends AbstractCreator {
             }
 
             write( packageName, mapperBuilder.build(), printWriter );
-        } finally {
-            printWriter.close();
         }
 
         return qualifiedMapperClassName;

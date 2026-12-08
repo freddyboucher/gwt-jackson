@@ -38,7 +38,7 @@ public final class QueueJsonDeserializer<T> extends BaseQueueJsonDeserializer<Qu
      * @return a new instance of {@link QueueJsonDeserializer}
      */
     public static <T> QueueJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new QueueJsonDeserializer<T>( deserializer );
+        return new QueueJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -51,6 +51,6 @@ public final class QueueJsonDeserializer<T> extends BaseQueueJsonDeserializer<Qu
     /** {@inheritDoc} */
     @Override
     protected Queue<T> newCollection() {
-        return new LinkedList<T>();
+        return new LinkedList<>();
     }
 }

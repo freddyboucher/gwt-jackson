@@ -37,7 +37,7 @@ public class PriorityQueueJsonDeserializer<T> extends BaseQueueJsonDeserializer<
      * @return a new instance of {@link PriorityQueueJsonDeserializer}
      */
     public static <T> PriorityQueueJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new PriorityQueueJsonDeserializer<T>( deserializer );
+        return new PriorityQueueJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -50,6 +50,6 @@ public class PriorityQueueJsonDeserializer<T> extends BaseQueueJsonDeserializer<
     /** {@inheritDoc} */
     @Override
     protected PriorityQueue<T> newCollection() {
-        return new PriorityQueue<T>();
+        return new PriorityQueue<>();
     }
 }

@@ -37,22 +37,22 @@ import com.github.nmorel.gwtjackson.shared.ObjectWriterTester;
 public final class JsonIncludeTester extends AbstractTester {
 
     @JsonInclude( value = Include.ALWAYS )
-    public static interface MixInIncludeAlways {}
+    public interface MixInIncludeAlways {}
 
     @JsonInclude( value = Include.NON_DEFAULT )
-    public static interface MixInIncludeNonDefault {}
+    public interface MixInIncludeNonDefault {}
 
     @JsonInclude( value = Include.NON_EMPTY )
-    public static interface MixInIncludeNonEmpty {}
+    public interface MixInIncludeNonEmpty {}
 
     @JsonInclude( value = Include.NON_NULL )
-    public static interface MixInIncludeNonNull {}
+    public interface MixInIncludeNonNull {}
 
     @JsonInclude( value = Include.NON_ABSENT )
-    public static interface MixInIncludeNonAbsent {}
+    public interface MixInIncludeNonAbsent {}
 
     @JsonInclude( value = Include.USE_DEFAULTS )
-    public static interface MixInIncludeUseDefaults {}
+    public interface MixInIncludeUseDefaults {}
 
     public static class BeanJsonInclude {
 
@@ -76,7 +76,7 @@ public final class JsonIncludeTester extends AbstractTester {
 
         public List<String> listNull = null;
 
-        public List<String> listEmpty = new ArrayList<String>();
+        public List<String> listEmpty = new ArrayList<>();
 
         public String[] arrayNull = null;
 
@@ -84,7 +84,7 @@ public final class JsonIncludeTester extends AbstractTester {
 
         public Map<String, String> mapNull = null;
 
-        public Map<String, String> mapEmpty = new HashMap<String, String>();
+        public Map<String, String> mapEmpty = new HashMap<>();
 
         public Map<String, String> mapNullValue = Collections.singletonMap( "key" , null );
 
@@ -101,7 +101,7 @@ public final class JsonIncludeTester extends AbstractTester {
         public Timestamp timestampEpoch = new Timestamp( 0l );
 
         private static Map<String, String> createMapMisc() {
-            Map<String, String> mapMisc = new HashMap<String, String>(  );
+            Map<String, String> mapMisc = new HashMap<>();
             mapMisc.put( "key1", "value1" );
             mapMisc.put( "key2", "" );
             mapMisc.put( "key3", null );
@@ -118,7 +118,7 @@ public final class JsonIncludeTester extends AbstractTester {
         public Integer integerZero = 0;
 
         @JsonInclude(Include.NON_EMPTY)
-        public List<String> listEmpty = new ArrayList<String>();
+        public List<String> listEmpty = new ArrayList<>();
 
         @JsonInclude(Include.NON_NULL)
         public String[] arrayNull = null;

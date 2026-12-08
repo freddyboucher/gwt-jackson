@@ -180,7 +180,7 @@ public final class JsonTypeOnPropertiesTester extends AbstractTester {
     }
 
     public void testSimpleListField( ObjectMapperTester<FieldWrapperBeanList> mapper ) {
-        ArrayList<FieldWrapperBean> list = new ArrayList<FieldWrapperBean>();
+        ArrayList<FieldWrapperBean> list = new ArrayList<>();
         list.add( new FieldWrapperBean( new StringWrapper( "foo" ) ) );
         FieldWrapperBeanList beanList = new FieldWrapperBeanList( list );
 
@@ -212,7 +212,7 @@ public final class JsonTypeOnPropertiesTester extends AbstractTester {
     }
 
     public void testSimpleListMethod( ObjectMapperTester<MethodWrapperBeanList> mapper ) {
-        ArrayList<MethodWrapperBean> list = new ArrayList<MethodWrapperBean>();
+        ArrayList<MethodWrapperBean> list = new ArrayList<>();
         list.add( new MethodWrapperBean( new IntWrapper( 1 ) ) );
         list.add( new MethodWrapperBean( new IntWrapper( 2 ) ) );
         list.add( new MethodWrapperBean( new IntWrapper( 3 ) ) );
@@ -336,7 +336,7 @@ public final class JsonTypeOnPropertiesTester extends AbstractTester {
     }
 
     public void testSimpleMapField( ObjectMapperTester<FieldWrapperBeanMap> mapper ) {
-        HashMap<String, FieldWrapperBean> map = new HashMap<String, FieldWrapperBean>();
+        HashMap<String, FieldWrapperBean> map = new HashMap<>();
         map.put( "foo", new FieldWrapperBean( new StringWrapper( "bar" ) ) );
         FieldWrapperBeanMap beanMap = new FieldWrapperBeanMap( map );
 
@@ -370,7 +370,7 @@ public final class JsonTypeOnPropertiesTester extends AbstractTester {
     }
 
     public void testSimpleMapMethod( ObjectMapperTester<MethodWrapperBeanMap> mapper ) {
-        HashMap<String, MethodWrapperBean> map = new HashMap<String, MethodWrapperBean>();
+        HashMap<String, MethodWrapperBean> map = new HashMap<>();
         map.put( "xyz", new MethodWrapperBean( new IntWrapper( 105 ) ) );
         MethodWrapperBeanMap beanMap = new MethodWrapperBeanMap( map );
 

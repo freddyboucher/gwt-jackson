@@ -44,7 +44,7 @@ public abstract class BeanPropertyDeserializer<T, V> extends HasDeserializerAndP
      *
      * @param bean a T object.
      * @param value a V object.
-     * @param ctx a {@link com.github.nmorel.gwtjackson.client.JsonDeserializationContext} object.
+     * @param ctx a {@link JsonDeserializationContext} object.
      */
     public abstract void setValue( T bean, V value, JsonDeserializationContext ctx );
 }

@@ -17,18 +17,10 @@
 package com.github.nmorel.gwtjackson.client.advanced;
 
 import com.github.nmorel.gwtjackson.client.GwtJacksonTestCase;
-import com.github.nmorel.gwtjackson.client.ObjectMapper;
 import com.github.nmorel.gwtjackson.client.ObjectReader;
-import com.github.nmorel.gwtjackson.client.advanced.WildcardGwtTest.GenericWildcardMapper;
-import com.github.nmorel.gwtjackson.shared.ObjectMapperTester;
 import com.github.nmorel.gwtjackson.shared.ObjectReaderTester;
 import com.github.nmorel.gwtjackson.shared.advanced.DeserializeAsTester;
 import com.github.nmorel.gwtjackson.shared.advanced.DeserializeAsTester.DeserializeAsWrapper;
-import com.github.nmorel.gwtjackson.shared.advanced.WildcardTester;
-import com.github.nmorel.gwtjackson.shared.advanced.WildcardTester.Animal;
-import com.github.nmorel.gwtjackson.shared.advanced.WildcardTester.AnimalWildcard;
-import com.github.nmorel.gwtjackson.shared.advanced.WildcardTester.GenericWildcard;
-import com.github.nmorel.gwtjackson.shared.advanced.WildcardTester.SimpleWildcard;
 import com.google.gwt.core.client.GWT;
 
 /**
@@ -38,7 +30,7 @@ public class DeserializeAsGwtTest extends GwtJacksonTestCase {
 
     public interface DeserializeAsWrapperReader extends ObjectReader<DeserializeAsWrapper>, ObjectReaderTester<DeserializeAsWrapper> {
 
-        static DeserializeAsWrapperReader INSTANCE = GWT.create( DeserializeAsWrapperReader.class );
+        DeserializeAsWrapperReader INSTANCE = GWT.create( DeserializeAsWrapperReader.class );
     }
 
     private DeserializeAsTester tester = DeserializeAsTester.INSTANCE;

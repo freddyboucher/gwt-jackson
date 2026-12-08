@@ -35,7 +35,6 @@ public final class UUIDKeySerializer extends KeySerializer<UUID> {
      *
      * @return an instance of {@link UUIDKeySerializer}
      */
-    @SuppressWarnings( "unchecked" )
     public static UUIDKeySerializer getInstance() {
         return INSTANCE;
     }

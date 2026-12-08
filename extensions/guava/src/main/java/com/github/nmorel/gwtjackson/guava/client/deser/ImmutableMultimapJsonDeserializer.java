@@ -44,7 +44,7 @@ public final class ImmutableMultimapJsonDeserializer<K, V> extends BaseImmutable
      */
     public static <K, V> ImmutableMultimapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                               JsonDeserializer<V> valueDeserializer ) {
-        return new ImmutableMultimapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new ImmutableMultimapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**

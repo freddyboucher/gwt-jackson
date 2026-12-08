@@ -33,7 +33,7 @@ public abstract class Deserializer<T> {
     /**
      * <p>key</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.deser.map.key.KeyDeserializer} object.
+     * @return a {@link KeyDeserializer} object.
      */
     public KeyDeserializer<T> key() {
         if ( null == key ) {
@@ -45,14 +45,14 @@ public abstract class Deserializer<T> {
     /**
      * <p>createKeyDeserializer</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.deser.map.key.KeyDeserializer} object.
+     * @return a {@link KeyDeserializer} object.
      */
     protected abstract KeyDeserializer<T> createKeyDeserializer();
 
     /**
      * <p>json</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonDeserializer} object.
+     * @return a {@link JsonDeserializer} object.
      */
     public JsonDeserializer<T> json() {
         if ( null == json ) {
@@ -64,7 +64,7 @@ public abstract class Deserializer<T> {
     /**
      * <p>createJsonDeserializer</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonDeserializer} object.
+     * @return a {@link JsonDeserializer} object.
      */
     protected abstract JsonDeserializer<T> createJsonDeserializer();
 

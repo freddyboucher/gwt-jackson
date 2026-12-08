@@ -31,9 +31,9 @@ public class PropertyIdentityDeserializationInfo<T> implements IdentityDeseriali
     /**
      * <p>Constructor for PropertyIdentityDeserializationInfo.</p>
      *
-     * @param propertyName a {@link java.lang.String} object.
-     * @param type a {@link java.lang.Class} object.
-     * @param scope a {@link java.lang.Class} object.
+     * @param propertyName a {@link String} object.
+     * @param type a {@link Class} object.
+     * @param scope a {@link Class} object.
      */
     public PropertyIdentityDeserializationInfo( String propertyName, Class<?> type, Class<?> scope ) {
         this.propertyName = propertyName;

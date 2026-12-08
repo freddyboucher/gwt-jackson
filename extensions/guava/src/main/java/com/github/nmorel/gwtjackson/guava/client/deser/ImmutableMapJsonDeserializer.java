@@ -45,7 +45,7 @@ public final class ImmutableMapJsonDeserializer<K, V> extends BaseImmutableMapJs
      */
     public static <K, V> ImmutableMapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                          JsonDeserializer<V> valueDeserializer ) {
-        return new ImmutableMapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new ImmutableMapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**

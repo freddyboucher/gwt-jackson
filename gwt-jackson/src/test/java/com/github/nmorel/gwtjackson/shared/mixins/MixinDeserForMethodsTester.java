@@ -31,7 +31,7 @@ public final class MixinDeserForMethodsTester extends AbstractTester {
 
     public static class BaseClass {
 
-        protected HashMap<String, Object> values = new HashMap<String, Object>();
+        protected HashMap<String, Object> values = new HashMap<>();
 
         public BaseClass() { }
 
@@ -65,7 +65,7 @@ public final class MixinDeserForMethodsTester extends AbstractTester {
         BaseClass result = reader.read( "{ \"a\" : 3, \"b\" : true }" );
         assertNotNull( result );
         assertEquals( 2, result.values.size() );
-        assertEquals( Integer.valueOf( 3 ), result.values.get( "a" ) );
+        assertEquals( 3, result.values.get( "a" ) );
         assertEquals( Boolean.TRUE, result.values.get( "b" ) );
     }
 }

@@ -32,7 +32,7 @@ public class IndentGwtTest extends GwtJacksonTestCase {
 
     public interface IndentMapper extends ObjectWriter<Bean> {
 
-        static IndentMapper INSTANCE = GWT.create( IndentMapper.class );
+        IndentMapper INSTANCE = GWT.create( IndentMapper.class );
     }
 
     public static class Bean {
@@ -46,7 +46,7 @@ public class IndentGwtTest extends GwtJacksonTestCase {
     public void testSerialize() {
         Bean bean = new Bean();
         bean.string = "aString";
-        bean.set = new LinkedHashSet<Integer>( Arrays.asList( 1, 2, 3, 4 ) );
+        bean.set = new LinkedHashSet<>( Arrays.asList( 1, 2, 3, 4 ) );
 
         String expected = "{\"string\":\"aString\",\"set\":[1,2,3,4]}";
 

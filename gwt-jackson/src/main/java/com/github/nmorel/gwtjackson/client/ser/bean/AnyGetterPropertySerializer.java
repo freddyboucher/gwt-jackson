@@ -33,7 +33,7 @@ public abstract class AnyGetterPropertySerializer<T> extends BeanPropertySeriali
     /**
      * <p>newSerializer</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.ser.map.MapJsonSerializer} object.
+     * @return a {@link MapJsonSerializer} object.
      */
     protected abstract MapJsonSerializer newSerializer();
 

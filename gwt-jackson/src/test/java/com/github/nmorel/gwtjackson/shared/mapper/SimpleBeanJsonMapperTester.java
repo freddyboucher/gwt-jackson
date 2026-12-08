@@ -19,6 +19,7 @@ package com.github.nmorel.gwtjackson.shared.mapper;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.Time;
+import java.sql.Timestamp;
 import java.util.Arrays;
 import java.util.Date;
 
@@ -117,19 +118,19 @@ public final class SimpleBeanJsonMapperTester extends AbstractTester {
         assertEquals( new Date( 1345304756543l ), bean.getDate() );
         assertEquals( getUTCTime( 2012, 8, 18, 0, 0, 0, 0 ), bean.getSqlDate().getTime() );
         assertEquals( new Time( 15, 45, 56 ), bean.getSqlTime() );
-        assertEquals( new java.sql.Timestamp( 1345304756546l ), bean.getSqlTimestamp() );
+        assertEquals( new Timestamp( 1345304756546l ), bean.getSqlTimestamp() );
 
         // Arrays
         assertTrue( Arrays.deepEquals( new String[]{"Hello", null, "World", "!"}, bean.getStringArray() ) );
         assertTrue( Arrays.deepEquals( new AnEnum[]{AnEnum.A, null, AnEnum.C, AnEnum.D}, bean.getEnumArray() ) );
-        assertTrue( Arrays.equals( new boolean[]{true, false, false, true, false}, bean.getBooleanPrimitiveArray() ) );
-        assertTrue( Arrays.equals( "Hello".getBytes(), bean.getBytePrimitiveArray() ) );
-        assertTrue( Arrays.equals( new char[]{'\u00e7', 'o', 'u'}, bean.getCharacterPrimitiveArray() ) );
-        assertTrue( Arrays.equals( new double[]{45.789, 0d, 5.1024}, bean.getDoublePrimitiveArray() ) );
-        assertTrue( Arrays.equals( new float[]{0f}, bean.getFloatPrimitiveArray() ) );
-        assertTrue( Arrays.equals( new int[]{4, 5, 6, 0, 7, 8}, bean.getIntegerPrimitiveArray() ) );
-        assertTrue( Arrays.equals( new long[]{Long.MAX_VALUE, 0l, Long.MIN_VALUE}, bean.getLongPrimitiveArray() ) );
-        assertTrue( Arrays.equals( new short[]{9, 0, 7, 8, 15}, bean.getShortPrimitiveArray() ) );
+        assertArrayEquals( new boolean[]{true, false, false, true, false}, bean.getBooleanPrimitiveArray() );
+        assertArrayEquals( "Hello".getBytes(), bean.getBytePrimitiveArray() );
+        assertArrayEquals( new char[]{'\u00e7', 'o', 'u'}, bean.getCharacterPrimitiveArray() );
+        assertArrayEquals( new double[]{45.789, 0d, 5.1024}, bean.getDoublePrimitiveArray(), 0.0 );
+        assertArrayEquals( new float[]{0f}, bean.getFloatPrimitiveArray(), 0.0 );
+        assertArrayEquals( new int[]{4, 5, 6, 0, 7, 8}, bean.getIntegerPrimitiveArray() );
+        assertArrayEquals( new long[]{Long.MAX_VALUE, 0l, Long.MIN_VALUE}, bean.getLongPrimitiveArray() );
+        assertArrayEquals( new short[]{9, 0, 7, 8, 15}, bean.getShortPrimitiveArray() );
 
         // 2D Arrays
         assertTrue( isArray2dEquals( newArray2d( new String[]{"Jean", "Dujardin"}, new String[]{"Omar", "Sy"}, new String[]{"toto",
@@ -180,8 +181,8 @@ public final class SimpleBeanJsonMapperTester extends AbstractTester {
         // Date
         bean.setDate( getUTCDate( 2012, 8, 18, 15, 45, 56, 543 ) );
         bean.setSqlDate( new java.sql.Date( getUTCTime( 2012, 8, 18, 15, 45, 56, 544 ) ) );
-        bean.setSqlTime( new java.sql.Time( getUTCTime( 2012, 8, 18, 15, 45, 56, 545 ) ) );
-        bean.setSqlTimestamp( new java.sql.Timestamp( getUTCTime( 2012, 8, 18, 15, 45, 56, 546 ) ) );
+        bean.setSqlTime( new Time( getUTCTime( 2012, 8, 18, 15, 45, 56, 545 ) ) );
+        bean.setSqlTimestamp( new Timestamp( getUTCTime( 2012, 8, 18, 15, 45, 56, 546 ) ) );
 
         // Arrays
         bean.setStringArray( new String[]{"Hello", "World", "!"} );

@@ -51,7 +51,7 @@ public class ErrorGwtTest extends GwtJacksonTestCase {
     @JsonMixIns(@JsonMixIn(target = Comparator.class, mixIn = MixinCom.class))
     public interface ComparatorIntegerMapper extends ObjectMapper<Comparator<Integer>> {
 
-        static ComparatorIntegerMapper INSTANCE = GWT.create( ComparatorIntegerMapper.class );
+        ComparatorIntegerMapper INSTANCE = GWT.create( ComparatorIntegerMapper.class );
     }
 
     @JsonTypeInfo(use = Id.CLASS)
@@ -59,12 +59,7 @@ public class ErrorGwtTest extends GwtJacksonTestCase {
 
     public void testSerialization() {
         // Using a class inside java.* package to test we don't generate the mapper inside it because it is prohibited by java.
-        ComparatorIntegerMapper.INSTANCE.write( new Comparator<Integer>() {
-            @Override
-            public int compare( Integer o1, Integer o2 ) {
-                return 0;
-            }
-        } );
+        ComparatorIntegerMapper.INSTANCE.write( ( o1, o2 ) -> 0 );
     }
 
     // #############################################
@@ -77,14 +72,14 @@ public class ErrorGwtTest extends GwtJacksonTestCase {
     }
 
     public interface UnsupportedTypeBeanMapper extends ObjectMapper<UnsupportedTypeBean> {
-        static UnsupportedTypeBeanMapper INSTANCE = GWT.create( UnsupportedTypeBeanMapper.class );
+        UnsupportedTypeBeanMapper INSTANCE = GWT.create( UnsupportedTypeBeanMapper.class );
     }
 
     public void testMapKeyError() {
         UnsupportedTypeBean bean = new UnsupportedTypeBean();
         bean.aProperty = "propertyString";
         bean.array3d = new String[][][]{};
-        bean.aMap = new HashMap<UnsupportedTypeBean, String>();
+        bean.aMap = new HashMap<>();
 
         String json = UnsupportedTypeBeanMapper.INSTANCE.write( bean );
         assertEquals( "{\"aProperty\":\"propertyString\"}", json );

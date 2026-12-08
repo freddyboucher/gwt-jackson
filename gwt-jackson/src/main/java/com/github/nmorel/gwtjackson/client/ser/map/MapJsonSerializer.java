@@ -91,16 +91,16 @@ public class MapJsonSerializer<M extends Map<K, V>, K, V> extends JsonSerializer
     /**
      * <p>serializeValues</p>
      *
-     * @param writer a {@link com.github.nmorel.gwtjackson.client.stream.JsonWriter} object.
+     * @param writer a {@link JsonWriter} object.
      * @param values a M object.
-     * @param ctx a {@link com.github.nmorel.gwtjackson.client.JsonSerializationContext} object.
-     * @param params a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @param ctx a {@link JsonSerializationContext} object.
+     * @param params a {@link JsonSerializerParameters} object.
      */
     public void serializeValues( JsonWriter writer, M values, JsonSerializationContext ctx, JsonSerializerParameters params ) {
         if ( !values.isEmpty() ) {
             Map<K, V> map = values;
             if ( ctx.isOrderMapEntriesByKeys() && !(values instanceof SortedMap<?, ?>) ) {
-                map = new TreeMap<K, V>( map );
+                map = new TreeMap<>( map );
             }
 
             if ( ctx.isWriteNullMapValues() ) {

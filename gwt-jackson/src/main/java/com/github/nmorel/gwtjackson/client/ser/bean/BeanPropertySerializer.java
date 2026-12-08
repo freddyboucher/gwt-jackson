@@ -36,7 +36,7 @@ public abstract class BeanPropertySerializer<T, V> extends HasSerializer<V, Json
     /**
      * <p>Constructor for BeanPropertySerializer.</p>
      *
-     * @param propertyName a {@link java.lang.String} object.
+     * @param propertyName a {@link String} object.
      */
     protected BeanPropertySerializer( String propertyName ) {
         this.propertyName = propertyName;
@@ -45,7 +45,7 @@ public abstract class BeanPropertySerializer<T, V> extends HasSerializer<V, Json
     /**
      * <p>Getter for the field <code>parameters</code>.</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @return a {@link JsonSerializerParameters} object.
      */
     protected JsonSerializerParameters getParameters() {
         if ( null == parameters ) {
@@ -57,7 +57,7 @@ public abstract class BeanPropertySerializer<T, V> extends HasSerializer<V, Json
     /**
      * <p>newParameters</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializerParameters} object.
+     * @return a {@link JsonSerializerParameters} object.
      */
     protected JsonSerializerParameters newParameters() {
         return JsonSerializerParameters.DEFAULT;
@@ -66,7 +66,7 @@ public abstract class BeanPropertySerializer<T, V> extends HasSerializer<V, Json
     /**
      * <p>Getter for the field <code>propertyName</code>.</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getPropertyName() {
         return propertyName;

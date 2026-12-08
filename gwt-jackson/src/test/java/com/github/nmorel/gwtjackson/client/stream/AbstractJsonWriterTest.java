@@ -23,7 +23,6 @@ import com.github.nmorel.gwtjackson.client.GwtJacksonTestCase;
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.core.client.JavaScriptObject;
 
-@SuppressWarnings( "resource" )
 public abstract class AbstractJsonWriterTest extends GwtJacksonTestCase {
 
     public abstract JsonWriter newJsonWriter();

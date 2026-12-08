@@ -41,7 +41,7 @@ public class MixinSerForMethodsGwtTest extends GwtJacksonTestCase {
     @JsonMixIns({@JsonMixIn(target = BaseClass.class, mixIn = MixIn.class)})
     public interface BaseClassMixinWriter extends ObjectWriter<BaseClass>, ObjectWriterTester<BaseClass> {
 
-        static BaseClassMixinWriter INSTANCE = GWT.create( BaseClassMixinWriter.class );
+        BaseClassMixinWriter INSTANCE = GWT.create( BaseClassMixinWriter.class );
     }
 
     public void testLeafMixin() {
@@ -53,7 +53,7 @@ public class MixinSerForMethodsGwtTest extends GwtJacksonTestCase {
     @JsonMixIns({@JsonMixIn(target = BaseClass.class, mixIn = MixIn.class)})
     public interface LeafClassMixinWriter extends ObjectWriter<LeafClass>, ObjectWriterTester<LeafClass> {
 
-        static LeafClassMixinWriter INSTANCE = GWT.create( LeafClassMixinWriter.class );
+        LeafClassMixinWriter INSTANCE = GWT.create( LeafClassMixinWriter.class );
     }
 
     public void testIntermediateMixin() {
@@ -65,7 +65,7 @@ public class MixinSerForMethodsGwtTest extends GwtJacksonTestCase {
     // MixIn added via MixInConfiguration
     public interface SimpleBeanMixinWriter extends ObjectWriter<SimpleBean>, ObjectWriterTester<SimpleBean> {
 
-        static SimpleBeanMixinWriter INSTANCE = GWT.create( SimpleBeanMixinWriter.class );
+        SimpleBeanMixinWriter INSTANCE = GWT.create( SimpleBeanMixinWriter.class );
     }
 
     public void testIntermediateMixin2() {
@@ -77,7 +77,7 @@ public class MixinSerForMethodsGwtTest extends GwtJacksonTestCase {
     @JsonMixIns({@JsonMixIn(target = Object.class, mixIn = ObjectMixIn.class)})
     public interface ObjectMixinWriter extends ObjectWriter<BaseClass>, ObjectWriterTester<BaseClass> {
 
-        static ObjectMixinWriter INSTANCE = GWT.create( ObjectMixinWriter.class );
+        ObjectMixinWriter INSTANCE = GWT.create( ObjectMixinWriter.class );
     }
 
     public void testObjectMixin() {

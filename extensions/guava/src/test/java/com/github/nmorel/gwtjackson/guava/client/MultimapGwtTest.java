@@ -22,13 +22,13 @@ import com.google.gwt.core.client.GWT;
  */
 public class MultimapGwtTest extends GwtJacksonGuavaTestCase {
 
-    public static enum AlphaEnum {
+    public enum AlphaEnum {
         A, B, C, D
     }
 
     public interface BeanWithMultimapTypesMapper extends ObjectMapper<BeanWithMultimapTypes>, ObjectMapperTester<BeanWithMultimapTypes> {
 
-        static BeanWithMultimapTypesMapper INSTANCE = GWT.create( BeanWithMultimapTypesMapper.class );
+        BeanWithMultimapTypesMapper INSTANCE = GWT.create( BeanWithMultimapTypesMapper.class );
     }
 
     public static class BeanWithMultimapTypes {

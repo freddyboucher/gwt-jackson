@@ -36,32 +36,32 @@ public class ObjectIdSerializationGwtTest extends GwtJacksonTestCase {
 
     public interface IdentifiableMapper extends ObjectWriter<Identifiable>, ObjectWriterTester<Identifiable> {
 
-        static IdentifiableMapper INSTANCE = GWT.create( IdentifiableMapper.class );
+        IdentifiableMapper INSTANCE = GWT.create( IdentifiableMapper.class );
     }
 
     public interface IdWrapperMapper extends ObjectWriter<IdWrapper>, ObjectMapperTester<IdWrapper> {
 
-        static IdWrapperMapper INSTANCE = GWT.create( IdWrapperMapper.class );
+        IdWrapperMapper INSTANCE = GWT.create( IdWrapperMapper.class );
     }
 
     public interface IdentifiableWithPropMapper extends ObjectWriter<IdentifiableWithProp>, ObjectWriterTester<IdentifiableWithProp> {
 
-        static IdentifiableWithPropMapper INSTANCE = GWT.create( IdentifiableWithPropMapper.class );
+        IdentifiableWithPropMapper INSTANCE = GWT.create( IdentifiableWithPropMapper.class );
     }
 
     public interface IdWrapperCustomMapper extends ObjectWriter<IdWrapperCustom>, ObjectWriterTester<IdWrapperCustom> {
 
-        static IdWrapperCustomMapper INSTANCE = GWT.create( IdWrapperCustomMapper.class );
+        IdWrapperCustomMapper INSTANCE = GWT.create( IdWrapperCustomMapper.class );
     }
 
     public interface AlwaysContainerMapper extends ObjectWriter<AlwaysContainer>, ObjectWriterTester<AlwaysContainer> {
 
-        static AlwaysContainerMapper INSTANCE = GWT.create( AlwaysContainerMapper.class );
+        AlwaysContainerMapper INSTANCE = GWT.create( AlwaysContainerMapper.class );
     }
 
     public interface TreeNodeMapper extends ObjectWriter<TreeNode>, ObjectWriterTester<TreeNode> {
 
-        static TreeNodeMapper INSTANCE = GWT.create( TreeNodeMapper.class );
+        TreeNodeMapper INSTANCE = GWT.create( TreeNodeMapper.class );
     }
 
     private ObjectIdSerializationTester tester = ObjectIdSerializationTester.INSTANCE;

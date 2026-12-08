@@ -20,7 +20,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.nmorel.gwtjackson.jackson.AbstractJacksonTest;
 import com.github.nmorel.gwtjackson.shared.advanced.GenericsAndInheritanceTester;
 import com.github.nmorel.gwtjackson.shared.advanced.GenericsAndInheritanceTester.Owner;
-import com.github.nmorel.gwtjackson.shared.advanced.GenericsAndInheritanceTester.Result;
 import org.junit.Test;
 
 /**
@@ -30,7 +29,7 @@ public class GenericsAndInheritanceJacksonTest extends AbstractJacksonTest {
 
     @Test
     public void test() {
-        GenericsAndInheritanceTester.INSTANCE.test( createMapper( new TypeReference<Result<Integer>[]>() {} ) );
+        GenericsAndInheritanceTester.INSTANCE.test( createMapper( new TypeReference<>() {} ) );
     }
 
     @Test

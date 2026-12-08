@@ -38,7 +38,7 @@ public final class ImmutableMultisetJsonDeserializer<T> extends BaseImmutableCol
      * @return a new instance of {@link ImmutableMultisetJsonDeserializer}
      */
     public static <T> ImmutableMultisetJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new ImmutableMultisetJsonDeserializer<T>( deserializer );
+        return new ImmutableMultisetJsonDeserializer<>( deserializer );
     }
 
     private ImmutableMultiset.Builder<T> currentBuilder;

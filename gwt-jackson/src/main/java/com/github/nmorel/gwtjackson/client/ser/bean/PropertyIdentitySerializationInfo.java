@@ -35,7 +35,7 @@ public abstract class PropertyIdentitySerializationInfo<T, V> extends BeanProper
      * <p>Constructor for PropertyIdentitySerializationInfo.</p>
      *
      * @param alwaysAsId a boolean.
-     * @param propertyName a {@link java.lang.String} object.
+     * @param propertyName a {@link String} object.
      */
     public PropertyIdentitySerializationInfo( boolean alwaysAsId, String propertyName ) {
         super( propertyName );

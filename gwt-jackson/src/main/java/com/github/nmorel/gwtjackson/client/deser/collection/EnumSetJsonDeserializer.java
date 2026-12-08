@@ -38,7 +38,7 @@ public class EnumSetJsonDeserializer<E extends Enum<E>> extends BaseSetJsonDeser
      * @param <E> a E object.
      */
     public static <E extends Enum<E>> EnumSetJsonDeserializer<E> newInstance( EnumJsonDeserializer<E> deserializer ) {
-        return new EnumSetJsonDeserializer<E>( deserializer );
+        return new EnumSetJsonDeserializer<>( deserializer );
     }
 
     private final Class<E> enumClass;
@@ -48,7 +48,7 @@ public class EnumSetJsonDeserializer<E extends Enum<E>> extends BaseSetJsonDeser
      */
     private EnumSetJsonDeserializer( EnumJsonDeserializer<E> deserializer ) {
         super( deserializer );
-        this.enumClass = deserializer.getEnumClass();
+        enumClass = deserializer.getEnumClass();
     }
 
     /** {@inheritDoc} */

@@ -42,7 +42,7 @@ public final class MultimapJsonDeserializer<K, V> extends BaseMultimapJsonDeseri
      */
     public static <K, V> MultimapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                      JsonDeserializer<V> valueDeserializer ) {
-        return new MultimapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new MultimapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**

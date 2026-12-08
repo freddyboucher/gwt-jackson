@@ -34,9 +34,9 @@ public final class ObjectIdWithEqualsTester extends AbstractTester {
 
         public int id;
 
-        public List<Bar> bars = new ArrayList<Bar>();
+        public List<Bar> bars = new ArrayList<>();
 
-        public List<Bar> otherBars = new ArrayList<Bar>();
+        public List<Bar> otherBars = new ArrayList<>();
 
         public Foo() { }
 

@@ -40,7 +40,7 @@ public class MixinSerForFieldsGwtTest extends GwtJacksonTestCase {
     @JsonMixIns({@JsonMixIn(target = BaseClass.class, mixIn = MixIn.class)})
     public interface BaseClassWriter extends ObjectWriter<BaseClass>, ObjectWriterTester<BaseClass> {
 
-        static BaseClassWriter INSTANCE = GWT.create( BaseClassWriter.class );
+        BaseClassWriter INSTANCE = GWT.create( BaseClassWriter.class );
     }
 
     public void testFieldMixInsTopLevel() {
@@ -53,7 +53,7 @@ public class MixinSerForFieldsGwtTest extends GwtJacksonTestCase {
             mixIn = MixIn2.class)})
     public interface SubClassWriter extends ObjectWriter<SubClass>, ObjectWriterTester<SubClass> {
 
-        static SubClassWriter INSTANCE = GWT.create( SubClassWriter.class );
+        SubClassWriter INSTANCE = GWT.create( SubClassWriter.class );
     }
 
     public void testMultipleFieldMixIns() {

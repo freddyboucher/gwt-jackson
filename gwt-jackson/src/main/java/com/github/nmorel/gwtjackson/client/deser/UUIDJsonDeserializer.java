@@ -24,7 +24,7 @@ import com.github.nmorel.gwtjackson.client.JsonDeserializerParameters;
 import com.github.nmorel.gwtjackson.client.stream.JsonReader;
 
 /**
- * Default {@link JsonDeserializer} implementation for {@link java.util.UUID}.
+ * Default {@link JsonDeserializer} implementation for {@link UUID}.
  *
  * @author Nicolas Morel
  */

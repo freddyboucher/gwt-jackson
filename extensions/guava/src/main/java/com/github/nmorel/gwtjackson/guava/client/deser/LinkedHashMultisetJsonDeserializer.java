@@ -35,7 +35,7 @@ public final class LinkedHashMultisetJsonDeserializer<T> extends BaseMultisetJso
      * @return a new instance of {@link LinkedHashMultisetJsonDeserializer}
      */
     public static <T> LinkedHashMultisetJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new LinkedHashMultisetJsonDeserializer<T>( deserializer );
+        return new LinkedHashMultisetJsonDeserializer<>( deserializer );
     }
 
     /**

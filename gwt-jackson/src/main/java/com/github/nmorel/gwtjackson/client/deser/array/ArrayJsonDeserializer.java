@@ -46,7 +46,7 @@ public class ArrayJsonDeserializer<T> extends AbstractArrayJsonDeserializer<T[]>
      * @return a new instance of {@link ArrayJsonDeserializer}
      */
     public static <T> ArrayJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer, ArrayCreator<T> arrayCreator ) {
-        return new ArrayJsonDeserializer<T>( deserializer, arrayCreator );
+        return new ArrayJsonDeserializer<>( deserializer, arrayCreator );
     }
 
     private final JsonDeserializer<T> deserializer;

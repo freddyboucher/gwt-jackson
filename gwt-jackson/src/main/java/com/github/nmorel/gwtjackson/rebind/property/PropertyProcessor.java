@@ -19,6 +19,7 @@ package com.github.nmorel.gwtjackson.rebind.property;
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -79,13 +80,13 @@ public final class PropertyProcessor {
     /**
      * <p>findAllProperties</p>
      *
-     * @param configuration a {@link com.github.nmorel.gwtjackson.rebind.RebindConfiguration} object.
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param typeOracle a {@link com.github.nmorel.gwtjackson.rebind.JacksonTypeOracle} object.
-     * @param beanInfo a {@link com.github.nmorel.gwtjackson.rebind.bean.BeanInfo} object.
+     * @param configuration a {@link RebindConfiguration} object.
+     * @param logger a {@link TreeLogger} object.
+     * @param typeOracle a {@link JacksonTypeOracle} object.
+     * @param beanInfo a {@link BeanInfo} object.
      * @param mapperInSamePackageAsType a boolean.
-     * @return a {@link com.github.nmorel.gwtjackson.rebind.property.PropertiesContainer} object.
-     * @throws com.google.gwt.core.ext.UnableToCompleteException if any.
+     * @return a {@link PropertiesContainer} object.
+     * @throws UnableToCompleteException if any.
      */
     public static PropertiesContainer findAllProperties( RebindConfiguration configuration, TreeLogger logger, JacksonTypeOracle
             typeOracle, BeanInfo beanInfo, boolean mapperInSamePackageAsType ) throws UnableToCompleteException {
@@ -99,7 +100,7 @@ public final class PropertyProcessor {
         PropertyInfo anySetterPropertyInfo = null;
 
         // Processing all the properties accessible via field, getter or setter
-        Map<String, PropertyInfo> propertiesMap = new LinkedHashMap<String, PropertyInfo>();
+        Map<String, PropertyInfo> propertiesMap = new LinkedHashMap<>();
         for ( PropertyAccessors propertyAccessors : fieldsMap.values() ) {
 
             Optional<PropertyInfo> propertyInfoOptional = processProperty( configuration, logger, typeOracle, propertyAccessors,
@@ -165,15 +166,10 @@ public final class PropertyProcessor {
         // if the user asked for an alphabetic order, we sort the rest of the properties
         if ( beanInfo.isPropertyOrderAlphabetic() ) {
 
-            List<Entry<String, PropertyInfo>> entries = new ArrayList<Entry<String, PropertyInfo>>( propertiesMap.entrySet() );
+            List<Entry<String, PropertyInfo>> entries = new ArrayList<>( propertiesMap.entrySet() );
 
             // sorting entries alphabetically on their key
-            Lists.sort( entries, Ordering.natural().onResultOf( new Function<Entry<String, PropertyInfo>, String>() {
-                @Override
-                public String apply( Entry<String, PropertyInfo> entry ) {
-                    return null == entry ? null : entry.getKey();
-                }
-            } ) );
+            Lists.sort( entries, Ordering.natural().onResultOf( (Function<Entry<String, PropertyInfo>, String>) entry -> null == entry ? null : entry.getKey() ) );
 
             for ( Map.Entry<String, PropertyInfo> entry : entries ) {
                 result.put( entry.getKey(), entry.getValue() );
@@ -203,8 +199,8 @@ public final class PropertyProcessor {
             return Optional.absent();
         }
 
-        final String propertyName = propertyAccessors.getPropertyName();
-        final JType type = findType( logger, propertyAccessors, typeOracle, getterAutoDetected, setterAutoDetected, fieldAutoDetected );
+        String propertyName = propertyAccessors.getPropertyName();
+        JType type = findType( logger, propertyAccessors, typeOracle, getterAutoDetected, setterAutoDetected, fieldAutoDetected );
 
         PropertyInfoBuilder builder = new PropertyInfoBuilder( propertyName, type );
 
@@ -427,8 +423,8 @@ public final class PropertyProcessor {
 
     }
 
-    private static void determineGetter( final PropertyAccessors propertyAccessors, final boolean samePackage, final boolean
-            getterAutoDetect, boolean fieldAutoDetect, final PropertyInfoBuilder builder ) {
+    private static void determineGetter( PropertyAccessors propertyAccessors, boolean samePackage, boolean
+            getterAutoDetect, boolean fieldAutoDetect, PropertyInfoBuilder builder ) {
         // if one of field/getter is present and the property has an annotation like JsonProperty or field/getter is auto detected
         if ( (propertyAccessors.getGetter().isPresent() || propertyAccessors.getField()
                 .isPresent()) && (fieldAutoDetect || getterAutoDetect) ) {
@@ -438,8 +434,8 @@ public final class PropertyProcessor {
         }
     }
 
-    private static void determineSetter( final PropertyAccessors propertyAccessors, final boolean samePackage, final boolean
-            setterAutoDetect, final boolean fieldAutoDetect, final PropertyInfoBuilder builder ) {
+    private static void determineSetter( PropertyAccessors propertyAccessors, boolean samePackage, boolean
+            setterAutoDetect, boolean fieldAutoDetect, PropertyInfoBuilder builder ) {
         // if one of field/setter is present and the property has an annotation like JsonProperty or field/setter is auto detected
         if ( (propertyAccessors.getSetter().isPresent() || propertyAccessors.getField()
                 .isPresent()) && (fieldAutoDetect || setterAutoDetect || builder.getBackReference().isPresent()) ) {
@@ -486,8 +482,8 @@ public final class PropertyProcessor {
     }
 
     /**
-     * Extract the bean type from the type given in parameter. For {@link java.util.Collection}, it gives the bounded type. For {@link
-     * java.util.Map}, it gives the second bounded type. Otherwise, it gives the type given in parameter.
+     * Extract the bean type from the type given in parameter. For {@link Collection}, it gives the bounded type. For {@link
+     * Map}, it gives the second bounded type. Otherwise, it gives the type given in parameter.
      *
      * @param type type to extract the bean type
      * @param propertyName name of the property

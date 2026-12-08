@@ -25,7 +25,7 @@ public abstract class Animal {
         public abstract Animal build();
 
         @JsonProperty("name")
-        public abstract Builder name(final String name);
+        public abstract Builder name( String name);
 
         @JsonProperty("numberOfLegs")
         public abstract Builder numberOfLegs(int numberOfLegs);

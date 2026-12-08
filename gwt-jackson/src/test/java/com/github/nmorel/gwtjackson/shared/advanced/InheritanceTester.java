@@ -28,7 +28,7 @@ import com.github.nmorel.gwtjackson.shared.ObjectWriterTester;
  */
 public final class InheritanceTester extends AbstractTester {
 
-    public static interface InterfaceBean {
+    public interface InterfaceBean {
 
         @JsonProperty(value = "propertyOnInterface")
         String getInterfaceProperty();

@@ -22,7 +22,7 @@ import java.util.logging.Logger;
 
 import com.github.nmorel.gwtjackson.client.arrays.FastArrayInteger;
 import com.github.nmorel.gwtjackson.client.exception.JsonSerializationException;
-import com.google.gwt.core.client.JavaScriptObject;
+import com.github.nmorel.gwtjackson.client.stream.JsonWriter;import com.google.gwt.core.client.JavaScriptObject;
 
 /**
  * Writes a JSON (<a href="http://www.ietf.org/rfc/rfc4627.txt">RFC 4627</a>)
@@ -123,7 +123,7 @@ import com.google.gwt.core.client.JavaScriptObject;
  * @since 1.6
  * @version $Id: $
  */
-public class DefaultJsonWriter implements com.github.nmorel.gwtjackson.client.stream.JsonWriter {
+public class DefaultJsonWriter implements JsonWriter {
 
   private static final Logger logger = Logger.getLogger( "JsonWriter" );
 
@@ -190,7 +190,7 @@ public class DefaultJsonWriter implements com.github.nmorel.gwtjackson.client.st
   /**
    * Creates a new instance that writes a JSON-encoded stream to {@code out}.
    *
-   * @param out a {@link java.lang.StringBuilder} object.
+   * @param out a {@link StringBuilder} object.
    */
   public DefaultJsonWriter( StringBuilder out ) {
     if (out == null) {
@@ -202,12 +202,12 @@ public class DefaultJsonWriter implements com.github.nmorel.gwtjackson.client.st
   /** {@inheritDoc} */
   @Override
   public final void setIndent( String indent ) {
-    if (indent.length() == 0) {
+    if (indent.isEmpty()) {
       this.indent = null;
-      this.separator = ":";
+      separator = ":";
     } else {
       this.indent = indent;
-      this.separator = ": ";
+      separator = ": ";
     }
   }
 
@@ -430,9 +430,9 @@ public class DefaultJsonWriter implements com.github.nmorel.gwtjackson.client.st
     writeDeferredName();
     beforeValue(false);
     if ( Double.isNaN(value) || Double.isInfinite(value) ) {
-      out.append('\"').append(Double.toString(value)).append('\"');
+      out.append('\"').append(value).append('\"');
     } else {
-      out.append(Double.toString(value));
+      out.append(value);
     }
     return this;
   }
@@ -442,7 +442,7 @@ public class DefaultJsonWriter implements com.github.nmorel.gwtjackson.client.st
   public DefaultJsonWriter value( long value ) {
     writeDeferredName();
     beforeValue(false);
-    out.append(Long.toString(value));
+    out.append(value);
     return this;
   }
 
@@ -517,7 +517,7 @@ public class DefaultJsonWriter implements com.github.nmorel.gwtjackson.client.st
     out.append("\"");
   }
 
-  private static void encodeString(final String value, final StringBuilder out) {
+  private static void encodeString( String value, StringBuilder out) {
     String[] replacements = REPLACEMENT_CHARS;
     int last = 0;
     int length = value.length();
@@ -550,10 +550,10 @@ public class DefaultJsonWriter implements com.github.nmorel.gwtjackson.client.st
   /**
    * <p>encodeString</p>
    *
-   * @param value a {@link java.lang.String} object.
-   * @return a {@link java.lang.String} object.
+   * @param value a {@link String} object.
+   * @return a {@link String} object.
    */
-  public static String encodeString(final String value) {
+  public static String encodeString( String value) {
     StringBuilder out = new StringBuilder();
     encodeString( value, out );
     return out.toString();
@@ -593,7 +593,6 @@ public class DefaultJsonWriter implements com.github.nmorel.gwtjackson.client.st
    * @param root true if the value is a new array or object, the two values
    *     permitted as top-level elements.
    */
-  @SuppressWarnings("fallthrough")
   private void beforeValue(boolean root) {
     switch (peek()) {
     case JsonScope.NONEMPTY_DOCUMENT:

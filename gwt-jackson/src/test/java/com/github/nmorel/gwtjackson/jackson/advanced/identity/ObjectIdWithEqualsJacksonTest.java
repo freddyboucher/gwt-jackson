@@ -16,6 +16,7 @@
 
 package com.github.nmorel.gwtjackson.jackson.advanced.identity;
 
+import com.fasterxml.jackson.databind.SerializationFeature;
 import com.github.nmorel.gwtjackson.jackson.AbstractJacksonTest;
 import com.github.nmorel.gwtjackson.shared.advanced.identity.ObjectIdWithEqualsTester;
 import com.github.nmorel.gwtjackson.shared.advanced.identity.ObjectIdWithEqualsTester.Foo;
@@ -31,7 +32,7 @@ public class ObjectIdWithEqualsJacksonTest extends AbstractJacksonTest {
     @Override
     public void setUp() {
         super.setUp();
-        objectMapper.enable( com.fasterxml.jackson.databind.SerializationFeature.USE_EQUALITY_FOR_OBJECT_ID );
+        objectMapper.enable( SerializationFeature.USE_EQUALITY_FOR_OBJECT_ID );
     }
 
     @Test

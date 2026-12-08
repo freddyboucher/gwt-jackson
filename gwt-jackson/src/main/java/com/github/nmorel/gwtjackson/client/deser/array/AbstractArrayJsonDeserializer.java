@@ -47,9 +47,9 @@ public abstract class AbstractArrayJsonDeserializer<T> extends JsonDeserializer<
     /**
      * <p>doDeserializeArray</p>
      *
-     * @param reader a {@link com.github.nmorel.gwtjackson.client.stream.JsonReader} object.
-     * @param ctx a {@link com.github.nmorel.gwtjackson.client.JsonDeserializationContext} object.
-     * @param params a {@link com.github.nmorel.gwtjackson.client.JsonDeserializerParameters} object.
+     * @param reader a {@link JsonReader} object.
+     * @param ctx a {@link JsonDeserializationContext} object.
+     * @param params a {@link JsonDeserializerParameters} object.
      * @return a T object.
      */
     protected abstract T doDeserializeArray( JsonReader reader, JsonDeserializationContext ctx, JsonDeserializerParameters params );
@@ -57,9 +57,9 @@ public abstract class AbstractArrayJsonDeserializer<T> extends JsonDeserializer<
     /**
      * <p>doDeserializeNonArray</p>
      *
-     * @param reader a {@link com.github.nmorel.gwtjackson.client.stream.JsonReader} object.
-     * @param ctx a {@link com.github.nmorel.gwtjackson.client.JsonDeserializationContext} object.
-     * @param params a {@link com.github.nmorel.gwtjackson.client.JsonDeserializerParameters} object.
+     * @param reader a {@link JsonReader} object.
+     * @param ctx a {@link JsonDeserializationContext} object.
+     * @param params a {@link JsonDeserializerParameters} object.
      * @return a T object.
      */
     protected T doDeserializeNonArray( JsonReader reader, JsonDeserializationContext ctx, JsonDeserializerParameters params ) {
@@ -73,9 +73,9 @@ public abstract class AbstractArrayJsonDeserializer<T> extends JsonDeserializer<
     /**
      * <p>doDeserializeSingleArray</p>
      *
-     * @param reader a {@link com.github.nmorel.gwtjackson.client.stream.JsonReader} object.
-     * @param ctx a {@link com.github.nmorel.gwtjackson.client.JsonDeserializationContext} object.
-     * @param params a {@link com.github.nmorel.gwtjackson.client.JsonDeserializerParameters} object.
+     * @param reader a {@link JsonReader} object.
+     * @param ctx a {@link JsonDeserializationContext} object.
+     * @param params a {@link JsonDeserializerParameters} object.
      * @return a T object.
      */
     protected abstract T doDeserializeSingleArray( JsonReader reader, JsonDeserializationContext ctx, JsonDeserializerParameters params );
@@ -104,7 +104,7 @@ public abstract class AbstractArrayJsonDeserializer<T> extends JsonDeserializer<
 
         } else {
 
-            list = new ArrayList<C>();
+            list = new ArrayList<>();
 
             while ( JsonToken.END_ARRAY != token ) {
                 list.add( deserializer.deserialize( reader, ctx, params ) );

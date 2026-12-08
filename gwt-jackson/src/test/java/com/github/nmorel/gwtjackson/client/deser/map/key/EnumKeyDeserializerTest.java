@@ -24,7 +24,7 @@ import com.github.nmorel.gwtjackson.client.deser.map.key.EnumKeyDeserializerTest
  */
 public class EnumKeyDeserializerTest extends AbstractKeyDeserializerTest<EnumTest> {
 
-    protected static enum EnumTest {
+    protected enum EnumTest {
         ONE, TWO, THREE, FOUR
     }
 
@@ -42,7 +42,7 @@ public class EnumKeyDeserializerTest extends AbstractKeyDeserializerTest<EnumTes
         try {
             assertDeserialization( null, "UNKNOWN" );
             fail( "IllegalArgumentException should be thrown!" );
-        } catch ( IllegalArgumentException ex ) {
+        } catch ( IllegalArgumentException ignored ) {
         }
         assertDeserialization( JsonDeserializationContext.builder().readUnknownEnumValuesAsNull( true ).build(), null, "UNKNOWN" );
     }

@@ -39,7 +39,7 @@ public final class AbstractSetJsonDeserializer<T> extends BaseSetJsonDeserialize
      * @return a new instance of {@link AbstractSetJsonDeserializer}
      */
     public static <T> AbstractSetJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new AbstractSetJsonDeserializer<T>( deserializer );
+        return new AbstractSetJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -52,6 +52,6 @@ public final class AbstractSetJsonDeserializer<T> extends BaseSetJsonDeserialize
     /** {@inheritDoc} */
     @Override
     protected AbstractSet<T> newCollection() {
-        return new LinkedHashSet<T>();
+        return new LinkedHashSet<>();
     }
 }

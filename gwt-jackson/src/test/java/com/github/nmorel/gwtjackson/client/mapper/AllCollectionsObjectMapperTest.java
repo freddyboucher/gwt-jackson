@@ -48,9 +48,9 @@ import com.google.gwt.core.client.GWT;
  */
 public class AllCollectionsObjectMapperTest extends GwtJacksonTestCase {
 
-    public static interface BeanWithCollectionsTypeMapper extends ObjectMapper<BeanWithCollectionsType> {
+    public interface BeanWithCollectionsTypeMapper extends ObjectMapper<BeanWithCollectionsType> {
 
-        static BeanWithCollectionsTypeMapper INSTANCE = GWT.create( BeanWithCollectionsTypeMapper.class );
+        BeanWithCollectionsTypeMapper INSTANCE = GWT.create( BeanWithCollectionsTypeMapper.class );
     }
 
     public static class BeanWithCollectionsType {
@@ -128,8 +128,8 @@ public class AllCollectionsObjectMapperTest extends GwtJacksonTestCase {
 
         Collection<String> baseExpectedList = Arrays.asList( "Hello", null, "World", "!" );
         Collection<String> baseExpectedCollectionWithoutNull = Arrays.asList( "Hello", "World", "!" );
-        Collection<String> baseExpectedSet = new LinkedHashSet<String>( Arrays.asList( "Hello", null, "World", "!" ) );
-        Collection<String> baseExpectedSortedSet = new TreeSet<String>( Arrays.asList( "!", "Hello", "World" ) );
+        Collection<String> baseExpectedSet = new LinkedHashSet<>( Arrays.asList( "Hello", null, "World", "!" ) );
+        Collection<String> baseExpectedSortedSet = new TreeSet<>( Arrays.asList( "!", "Hello", "World" ) );
 
         assertEquals( baseExpectedList, bean.abstractCollection );
         assertEquals( baseExpectedList, bean.abstractList );
@@ -152,25 +152,25 @@ public class AllCollectionsObjectMapperTest extends GwtJacksonTestCase {
 
         assertEquals( EnumSet.copyOf( Arrays.asList( AnEnum.A, AnEnum.B, AnEnum.C ) ), bean.enumSet );
 
-        assertTrue( Arrays.deepEquals( new PriorityQueue<String>( baseExpectedCollectionWithoutNull ).toArray(), bean.abstractQueue
+        assertTrue( Arrays.deepEquals( new PriorityQueue<>( baseExpectedCollectionWithoutNull ).toArray(), bean.abstractQueue
                 .toArray() ) );
-        assertTrue( Arrays.deepEquals( new PriorityQueue<String>( baseExpectedCollectionWithoutNull ).toArray(), bean.priorityQueue
+        assertTrue( Arrays.deepEquals( new PriorityQueue<>( baseExpectedCollectionWithoutNull ).toArray(), bean.priorityQueue
                 .toArray() ) );
 
         assertEquals( baseExpectedSortedSet, bean.sortedSet );
         assertEquals( baseExpectedSortedSet, bean.treeSet );
 
-        List<Set<String>> expectedListSet = Arrays.asList( Collections.<String>singleton( "Hello" ), Collections
-                .<String>singleton( "World" ), Collections.<String>emptySet() );
+        List<Set<String>> expectedListSet = Arrays.asList( Collections.singleton( "Hello" ), Collections
+                .singleton( "World" ), Collections.emptySet() );
         assertEquals( expectedListSet, bean.listSet );
     }
 
     public void testSerializeValue() {
 
-        ArrayList<String> list = new ArrayList<String>( Arrays.asList( "Hello", null, "World", "!" ) );
-        LinkedList<String> linkedList = new LinkedList<String>( list );
-        List<Set<String>> listSet = Arrays.asList( Collections.<String>singleton( "Hello" ), Collections
-                .<String>singleton( "World" ), Collections.<String>emptySet() );
+        ArrayList<String> list = new ArrayList<>( Arrays.asList( "Hello", null, "World", "!" ) );
+        LinkedList<String> linkedList = new LinkedList<>( list );
+        List<Set<String>> listSet = Arrays.asList( Collections.singleton( "Hello" ), Collections
+                .singleton( "World" ), Collections.emptySet() );
 
         BeanWithCollectionsType bean = new BeanWithCollectionsType();
         bean.abstractCollection = list;
@@ -181,26 +181,26 @@ public class AllCollectionsObjectMapperTest extends GwtJacksonTestCase {
         bean.iterable = list;
         bean.linkedList = linkedList;
         bean.list = list;
-        bean.stack = new Stack<String>();
+        bean.stack = new Stack<>();
         bean.stack.add( "Hello" );
         bean.stack.add( null );
         bean.stack.add( "World" );
         bean.stack.add( "!" );
-        bean.vector = new Vector<String>( list );
+        bean.vector = new Vector<>( list );
 
-        PriorityQueue<String> queue = new PriorityQueue<String>( Arrays.asList( "!", "World", "Hello" ) );
+        PriorityQueue<String> queue = new PriorityQueue<>( Arrays.asList( "!", "World", "Hello" ) );
         bean.queue = queue;
         bean.abstractQueue = queue;
         bean.priorityQueue = queue;
 
         bean.enumSet = EnumSet.copyOf( Arrays.asList( AnEnum.A ) );
 
-        bean.linkedHashSet = new LinkedHashSet<String>( list );
+        bean.linkedHashSet = new LinkedHashSet<>( list );
         bean.abstractSet = bean.linkedHashSet;
         bean.set = bean.linkedHashSet;
         bean.hashSet = bean.linkedHashSet;
 
-        bean.treeSet = new TreeSet<String>( Arrays.asList( "Hello", "World", "!" ) );
+        bean.treeSet = new TreeSet<>( Arrays.asList( "Hello", "World", "!" ) );
         bean.sortedSet = bean.treeSet;
 
         bean.listSet = listSet;

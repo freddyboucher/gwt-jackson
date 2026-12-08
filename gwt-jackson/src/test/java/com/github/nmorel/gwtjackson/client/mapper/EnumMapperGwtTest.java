@@ -27,9 +27,9 @@ import com.google.gwt.core.client.GWT;
  */
 public class EnumMapperGwtTest extends GwtJacksonTestCase {
 
-    public static interface EnumMapper extends ObjectMapper<AnEnum>, ObjectMapperTester<AnEnum> {
+    public interface EnumMapper extends ObjectMapper<AnEnum>, ObjectMapperTester<AnEnum> {
 
-        static EnumMapper INSTANCE = GWT.create( EnumMapper.class );
+        EnumMapper INSTANCE = GWT.create( EnumMapper.class );
     }
 
     public void testSerializeValue() {

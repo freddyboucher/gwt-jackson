@@ -29,7 +29,7 @@ public final class WriteEmptyJsonArraysOptionTester extends AbstractTester {
 
     public static class EmptyListBean {
 
-        public List<String> empty = new ArrayList<String>();
+        public List<String> empty = new ArrayList<>();
     }
 
     public static class EmptyArrayBean {

@@ -38,7 +38,7 @@ public class AbstractCollectionJsonDeserializer<T> extends BaseCollectionJsonDes
      * @return a new instance of {@link AbstractCollectionJsonDeserializer}
      */
     public static <T> AbstractCollectionJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new AbstractCollectionJsonDeserializer<T>( deserializer );
+        return new AbstractCollectionJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -51,6 +51,6 @@ public class AbstractCollectionJsonDeserializer<T> extends BaseCollectionJsonDes
     /** {@inheritDoc} */
     @Override
     protected AbstractCollection<T> newCollection() {
-        return new ArrayList<T>();
+        return new ArrayList<>();
     }
 }

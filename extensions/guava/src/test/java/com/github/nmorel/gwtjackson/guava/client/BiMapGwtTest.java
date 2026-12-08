@@ -13,17 +13,17 @@ import com.google.gwt.core.client.GWT;
  */
 public class BiMapGwtTest extends GwtJacksonGuavaTestCase {
 
-    public static enum AlphaEnum {
+    public enum AlphaEnum {
         A, B, C, D
     }
 
-    public static enum NumericEnum {
+    public enum NumericEnum {
         ONE, TWO, THREE, FOUR
     }
 
     public interface BeanWithBiMapTypesMapper extends ObjectMapper<BeanWithBiMapTypes>, ObjectMapperTester<BeanWithBiMapTypes> {
 
-        static BeanWithBiMapTypesMapper INSTANCE = GWT.create( BeanWithBiMapTypesMapper.class );
+        BeanWithBiMapTypesMapper INSTANCE = GWT.create( BeanWithBiMapTypesMapper.class );
     }
 
     public static class BeanWithBiMapTypes {

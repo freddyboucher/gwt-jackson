@@ -60,7 +60,7 @@ public final class GenericsTester extends AbstractTester {
     }
 
     public void testSerializeString( ObjectWriterTester<GenericOneType<String>> writer ) {
-        GenericOneType<String> bean = new GenericOneType<String>();
+        GenericOneType<String> bean = new GenericOneType<>();
         bean.name = "generic";
         bean.genericValue = "value";
         bean.listWithGenericValues = Arrays.asList( "Hello", "World" );
@@ -89,11 +89,11 @@ public final class GenericsTester extends AbstractTester {
     }
 
     public void testSerializeStringString( ObjectWriterTester<GenericTwoType<String, String>> writer ) {
-        GenericTwoType<String, String> bean = new GenericTwoType<String, String>();
+        GenericTwoType<String, String> bean = new GenericTwoType<>();
         bean.firstType = "first";
         bean.secondType = "second";
         bean.listFirstType = Arrays.asList( "Hello", "World" );
-        bean.setSecondType = new LinkedHashSet<String>( Arrays.asList( "Bonjour", "le", "monde" ) );
+        bean.setSecondType = new LinkedHashSet<>( Arrays.asList( "Bonjour", "le", "monde" ) );
 
         String expected = "{" +
                 "\"firstType\":\"first\"," +
@@ -119,15 +119,15 @@ public final class GenericsTester extends AbstractTester {
         assertEquals( "first", bean.firstType );
         assertEquals( "second", bean.secondType );
         assertEquals( Arrays.asList( "Hello", "World" ), bean.listFirstType );
-        assertEquals( new LinkedHashSet<String>( Arrays.asList( "Bonjour", "le", "monde" ) ), bean.setSecondType );
+        assertEquals( new LinkedHashSet<>( Arrays.asList( "Bonjour", "le", "monde" ) ), bean.setSecondType );
     }
 
     public void testSerializeIntegerString( ObjectWriterTester<GenericTwoType<Integer, String>> writer ) {
-        GenericTwoType<Integer, String> bean = new GenericTwoType<Integer, String>();
+        GenericTwoType<Integer, String> bean = new GenericTwoType<>();
         bean.firstType = 1;
         bean.secondType = "second";
         bean.listFirstType = Arrays.asList( 1, 2 );
-        bean.setSecondType = new LinkedHashSet<String>( Arrays.asList( "Bonjour", "le", "monde" ) );
+        bean.setSecondType = new LinkedHashSet<>( Arrays.asList( "Bonjour", "le", "monde" ) );
 
         String expected = "{" +
                 "\"firstType\":1," +
@@ -153,25 +153,25 @@ public final class GenericsTester extends AbstractTester {
         assertEquals( 1, (int) bean.firstType );
         assertEquals( "second", bean.secondType );
         assertEquals( Arrays.asList( 1, 2 ), bean.listFirstType );
-        assertEquals( new LinkedHashSet<String>( Arrays.asList( "Bonjour", "le", "monde" ) ), bean.setSecondType );
+        assertEquals( new LinkedHashSet<>( Arrays.asList( "Bonjour", "le", "monde" ) ), bean.setSecondType );
     }
 
     public void testSerializeIntegerGenericString( ObjectWriterTester<GenericTwoType<Integer, GenericOneType<String>>> writer ) {
-        GenericOneType<String> gen1 = new GenericOneType<String>();
+        GenericOneType<String> gen1 = new GenericOneType<>();
         gen1.name = "generic1";
         gen1.genericValue = "value1";
         gen1.listWithGenericValues = Arrays.asList( "Hello", "World" );
 
-        GenericOneType<String> gen2 = new GenericOneType<String>();
+        GenericOneType<String> gen2 = new GenericOneType<>();
         gen2.name = "generic2";
         gen2.genericValue = "value2";
         gen2.listWithGenericValues = Arrays.asList( "I", "Am", "2" );
 
-        GenericTwoType<Integer, GenericOneType<String>> bean = new GenericTwoType<Integer, GenericOneType<String>>();
+        GenericTwoType<Integer, GenericOneType<String>> bean = new GenericTwoType<>();
         bean.firstType = 1;
         bean.secondType = gen1;
         bean.listFirstType = Arrays.asList( 1, 2 );
-        bean.setSecondType = new LinkedHashSet<GenericOneType<String>>();
+        bean.setSecondType = new LinkedHashSet<>();
         bean.setSecondType.add( gen2 );
         bean.setSecondType.add( gen1 );
 
@@ -236,11 +236,11 @@ public final class GenericsTester extends AbstractTester {
     }
 
     public void testListLongLong( ObjectMapperTester<GenericTwoType<List<Long>, Long>> mapper ) {
-        GenericTwoType<List<Long>, Long> bean = new GenericTwoType<List<Long>, Long>();
+        GenericTwoType<List<Long>, Long> bean = new GenericTwoType<>();
         bean.firstType = Arrays.asList( 1l, 5l );
         bean.secondType = 3l;
         bean.listFirstType = Arrays.asList( Arrays.asList( 3l, 666l ), Arrays.asList( 123456789l ) );
-        bean.setSecondType = new LinkedHashSet<Long>( Arrays.asList( 456l, 2345l ) );
+        bean.setSecondType = new LinkedHashSet<>( Arrays.asList( 456l, 2345l ) );
 
         String json = mapper.write( bean );
         assertEquals( json, "{\"firstType\":[1,5],\"secondType\":3,\"listFirstType\":[[3,666],[123456789]],\"setSecondType\":[456,2345]}" );
@@ -249,7 +249,7 @@ public final class GenericsTester extends AbstractTester {
         assertEquals( result.firstType, Arrays.asList( 1l, 5l ) );
         assertEquals( result.secondType, new Long( 3l ) );
         assertEquals( result.listFirstType, Arrays.asList( Arrays.asList( 3l, 666l ), Arrays.asList( 123456789l ) ) );
-        assertEquals( result.setSecondType, new LinkedHashSet<Long>( Arrays.asList( 456l, 2345l ) ) );
+        assertEquals( result.setSecondType, new LinkedHashSet<>( Arrays.asList( 456l, 2345l ) ) );
     }
 
 }

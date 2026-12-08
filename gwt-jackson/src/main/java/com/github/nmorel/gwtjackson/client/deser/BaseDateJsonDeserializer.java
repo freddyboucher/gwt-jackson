@@ -159,7 +159,7 @@ public abstract class BaseDateJsonDeserializer<D extends Date> extends JsonDeser
      * <p>deserializeNumber</p>
      *
      * @param millis a long.
-     * @param params a {@link com.github.nmorel.gwtjackson.client.JsonDeserializerParameters} object.
+     * @param params a {@link JsonDeserializerParameters} object.
      * @return a D object.
      */
     protected abstract D deserializeNumber( long millis, JsonDeserializerParameters params );
@@ -167,9 +167,9 @@ public abstract class BaseDateJsonDeserializer<D extends Date> extends JsonDeser
     /**
      * <p>deserializeString</p>
      *
-     * @param date a {@link java.lang.String} object.
-     * @param ctx a {@link com.github.nmorel.gwtjackson.client.JsonDeserializationContext} object.
-     * @param params a {@link com.github.nmorel.gwtjackson.client.JsonDeserializerParameters} object.
+     * @param date a {@link String} object.
+     * @param ctx a {@link JsonDeserializationContext} object.
+     * @param params a {@link JsonDeserializerParameters} object.
      * @return a D object.
      */
     protected abstract D deserializeString( String date, JsonDeserializationContext ctx, JsonDeserializerParameters params );

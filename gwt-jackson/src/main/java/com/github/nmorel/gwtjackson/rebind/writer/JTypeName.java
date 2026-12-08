@@ -71,7 +71,7 @@ public final class JTypeName {
 
     private static final class TypeResolver {
 
-        private Set<String> resolvedTypes = new HashSet<String>();
+        private Set<String> resolvedTypes = new HashSet<>();
 
         /**
          * @param type the type
@@ -225,7 +225,7 @@ public final class JTypeName {
             }
 
             // We look for all enclosing types and add them at the head.
-            List<String> types = new ArrayList<String>();
+            List<String> types = new ArrayList<>();
             types.add( type.getSimpleSourceName() );
             while ( null != enclosingType ) {
                 types.add( 0, enclosingType.getSimpleSourceName() );

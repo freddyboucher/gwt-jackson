@@ -68,7 +68,7 @@ public final class JsonFormatTester extends AbstractTester {
 
         public FormatDateBean( @JsonProperty( "dateInParameter" ) @JsonFormat( shape = Shape.STRING,
                 pattern = "'P'yyyy/MM/dd" ) Date dateParameter ) {
-            this.dateInParameter = dateParameter;
+            dateInParameter = dateParameter;
         }
 
         public Date getDateInParameter() {

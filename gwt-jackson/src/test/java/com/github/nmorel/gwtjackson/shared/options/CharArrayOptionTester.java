@@ -16,8 +16,6 @@
 
 package com.github.nmorel.gwtjackson.shared.options;
 
-import java.util.Arrays;
-
 import com.github.nmorel.gwtjackson.shared.AbstractTester;
 import com.github.nmorel.gwtjackson.shared.ObjectMapperTester;
 
@@ -37,7 +35,7 @@ public final class CharArrayOptionTester extends AbstractTester {
         String json = mapper.write( chars );
         assertEquals( "\"abc\"", json );
 
-        assertTrue( Arrays.equals( chars, mapper.read( json ) ) );
+        assertArrayEquals( chars, mapper.read( json ) );
     }
 
     public void testCharArraysAsArray( ObjectMapperTester<char[]> mapper ) {
@@ -46,7 +44,7 @@ public final class CharArrayOptionTester extends AbstractTester {
         String json = mapper.write( chars );
         assertEquals( "[\"a\",\"b\",\"c\"]", json );
 
-        assertTrue( Arrays.equals( chars, mapper.read( json ) ) );
+        assertArrayEquals( chars, mapper.read( json ) );
     }
 
 }

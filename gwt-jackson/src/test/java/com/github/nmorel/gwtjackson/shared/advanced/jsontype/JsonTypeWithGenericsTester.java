@@ -42,7 +42,6 @@ public final class JsonTypeWithGenericsTester extends AbstractTester {
 
         @JsonCreator
         public Dog( @JsonProperty("name") String name, @JsonProperty("boneCount") int b ) {
-            super();
             this.name = name;
             boneCount = b;
         }
@@ -82,8 +81,8 @@ public final class JsonTypeWithGenericsTester extends AbstractTester {
 
     public void testWrapperWithGetter( ObjectMapperTester<ContainerWithGetter<Animal>> mapper ) {
         Dog dog = new Dog( "Fluffy", 3 );
-        String json = mapper.write( new ContainerWithGetter<Animal>( dog ) );
-        if ( json.indexOf( "\"object-type\":\"doggy\"" ) < 0 ) {
+        String json = mapper.write( new ContainerWithGetter<>( dog ) );
+        if ( !json.contains( "\"object-type\":\"doggy\"" ) ) {
             fail( "polymorphic type not kept, result == " + json + "; should contain 'object-type':'...'" );
         }
 
@@ -94,8 +93,8 @@ public final class JsonTypeWithGenericsTester extends AbstractTester {
 
     public void testWrapperWithField( ObjectWriterTester<ContainerWithField<Animal>> writer ) {
         Dog dog = new Dog( "Fluffy", 3 );
-        String json = writer.write( new ContainerWithField<Animal>( dog ) );
-        if ( json.indexOf( "\"object-type\":\"doggy\"" ) < 0 ) {
+        String json = writer.write( new ContainerWithField<>( dog ) );
+        if ( !json.contains( "\"object-type\":\"doggy\"" ) ) {
             fail( "polymorphic type not kept, result == " + json + "; should contain 'object-type':'...'" );
         }
     }

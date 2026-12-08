@@ -42,19 +42,19 @@ final class PropertyAccessorsBuilder {
 
     private Optional<JField> field = Optional.absent();
 
-    private List<JField> fields = new ArrayList<JField>();
+    private List<JField> fields = new ArrayList<>();
 
     private Optional<JMethod> getter = Optional.absent();
 
-    private List<JMethod> getters = new ArrayList<JMethod>();
+    private List<JMethod> getters = new ArrayList<>();
 
     private Optional<JMethod> setter = Optional.absent();
 
-    private List<JMethod> setters = new ArrayList<JMethod>();
+    private List<JMethod> setters = new ArrayList<>();
 
     private Optional<JParameter> parameter = Optional.absent();
 
-    private List<HasAnnotations> accessors = new ArrayList<HasAnnotations>();
+    private List<HasAnnotations> accessors = new ArrayList<>();
 
     PropertyAccessorsBuilder( String fieldName ) {
         this.fieldName = fieldName;
@@ -76,7 +76,7 @@ final class PropertyAccessorsBuilder {
     }
 
     void addField( JField field, boolean mixin ) {
-        if ( this.fields.size() > 1 || (mixin && !this.field.isPresent() && this.fields.size() == 1) || (!mixin && this.field
+        if ( fields.size() > 1 || (mixin && !this.field.isPresent() && fields.size() == 1) || (!mixin && this.field
                 .isPresent()) ) {
             // we already found one mixin and one field type hierarchy
             // or we want to add a mixin but we have already one
@@ -86,29 +86,29 @@ final class PropertyAccessorsBuilder {
         if ( !mixin ) {
             this.field = Optional.of( field );
         }
-        this.fields.add( field );
-        this.accessors.add( field );
+        fields.add( field );
+        accessors.add( field );
     }
 
     void addGetter( JMethod getter, boolean mixin ) {
         if ( !mixin && !this.getter.isPresent() ) {
             this.getter = Optional.of( getter );
         }
-        this.getters.add( getter );
-        this.accessors.add( getter );
+        getters.add( getter );
+        accessors.add( getter );
     }
 
     void addSetter( JMethod setter, boolean mixin ) {
         if ( !mixin && !this.setter.isPresent() ) {
             this.setter = Optional.of( setter );
         }
-        this.setters.add( setter );
-        this.accessors.add( setter );
+        setters.add( setter );
+        accessors.add( setter );
     }
 
     void setParameter( JParameter parameter ) {
         this.parameter = Optional.of( parameter );
-        this.accessors.add( parameter );
+        accessors.add( parameter );
     }
 
     PropertyAccessors build() {

@@ -30,7 +30,7 @@ public class ObjectGwtTest extends GwtJacksonGuavaTestCase {
 
     public interface BeanWithObjectMapper extends ObjectMapper<BeanWithObject>, ObjectMapperTester<BeanWithObject> {
 
-        static BeanWithObjectMapper INSTANCE = GWT.create( BeanWithObjectMapper.class );
+        BeanWithObjectMapper INSTANCE = GWT.create( BeanWithObjectMapper.class );
     }
 
     public static class BeanWithObject<T> {
@@ -51,7 +51,7 @@ public class ObjectGwtTest extends GwtJacksonGuavaTestCase {
     }
 
     public void testSerialize() {
-        BeanWithObject<Integer> bean = new BeanWithObject<Integer>();
+        BeanWithObject<Integer> bean = new BeanWithObject<>();
         bean.setList( Arrays.asList( 1, 2, 3, 4 ) );
 
         String actual = BeanWithObjectMapper.INSTANCE.write( bean );

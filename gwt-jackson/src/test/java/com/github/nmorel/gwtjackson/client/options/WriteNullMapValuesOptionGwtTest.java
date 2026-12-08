@@ -31,7 +31,7 @@ public class WriteNullMapValuesOptionGwtTest extends GwtJacksonTestCase {
 
     public interface MapStringStringWriter extends ObjectWriter<Map<String, String>> {
 
-        static MapStringStringWriter INSTANCE = GWT.create( MapStringStringWriter.class );
+        MapStringStringWriter INSTANCE = GWT.create( MapStringStringWriter.class );
     }
 
     public void testWriteNullValues() {

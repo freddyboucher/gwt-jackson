@@ -39,7 +39,7 @@ public class MixinSerForFieldsJacksonTest extends AbstractJacksonTest {
 
     @Test
     public void testMultipleFieldMixIns() {
-        HashMap<Class<?>, Class<?>> mixins = new HashMap<Class<?>, Class<?>>();
+        HashMap<Class<?>, Class<?>> mixins = new HashMap<>();
         mixins.put( SubClass.class, MixIn.class );
         mixins.put( BaseClass.class, MixIn2.class );
         objectMapper.setMixIns( mixins );

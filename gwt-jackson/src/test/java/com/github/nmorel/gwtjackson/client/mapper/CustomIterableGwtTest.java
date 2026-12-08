@@ -31,12 +31,12 @@ public class CustomIterableGwtTest extends GwtJacksonTestCase {
 
     public interface WrapperMapper extends ObjectMapper<Wrapper>, ObjectMapperTester<Wrapper> {
 
-        static WrapperMapper INSTANCE = GWT.create( WrapperMapper.class );
+        WrapperMapper INSTANCE = GWT.create( WrapperMapper.class );
     }
 
     public interface MyIntegerIterableMapper extends ObjectMapper<MyIntegerIterable>, ObjectMapperTester<MyIntegerIterable> {
 
-        static MyIntegerIterableMapper INSTANCE = GWT.create( MyIntegerIterableMapper.class );
+        MyIntegerIterableMapper INSTANCE = GWT.create( MyIntegerIterableMapper.class );
     }
 
     public void testCustomIntegerIterable() {

@@ -38,7 +38,7 @@ public final class OptionalJsonDeserializer<T> extends JsonDeserializer<Optional
      * @return a new instance of {@link OptionalJsonDeserializer}
      */
     public static <T> OptionalJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new OptionalJsonDeserializer<T>( deserializer );
+        return new OptionalJsonDeserializer<>( deserializer );
     }
 
     private final JsonDeserializer<T> deserializer;

@@ -45,8 +45,8 @@ public final class BeanIdentityInfo {
         this.alwaysAsId = alwaysAsId;
         this.generator = generator;
         this.scope = scope;
-        this.idABeanProperty = true;
-        this.type = Optional.absent();
+        idABeanProperty = true;
+        type = Optional.absent();
     }
 
     BeanIdentityInfo( String propertyName, boolean alwaysAsId, Class<? extends ObjectIdGenerator<?>> generator, Class<?> scope,
@@ -55,7 +55,7 @@ public final class BeanIdentityInfo {
         this.alwaysAsId = alwaysAsId;
         this.generator = generator;
         this.scope = scope;
-        this.idABeanProperty = false;
+        idABeanProperty = false;
         this.type = Optional.of( type );
     }
 
@@ -71,7 +71,7 @@ public final class BeanIdentityInfo {
     /**
      * <p>Getter for the field <code>propertyName</code>.</p>
      *
-     * @return a {@link java.lang.String} object.
+     * @return a {@link String} object.
      */
     public String getPropertyName() {
         return propertyName;
@@ -89,7 +89,7 @@ public final class BeanIdentityInfo {
     /**
      * <p>Getter for the field <code>generator</code>.</p>
      *
-     * @return a {@link java.lang.Class} object.
+     * @return a {@link Class} object.
      */
     public Class<? extends ObjectIdGenerator<?>> getGenerator() {
         return generator;
@@ -98,7 +98,7 @@ public final class BeanIdentityInfo {
     /**
      * <p>Getter for the field <code>scope</code>.</p>
      *
-     * @return a {@link java.lang.Class} object.
+     * @return a {@link Class} object.
      */
     public Class<?> getScope() {
         return scope;
@@ -107,7 +107,7 @@ public final class BeanIdentityInfo {
     /**
      * <p>Getter for the field <code>type</code>.</p>
      *
-     * @return a {@link com.google.gwt.thirdparty.guava.common.base.Optional} object.
+     * @return a {@link Optional} object.
      */
     public Optional<JType> getType() {
         return type;

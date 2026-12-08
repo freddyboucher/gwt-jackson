@@ -39,7 +39,7 @@ public final class ImmutableSortedSetJsonDeserializer<T extends Comparable<T>> e
      * @return a new instance of {@link ImmutableSortedSetJsonDeserializer}
      */
     public static <T extends Comparable<T>> ImmutableSortedSetJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new ImmutableSortedSetJsonDeserializer<T>( deserializer );
+        return new ImmutableSortedSetJsonDeserializer<>( deserializer );
     }
 
     private ImmutableSortedSet.Builder<T> currentBuilder;

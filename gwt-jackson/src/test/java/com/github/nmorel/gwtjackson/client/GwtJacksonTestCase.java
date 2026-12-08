@@ -17,7 +17,6 @@
 package com.github.nmorel.gwtjackson.client;
 
 import java.util.Date;
-import java.util.logging.Logger;
 
 import com.github.nmorel.gwtjackson.shared.AbstractTester;
 import com.github.nmorel.gwtjackson.shared.ObjectMapperTester;
@@ -35,7 +34,6 @@ public abstract class GwtJacksonTestCase extends GWTTestCase {
         return "com.github.nmorel.gwtjackson.GwtJacksonTest";
     }
 
-    @SuppressWarnings("deprecation")
     protected long getUTCTime( int year, int month, int day, int hour, int minute, int second, int milli ) {
         return AbstractTester.getUTCTime( year, month, day, hour, minute, second, milli );
     }
@@ -44,13 +42,13 @@ public abstract class GwtJacksonTestCase extends GWTTestCase {
         return AbstractTester.getUTCDate( year, month, day, hour, minute, second, milli );
     }
 
-    protected <T> ObjectMapperTester<T> createMapper( final ObjectMapper<T> mapper ) {
+    protected <T> ObjectMapperTester<T> createMapper( ObjectMapper<T> mapper ) {
         return createMapper( mapper, newDefaultDeserializationContext(), newDefaultSerializationContext() );
     }
 
-    protected <T> ObjectMapperTester<T> createMapper( final ObjectMapper<T> mapper, final JsonDeserializationContext deserCtx,
-                                                      final JsonSerializationContext serCtx ) {
-        return new ObjectMapperTester<T>() {
+    protected <T> ObjectMapperTester<T> createMapper( ObjectMapper<T> mapper, JsonDeserializationContext deserCtx,
+                                                      JsonSerializationContext serCtx ) {
+        return new ObjectMapperTester<>() {
             @Override
             public T read( String input ) {
                 return mapper.read( input, deserCtx );
@@ -63,30 +61,20 @@ public abstract class GwtJacksonTestCase extends GWTTestCase {
         };
     }
 
-    protected <T> ObjectReaderTester<T> createReader( final ObjectReader<T> reader ) {
+    protected <T> ObjectReaderTester<T> createReader( ObjectReader<T> reader ) {
         return createReader( reader, newDefaultDeserializationContext() );
     }
 
-    protected <T> ObjectReaderTester<T> createReader( final ObjectReader<T> reader, final JsonDeserializationContext ctx ) {
-        return new ObjectReaderTester<T>() {
-            @Override
-            public T read( String input ) {
-                return reader.read( input, ctx );
-            }
-        };
+    protected <T> ObjectReaderTester<T> createReader( ObjectReader<T> reader, JsonDeserializationContext ctx ) {
+        return input -> reader.read( input, ctx );
     }
 
-    protected <T> ObjectWriterTester<T> createWriter( final ObjectWriter<T> writer ) {
+    protected <T> ObjectWriterTester<T> createWriter( ObjectWriter<T> writer ) {
         return createWriter( writer, newDefaultSerializationContext() );
     }
 
-    protected <T> ObjectWriterTester<T> createWriter( final ObjectWriter<T> writer, final JsonSerializationContext serCtx ) {
-        return new ObjectWriterTester<T>() {
-            @Override
-            public String write( T input ) {
-                return writer.write( input, serCtx );
-            }
-        };
+    protected <T> ObjectWriterTester<T> createWriter( ObjectWriter<T> writer, JsonSerializationContext serCtx ) {
+        return input -> writer.write( input, serCtx );
     }
 
     protected JsonDeserializationContext newDefaultDeserializationContext() {

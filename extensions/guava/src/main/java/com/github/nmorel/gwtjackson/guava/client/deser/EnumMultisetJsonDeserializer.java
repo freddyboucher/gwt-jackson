@@ -36,7 +36,7 @@ public final class EnumMultisetJsonDeserializer<E extends Enum<E>> extends BaseM
      * @return a new instance of {@link EnumMultisetJsonDeserializer}
      */
     public static <E extends Enum<E>> EnumMultisetJsonDeserializer<E> newInstance( EnumJsonDeserializer<E> deserializer ) {
-        return new EnumMultisetJsonDeserializer<E>( deserializer );
+        return new EnumMultisetJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -49,7 +49,7 @@ public final class EnumMultisetJsonDeserializer<E extends Enum<E>> extends BaseM
      */
     private EnumMultisetJsonDeserializer( EnumJsonDeserializer<E> deserializer ) {
         super( deserializer );
-        this.enumClass = deserializer.getEnumClass();
+        enumClass = deserializer.getEnumClass();
     }
 
     @Override

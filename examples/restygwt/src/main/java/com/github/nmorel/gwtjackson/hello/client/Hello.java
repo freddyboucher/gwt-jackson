@@ -44,10 +44,10 @@ public class Hello implements EntryPoint {
      * This is the entry point method.
      */
     public void onModuleLoad() {
-        final Button sendButton = new Button( "Send" );
-        final TextBox nameField = new TextBox();
+        Button sendButton = new Button( "Send" );
+        TextBox nameField = new TextBox();
         nameField.setText( "GWT User" );
-        final Label errorLabel = new Label();
+        Label errorLabel = new Label();
 
         // We can add style names to widgets
         sendButton.addStyleName( "sendButton" );
@@ -63,14 +63,14 @@ public class Hello implements EntryPoint {
         nameField.selectAll();
 
         // Create the popup dialog box
-        final DialogBox dialogBox = new DialogBox();
+        DialogBox dialogBox = new DialogBox();
         dialogBox.setText( "Remote Procedure Call" );
         dialogBox.setAnimationEnabled( true );
-        final Button closeButton = new Button( "Close" );
+        Button closeButton = new Button( "Close" );
         // We can set the id of a widget by accessing its Element
         closeButton.getElement().setId( "closeButton" );
-        final Label textToServerLabel = new Label();
-        final HTML serverResponseLabel = new HTML();
+        Label textToServerLabel = new Label();
+        HTML serverResponseLabel = new HTML();
         VerticalPanel dialogVPanel = new VerticalPanel();
         dialogVPanel.addStyleName( "dialogVPanel" );
         dialogVPanel.add( new HTML( "<b>Sending name to the server:</b>" ) );
@@ -82,12 +82,10 @@ public class Hello implements EntryPoint {
         dialogBox.setWidget( dialogVPanel );
 
         // Add a handler to close the DialogBox
-        closeButton.addClickHandler( new ClickHandler() {
-            public void onClick( ClickEvent event ) {
-                dialogBox.hide();
-                sendButton.setEnabled( true );
-                sendButton.setFocus( true );
-            }
+        closeButton.addClickHandler( event -> {
+            dialogBox.hide();
+            sendButton.setEnabled( true );
+            sendButton.setFocus( true );
         } );
 
         // Create a handler for the sendButton and nameField
@@ -126,7 +124,7 @@ public class Hello implements EntryPoint {
                 textToServerLabel.setText( textToServer );
                 serverResponseLabel.setText( "" );
 
-                helloRestService.greet( new GreetingRequest( textToServer ), new MethodCallback<GreetingResponse>() {
+                helloRestService.greet( new GreetingRequest( textToServer ), new MethodCallback<>() {
 
                     @Override
                     public void onFailure( Method method, Throwable caught ) {
@@ -137,7 +135,7 @@ public class Hello implements EntryPoint {
                             serverResponseLabel.setHTML( SERVER_ERROR );
                         } else {
                             serverResponseLabel.setHTML( new SafeHtmlBuilder().appendEscaped( Integer
-                                    .toString( method.getResponse().getStatusCode() ) )
+                                            .toString( method.getResponse().getStatusCode() ) )
                                     .appendEscaped( " : " ).appendEscaped( method.getResponse().getStatusText() ).toSafeHtml() );
                         }
                         dialogBox.center();

@@ -47,7 +47,7 @@ public final class ImmutableSortedMapJsonDeserializer<K extends Comparable<K>,
     public static <K extends Comparable<K>, V> ImmutableSortedMapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                                                      JsonDeserializer<V>
                                                                                                              valueDeserializer ) {
-        return new ImmutableSortedMapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new ImmutableSortedMapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**

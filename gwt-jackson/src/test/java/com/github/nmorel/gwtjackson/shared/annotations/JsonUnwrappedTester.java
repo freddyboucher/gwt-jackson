@@ -53,7 +53,7 @@ public final class JsonUnwrappedTester extends AbstractTester {
     public void testSerialize( ObjectWriterTester<BeanWrapper> writer ) {
         BeanWrapper bean = new BeanWrapper();
         bean.name = "wrapper";
-        bean.unwrapped = new BeanUnwrapped<String>();
+        bean.unwrapped = new BeanUnwrapped<>();
         bean.unwrapped.list = Arrays.asList( "Hello", "World", "!" );
         bean.unwrapped.value = 78451;
 

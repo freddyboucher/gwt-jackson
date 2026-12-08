@@ -38,7 +38,7 @@ public final class SetJsonDeserializer<T> extends BaseSetJsonDeserializer<Set<T>
      * @return a new instance of {@link SetJsonDeserializer}
      */
     public static <T> SetJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new SetJsonDeserializer<T>( deserializer );
+        return new SetJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -51,6 +51,6 @@ public final class SetJsonDeserializer<T> extends BaseSetJsonDeserializer<Set<T>
     /** {@inheritDoc} */
     @Override
     protected Set<T> newCollection() {
-        return new LinkedHashSet<T>();
+        return new LinkedHashSet<>();
     }
 }

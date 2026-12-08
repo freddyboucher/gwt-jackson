@@ -34,22 +34,22 @@ public class WildcardGwtTest extends GwtJacksonTestCase {
 
     public interface SimpleWildcardMapper extends ObjectMapper<SimpleWildcard>, ObjectMapperTester<SimpleWildcard> {
 
-        static SimpleWildcardMapper INSTANCE = GWT.create( SimpleWildcardMapper.class );
+        SimpleWildcardMapper INSTANCE = GWT.create( SimpleWildcardMapper.class );
     }
 
     public interface AnimalWildcardMapper extends ObjectMapper<AnimalWildcard>, ObjectMapperTester<AnimalWildcard> {
 
-        static AnimalWildcardMapper INSTANCE = GWT.create( AnimalWildcardMapper.class );
+        AnimalWildcardMapper INSTANCE = GWT.create( AnimalWildcardMapper.class );
     }
 
     public interface GenericWildcardMapper extends ObjectMapper<GenericWildcard<Animal>>, ObjectMapperTester<GenericWildcard<Animal>> {
 
-        static GenericWildcardMapper INSTANCE = GWT.create( GenericWildcardMapper.class );
+        GenericWildcardMapper INSTANCE = GWT.create( GenericWildcardMapper.class );
     }
 
     public interface BeanWithCustomEnumMapMapper extends ObjectMapper<BeanWithCustomEnumMap<String>>, ObjectMapperTester<BeanWithCustomEnumMap<String>> {
 
-        static BeanWithCustomEnumMapMapper INSTANCE = GWT.create( BeanWithCustomEnumMapMapper.class );
+        BeanWithCustomEnumMapMapper INSTANCE = GWT.create( BeanWithCustomEnumMapMapper.class );
     }
 
     private WildcardTester tester = WildcardTester.INSTANCE;

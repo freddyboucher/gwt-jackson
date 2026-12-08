@@ -42,8 +42,8 @@ public abstract class AbstractJacksonTest {
         objectMapper.registerModule( new Jdk8Module() );
     }
 
-    protected <T> ObjectMapperTester<T> createMapper( final Class<T> clazz ) {
-        return new ObjectMapperTester<T>() {
+    protected <T> ObjectMapperTester<T> createMapper( Class<T> clazz ) {
+        return new ObjectMapperTester<>() {
             @Override
             public T read( String input ) {
                 try {
@@ -72,8 +72,8 @@ public abstract class AbstractJacksonTest {
         return createMapper( clazz );
     }
 
-    protected <T> ObjectMapperTester<T> createMapper( final TypeReference<T> typeReference ) {
-        return new ObjectMapperTester<T>() {
+    protected <T> ObjectMapperTester<T> createMapper( TypeReference<T> typeReference ) {
+        return new ObjectMapperTester<>() {
             @Override
             public T read( String input ) {
                 try {

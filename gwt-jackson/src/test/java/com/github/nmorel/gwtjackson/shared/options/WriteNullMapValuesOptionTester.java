@@ -33,13 +33,13 @@ public final class WriteNullMapValuesOptionTester extends AbstractTester {
     }
 
     public void testWriteNullValues( ObjectWriterTester<Map<String, String>> writer ) {
-        Map<String, String> map = new HashMap<String, String>();
+        Map<String, String> map = new HashMap<>();
         map.put( "a", null );
         assertEquals( "{\"a\":null}", writer.write( map ) );
     }
 
     public void testWriteNonNullValues( ObjectWriterTester<Map<String, String>> writer ) {
-        Map<String, String> map = new HashMap<String, String>();
+        Map<String, String> map = new HashMap<>();
         map.put( "a", null );
         assertEquals( "{}", writer.write( map ) );
     }

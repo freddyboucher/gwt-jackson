@@ -82,7 +82,7 @@ public final class MixinSerForMethodsTester extends AbstractTester {
         // and then ditto for hashCode..
         @Override
         @JsonProperty
-        public int hashCode();
+        int hashCode();
     }
 
     public static class EmptyBean {}

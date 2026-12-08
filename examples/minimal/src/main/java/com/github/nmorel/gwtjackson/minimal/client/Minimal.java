@@ -27,7 +27,7 @@ import com.google.gwt.core.client.GWT;
  */
 public class Minimal implements EntryPoint {
 
-    public static interface PersonMapper extends ObjectMapper<Person> {}
+    public interface PersonMapper extends ObjectMapper<Person> {}
 
     public static class Person {
 

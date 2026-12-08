@@ -16,6 +16,7 @@
 
 package com.github.nmorel.gwtjackson.client;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.github.nmorel.gwtjackson.client.exception.JsonDeserializationException;
 import com.github.nmorel.gwtjackson.client.stream.JsonReader;
 import com.github.nmorel.gwtjackson.client.stream.JsonToken;
@@ -34,7 +35,7 @@ public abstract class JsonDeserializer<T> {
      * @param reader {@link JsonReader} used to read the JSON input
      * @param ctx Context for the full deserialization process
      * @return the deserialized object
-     * @throws com.github.nmorel.gwtjackson.client.exception.JsonDeserializationException if an error occurs during the deserialization
+     * @throws JsonDeserializationException if an error occurs during the deserialization
      */
     public T deserialize( JsonReader reader, JsonDeserializationContext ctx ) throws JsonDeserializationException {
         return deserialize( reader, ctx, JsonDeserializerParameters.DEFAULT );
@@ -47,7 +48,7 @@ public abstract class JsonDeserializer<T> {
      * @param ctx Context for the full deserialization process
      * @param params Parameters for this deserialization
      * @return the deserialized object
-     * @throws com.github.nmorel.gwtjackson.client.exception.JsonDeserializationException if an error occurs during the deserialization
+     * @throws JsonDeserializationException if an error occurs during the deserialization
      */
     public T deserialize( JsonReader reader, JsonDeserializationContext ctx, JsonDeserializerParameters params ) throws
             JsonDeserializationException {
@@ -92,7 +93,7 @@ public abstract class JsonDeserializer<T> {
      * @param reference reference to set
      * @param value value to set the reference to.
      * @param ctx Context for the full deserialization process
-     * @see com.fasterxml.jackson.annotation.JsonBackReference
+     * @see JsonBackReference
      */
     public void setBackReference( String referenceName, Object reference, T value, JsonDeserializationContext ctx ) {
         throw new JsonDeserializationException( "Cannot set a back reference to the type managed by this deserializer" );

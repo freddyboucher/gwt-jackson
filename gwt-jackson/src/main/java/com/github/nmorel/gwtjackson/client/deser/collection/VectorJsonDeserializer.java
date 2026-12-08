@@ -37,7 +37,7 @@ public class VectorJsonDeserializer<T> extends BaseListJsonDeserializer<Vector<T
      * @return a new instance of {@link VectorJsonDeserializer}
      */
     public static <T> VectorJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new VectorJsonDeserializer<T>( deserializer );
+        return new VectorJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -50,6 +50,6 @@ public class VectorJsonDeserializer<T> extends BaseListJsonDeserializer<Vector<T
     /** {@inheritDoc} */
     @Override
     protected Vector<T> newCollection() {
-        return new Vector<T>();
+        return new Vector<>();
     }
 }

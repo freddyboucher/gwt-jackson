@@ -40,7 +40,7 @@ public class MixinInheritanceGwtTest extends GwtJacksonTestCase {
     @JsonMixIns({@JsonMixIn(target = Beano.class, mixIn = BeanoMixinSub.class)})
     public interface BeanoMapper extends ObjectMapper<Beano>, ObjectMapperTester<Beano> {
 
-        static BeanoMapper INSTANCE = GWT.create( BeanoMapper.class );
+        BeanoMapper INSTANCE = GWT.create( BeanoMapper.class );
     }
 
     public void testMixinFieldInheritance() {
@@ -52,7 +52,7 @@ public class MixinInheritanceGwtTest extends GwtJacksonTestCase {
     @JsonMixIns({@JsonMixIn(target = Beano2.class, mixIn = BeanoMixinSub2.class)})
     public interface Beano2Mapper extends ObjectMapper<Beano2>, ObjectMapperTester<Beano2> {
 
-        static Beano2Mapper INSTANCE = GWT.create( Beano2Mapper.class );
+        Beano2Mapper INSTANCE = GWT.create( Beano2Mapper.class );
     }
 
     public void testMixinMethodInheritance() {

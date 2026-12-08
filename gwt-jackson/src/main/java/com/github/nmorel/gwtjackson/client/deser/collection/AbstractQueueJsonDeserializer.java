@@ -38,7 +38,7 @@ public final class AbstractQueueJsonDeserializer<T> extends BaseQueueJsonDeseria
      * @return a new instance of {@link AbstractQueueJsonDeserializer}
      */
     public static <T> AbstractQueueJsonDeserializer<T> newInstance( JsonDeserializer<T> deserializer ) {
-        return new AbstractQueueJsonDeserializer<T>( deserializer );
+        return new AbstractQueueJsonDeserializer<>( deserializer );
     }
 
     /**
@@ -51,6 +51,6 @@ public final class AbstractQueueJsonDeserializer<T> extends BaseQueueJsonDeseria
     /** {@inheritDoc} */
     @Override
     protected AbstractQueue<T> newCollection() {
-        return new PriorityQueue<T>();
+        return new PriorityQueue<>();
     }
 }

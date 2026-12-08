@@ -32,7 +32,7 @@ public class JavaScriptObjectGwtTest extends GwtJacksonTestCase {
     // ====== Simple JsArray
     public interface JsArrayStringMapper extends ObjectMapper<JsArrayString>, ObjectMapperTester<JsArrayString> {
 
-        static JsArrayStringMapper INSTANCE = GWT.create( JsArrayStringMapper.class );
+        JsArrayStringMapper INSTANCE = GWT.create( JsArrayStringMapper.class );
     }
 
     public void testRootJsArrayString() {
@@ -75,7 +75,7 @@ public class JavaScriptObjectGwtTest extends GwtJacksonTestCase {
     }
     public interface DefaultPersonMapper extends ObjectMapper<DefaultPerson>, ObjectMapperTester<DefaultPerson> {
 
-        static DefaultPersonMapper INSTANCE = GWT.create( DefaultPersonMapper.class );
+        DefaultPersonMapper INSTANCE = GWT.create( DefaultPersonMapper.class );
     }
 
     public void testRootObject() {
@@ -101,7 +101,7 @@ public class JavaScriptObjectGwtTest extends GwtJacksonTestCase {
 
     public interface DefaultPersonWrapperMapper extends ObjectMapper<DefaultPersonWrapper>, ObjectMapperTester<DefaultPersonWrapper> {
 
-        static DefaultPersonWrapperMapper INSTANCE = GWT.create( DefaultPersonWrapperMapper.class );
+        DefaultPersonWrapperMapper INSTANCE = GWT.create( DefaultPersonWrapperMapper.class );
     }
 
     public void testObject() {

@@ -49,12 +49,12 @@ public final class CreatorUtils {
      * @param type type
      * @param annotation annotation to find
      * @return the annotation if found, null otherwise
-     * @param configuration a {@link com.github.nmorel.gwtjackson.rebind.RebindConfiguration} object.
+     * @param configuration a {@link RebindConfiguration} object.
      * @param <T> a T object.
      */
     public static <T extends Annotation> Optional<T> findFirstEncounteredAnnotationsOnAllHierarchy( RebindConfiguration configuration,
                                                                                                     JClassType type, Class<T> annotation ) {
-        return findFirstEncounteredAnnotationsOnAllHierarchy( configuration, type, annotation, Optional.<JClassType>absent() );
+        return findFirstEncounteredAnnotationsOnAllHierarchy( configuration, type, annotation, Optional.absent() );
     }
 
     /**
@@ -202,10 +202,10 @@ public final class CreatorUtils {
     /**
      * <p>filterSubtypesForSerialization</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param configuration a {@link com.github.nmorel.gwtjackson.rebind.RebindConfiguration} object.
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
-     * @return a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableList} object.
+     * @param logger a {@link TreeLogger} object.
+     * @param configuration a {@link RebindConfiguration} object.
+     * @param type a {@link JClassType} object.
+     * @return a {@link ImmutableList} object.
      */
     public static ImmutableList<JClassType> filterSubtypesForSerialization( TreeLogger logger, RebindConfiguration configuration,
                                                                             JClassType type ) {
@@ -228,10 +228,10 @@ public final class CreatorUtils {
     /**
      * <p>filterSubtypesForDeserialization</p>
      *
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param configuration a {@link com.github.nmorel.gwtjackson.rebind.RebindConfiguration} object.
-     * @param type a {@link com.google.gwt.core.ext.typeinfo.JClassType} object.
-     * @return a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableList} object.
+     * @param logger a {@link TreeLogger} object.
+     * @param configuration a {@link RebindConfiguration} object.
+     * @param type a {@link JClassType} object.
+     * @return a {@link ImmutableList} object.
      */
     public static ImmutableList<JClassType> filterSubtypesForDeserialization( TreeLogger logger, RebindConfiguration configuration,
                                                                               JClassType type ) {
@@ -286,11 +286,11 @@ public final class CreatorUtils {
             return null;
         }
 
-        List<JMapperType> subLevel = new ArrayList<JMapperType>();
+        List<JMapperType> subLevel = new ArrayList<>();
         for ( JMapperType mapperType : mapperTypeList ) {
             if ( mapperType.isBeanMapper() ) {
                 return mapperType.getType().isClass();
-            } else if ( mapperType.getParameters().size() > 0 ) {
+            } else if ( !mapperType.getParameters().isEmpty() ) {
                 subLevel.addAll( mapperType.getParameters() );
             }
         }

@@ -16,11 +16,15 @@
 
 package com.github.nmorel.gwtjackson.client;
 
+import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.SortedMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -31,6 +35,7 @@ import com.github.nmorel.gwtjackson.client.ser.bean.ObjectIdSerializer;
 import com.github.nmorel.gwtjackson.client.stream.JsonWriter;
 import com.github.nmorel.gwtjackson.client.stream.impl.FastJsonWriter;
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.i18n.client.DateTimeFormat.PredefinedFormat;
 
 /**
  * Context for the serialization process.
@@ -118,10 +123,10 @@ public class JsonSerializationContext extends JsonMappingContext {
         }
 
         /**
-         * Determines whether {@link java.util.Date} and {@link java.sql.Timestamp} values are to be serialized as numeric timestamps
+         * Determines whether {@link Date} and {@link Timestamp} values are to be serialized as numeric timestamps
          * (true; the default), or as textual representation.
          * <p>If textual representation is used, the actual format is
-         * {@link com.google.gwt.i18n.client.DateTimeFormat.PredefinedFormat#ISO_8601}</p>
+         * {@link PredefinedFormat#ISO_8601}</p>
          * Option is enabled by default.
          *
          * @param writeDatesAsTimestamps true if should writeDatesAsTimestamps
@@ -134,10 +139,10 @@ public class JsonSerializationContext extends JsonMappingContext {
         }
 
         /**
-         * Feature that determines whether {@link java.util.Date}s and {@link java.sql.Timestamp}s used as {@link java.util.Map} keys are
+         * Feature that determines whether {@link Date}s and {@link Timestamp}s used as {@link Map} keys are
          * serialized as timestamps or as textual values.
          * <p>If textual representation is used, the actual format is
-         * {@link com.google.gwt.i18n.client.DateTimeFormat.PredefinedFormat#ISO_8601}</p>
+         * {@link PredefinedFormat#ISO_8601}</p>
          * Option is disabled by default.
          *
          * @param writeDateKeysAsTimestamps true if should writeDateKeysAsTimestamps
@@ -220,7 +225,7 @@ public class JsonSerializationContext extends JsonMappingContext {
          * arrays) that are empty (have no elements)
          * will be serialized as empty JSON arrays (true), or suppressed from output (false).
          * <p>
-         * Note that this does not change behavior of {@link java.util.Map}s, or
+         * Note that this does not change behavior of {@link Map}s, or
          * "Collection-like" types.
          * </p>
          * <p>
@@ -237,9 +242,9 @@ public class JsonSerializationContext extends JsonMappingContext {
         }
 
         /**
-         * Feature that determines whether {@link java.util.Map} entries are first
+         * Feature that determines whether {@link Map} entries are first
          * sorted by key before serialization or not: if enabled, additional sorting
-         * step is performed if necessary (not necessary for {@link java.util.SortedMap}s),
+         * step is performed if necessary (not necessary for {@link SortedMap}s),
          * if disabled, no additional sorting is needed.
          * <p>
          * Feature is disabled by default.
@@ -257,8 +262,8 @@ public class JsonSerializationContext extends JsonMappingContext {
         /**
          * Feature added for interoperability, to work with oddities of
          * so-called "BadgerFish" convention.
-         * Feature determines handling of single element {@link java.util.Collection}s
-         * and arrays: if enabled, {@link java.util.Collection}s and arrays that contain exactly
+         * Feature determines handling of single element {@link Collection}s
+         * and arrays: if enabled, {@link Collection}s and arrays that contain exactly
          * one element will be serialized as if that element itself was serialized.
          * <br>
          * <br>
@@ -324,7 +329,7 @@ public class JsonSerializationContext extends JsonMappingContext {
     /**
      * <p>builder</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.JsonSerializationContext.Builder} object.
+     * @return a {@link JsonSerializationContext.Builder} object.
      */
     public static Builder builder() {
         return GWT.create( Builder.class );
@@ -483,7 +488,7 @@ public class JsonSerializationContext extends JsonMappingContext {
     /**
      * <p>newJsonWriter</p>
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.stream.JsonWriter} object.
+     * @return a {@link JsonWriter} object.
      */
     public JsonWriter newJsonWriter() {
         JsonWriter writer = new FastJsonWriter( new StringBuilder() );
@@ -568,15 +573,15 @@ public class JsonSerializationContext extends JsonMappingContext {
     /**
      * <p>addObjectId</p>
      *
-     * @param object a {@link java.lang.Object} object.
-     * @param id a {@link com.github.nmorel.gwtjackson.client.ser.bean.ObjectIdSerializer} object.
+     * @param object a {@link Object} object.
+     * @param id a {@link ObjectIdSerializer} object.
      */
     public void addObjectId( Object object, ObjectIdSerializer<?> id ) {
         if ( null == mapObjectId ) {
             if ( useEqualityForObjectId ) {
-                mapObjectId = new HashMap<Object, ObjectIdSerializer<?>>();
+                mapObjectId = new HashMap<>();
             } else {
-                mapObjectId = new IdentityHashMap<Object, ObjectIdSerializer<?>>();
+                mapObjectId = new IdentityHashMap<>();
             }
         }
         mapObjectId.put( object, id );
@@ -585,9 +590,9 @@ public class JsonSerializationContext extends JsonMappingContext {
     /**
      * <p>getObjectId</p>
      *
-     * @param object a {@link java.lang.Object} object.
+     * @param object a {@link Object} object.
      *
-     * @return a {@link com.github.nmorel.gwtjackson.client.ser.bean.ObjectIdSerializer} object.
+     * @return a {@link ObjectIdSerializer} object.
      */
     public ObjectIdSerializer<?> getObjectId( Object object ) {
         if ( null != mapObjectId ) {
@@ -604,7 +609,7 @@ public class JsonSerializationContext extends JsonMappingContext {
     @SuppressWarnings( "UnusedDeclaration" )
     public void addGenerator( ObjectIdGenerator<?> generator ) {
         if ( null == generators ) {
-            generators = new ArrayList<ObjectIdGenerator<?>>();
+            generators = new ArrayList<>();
         }
         generators.add( generator );
     }
@@ -615,7 +620,7 @@ public class JsonSerializationContext extends JsonMappingContext {
      * @param gen generator used to find equivalent generator
      * @param <T> a T object.
      *
-     * @return a {@link com.fasterxml.jackson.annotation.ObjectIdGenerator} object.
+     * @return a {@link ObjectIdGenerator} object.
      */
     @SuppressWarnings( {"UnusedDeclaration", "unchecked"} )
     public <T> ObjectIdGenerator<T> findObjectIdGenerator( ObjectIdGenerator<T> gen ) {

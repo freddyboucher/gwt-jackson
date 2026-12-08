@@ -33,31 +33,31 @@ public class GenericsGwtTest extends GwtJacksonTestCase {
 
     public interface GenericTypeStringMapper extends ObjectMapper<GenericOneType<String>>, ObjectMapperTester<GenericOneType<String>> {
 
-        static GenericTypeStringMapper INSTANCE = GWT.create( GenericTypeStringMapper.class );
+        GenericTypeStringMapper INSTANCE = GWT.create( GenericTypeStringMapper.class );
     }
 
     public interface GenericTypeStringStringMapper extends ObjectMapper<GenericTwoType<String, String>>,
             ObjectMapperTester<GenericTwoType<String, String>> {
 
-        static GenericTypeStringStringMapper INSTANCE = GWT.create( GenericTypeStringStringMapper.class );
+        GenericTypeStringStringMapper INSTANCE = GWT.create( GenericTypeStringStringMapper.class );
     }
 
     public interface GenericTypeIntegerStringMapper extends ObjectMapper<GenericTwoType<Integer, String>>,
             ObjectMapperTester<GenericTwoType<Integer, String>> {
 
-        static GenericTypeIntegerStringMapper INSTANCE = GWT.create( GenericTypeIntegerStringMapper.class );
+        GenericTypeIntegerStringMapper INSTANCE = GWT.create( GenericTypeIntegerStringMapper.class );
     }
 
     public interface GenericTypeIntegerGenericStringMapper extends ObjectMapper<GenericTwoType<Integer, GenericOneType<String>>>,
             ObjectMapperTester<GenericTwoType<Integer, GenericOneType<String>>> {
 
-        static GenericTypeIntegerGenericStringMapper INSTANCE = GWT.create( GenericTypeIntegerGenericStringMapper.class );
+        GenericTypeIntegerGenericStringMapper INSTANCE = GWT.create( GenericTypeIntegerGenericStringMapper.class );
     }
 
     public interface GenericTypeListLongLongMapper extends ObjectMapper<GenericTwoType<List<Long>, Long>>,
             ObjectMapperTester<GenericTwoType<List<Long>, Long>> {
 
-        static GenericTypeListLongLongMapper INSTANCE = GWT.create( GenericTypeListLongLongMapper.class );
+        GenericTypeListLongLongMapper INSTANCE = GWT.create( GenericTypeListLongLongMapper.class );
     }
 
     private GenericsTester tester = GenericsTester.INSTANCE;

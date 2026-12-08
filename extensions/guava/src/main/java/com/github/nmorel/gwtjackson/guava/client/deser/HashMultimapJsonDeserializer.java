@@ -41,7 +41,7 @@ public final class HashMultimapJsonDeserializer<K, V> extends BaseMultimapJsonDe
      */
     public static <K, V> HashMultimapJsonDeserializer<K, V> newInstance( KeyDeserializer<K> keyDeserializer,
                                                                          JsonDeserializer<V> valueDeserializer ) {
-        return new HashMultimapJsonDeserializer<K, V>( keyDeserializer, valueDeserializer );
+        return new HashMultimapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**

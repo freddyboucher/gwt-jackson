@@ -19,8 +19,6 @@ package com.github.nmorel.gwtjackson.jackson.annotations;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.nmorel.gwtjackson.jackson.AbstractJacksonTest;
 import com.github.nmorel.gwtjackson.shared.annotations.JsonRawValueTester;
-import com.github.nmorel.gwtjackson.shared.annotations.JsonRawValueTester.ClassGetter;
-import com.github.nmorel.gwtjackson.shared.annotations.JsonRawValueTester.ClassWithJsonAsString;
 import org.junit.Test;
 
 /**
@@ -30,21 +28,21 @@ public class JsonRawValueJacksonTest extends AbstractJacksonTest {
 
     @Test
     public void testSimpleStringGetter() {
-        JsonRawValueTester.INSTANCE.testSimpleStringGetter( createMapper( new TypeReference<ClassGetter<String>>() {} ) );
+        JsonRawValueTester.INSTANCE.testSimpleStringGetter( createMapper( new TypeReference<>() {} ) );
     }
 
     @Test
     public void testSimpleNonStringGetter() {
-        JsonRawValueTester.INSTANCE.testSimpleNonStringGetter( createMapper( new TypeReference<ClassGetter<Integer>>() {} ) );
+        JsonRawValueTester.INSTANCE.testSimpleNonStringGetter( createMapper( new TypeReference<>() {} ) );
     }
 
     @Test
     public void testNullStringGetter() {
-        JsonRawValueTester.INSTANCE.testNullStringGetter( createMapper( new TypeReference<ClassGetter<String>>() {} ) );
+        JsonRawValueTester.INSTANCE.testNullStringGetter( createMapper( new TypeReference<>() {} ) );
     }
 
     @Test
     public void testJsonString() {
-        JsonRawValueTester.INSTANCE.testJsonString( createMapper( new TypeReference<ClassWithJsonAsString>() {} ) );
+        JsonRawValueTester.INSTANCE.testJsonString( createMapper( new TypeReference<>() {} ) );
     }
 }

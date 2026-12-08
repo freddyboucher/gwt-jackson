@@ -29,9 +29,6 @@ import com.google.gwt.core.ext.typeinfo.JClassType;
 import com.google.gwt.core.ext.typeinfo.JField;
 import com.google.gwt.core.ext.typeinfo.JMethod;
 import com.google.gwt.core.ext.typeinfo.JParameter;
-import com.google.gwt.core.ext.typeinfo.JPrimitiveType;
-import com.google.gwt.core.ext.typeinfo.JType;
-import com.google.gwt.thirdparty.guava.common.base.Function;
 import com.google.gwt.thirdparty.guava.common.base.Optional;
 import com.google.gwt.thirdparty.guava.common.collect.ImmutableMap;
 import com.google.gwt.thirdparty.guava.common.collect.Maps;
@@ -47,17 +44,17 @@ public final class PropertyParser {
     /**
      * <p>findPropertyAccessors</p>
      *
-     * @param configuration a {@link com.github.nmorel.gwtjackson.rebind.RebindConfiguration} object.
-     * @param logger a {@link com.google.gwt.core.ext.TreeLogger} object.
-     * @param beanInfo a {@link com.github.nmorel.gwtjackson.rebind.bean.BeanInfo} object.
-     * @return a {@link com.google.gwt.thirdparty.guava.common.collect.ImmutableMap} object.
+     * @param configuration a {@link RebindConfiguration} object.
+     * @param logger a {@link TreeLogger} object.
+     * @param beanInfo a {@link BeanInfo} object.
+     * @return a {@link ImmutableMap} object.
      */
-    public static ImmutableMap<String, PropertyAccessors> findPropertyAccessors( final RebindConfiguration configuration,
+    public static ImmutableMap<String, PropertyAccessors> findPropertyAccessors( RebindConfiguration configuration,
                                                                                  TreeLogger logger, BeanInfo beanInfo ) {
-        Map<String, PropertyAccessorsBuilder> fieldsAndMethodsMap = new LinkedHashMap<String, PropertyAccessorsBuilder>();
+        Map<String, PropertyAccessorsBuilder> fieldsAndMethodsMap = new LinkedHashMap<>();
         parse( configuration, logger, beanInfo.getType(), fieldsAndMethodsMap, false );
 
-        Map<String, PropertyAccessorsBuilder> propertyAccessors = new LinkedHashMap<String, PropertyAccessorsBuilder>();
+        Map<String, PropertyAccessorsBuilder> propertyAccessors = new LinkedHashMap<>();
         for ( PropertyAccessorsBuilder fieldAccessors : fieldsAndMethodsMap.values() ) {
             propertyAccessors.put( fieldAccessors.computePropertyName(), fieldAccessors );
         }
@@ -76,13 +73,7 @@ public final class PropertyParser {
             }
         }
 
-        return ImmutableMap.copyOf( Maps.transformValues( propertyAccessors, new Function<PropertyAccessorsBuilder, PropertyAccessors>() {
-
-            @Override
-            public PropertyAccessors apply( PropertyAccessorsBuilder propertyAccessorsBuilder ) {
-                return null == propertyAccessorsBuilder ? null : propertyAccessorsBuilder.build();
-            }
-        } ) );
+        return ImmutableMap.copyOf( Maps.transformValues( propertyAccessors, propertyAccessorsBuilder -> null == propertyAccessorsBuilder ? null : propertyAccessorsBuilder.build() ) );
     }
 
     private static void parse( RebindConfiguration configuration, TreeLogger logger, JClassType type, Map<String,

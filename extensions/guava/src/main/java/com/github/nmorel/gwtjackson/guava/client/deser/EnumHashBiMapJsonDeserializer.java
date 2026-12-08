@@ -42,7 +42,7 @@ public final class EnumHashBiMapJsonDeserializer<E extends Enum<E>, V> extends B
      */
     public static <E extends Enum<E>, V> EnumHashBiMapJsonDeserializer<E, V> newInstance( EnumKeyDeserializer<E> keyDeserializer,
                                                                                           JsonDeserializer<V> valueDeserializer ) {
-        return new EnumHashBiMapJsonDeserializer<E, V>( keyDeserializer, valueDeserializer );
+        return new EnumHashBiMapJsonDeserializer<>( keyDeserializer, valueDeserializer );
     }
 
     /**
@@ -56,7 +56,7 @@ public final class EnumHashBiMapJsonDeserializer<E extends Enum<E>, V> extends B
      */
     private EnumHashBiMapJsonDeserializer( EnumKeyDeserializer<E> keyDeserializer, JsonDeserializer<V> valueDeserializer ) {
         super( keyDeserializer, valueDeserializer );
-        this.enumClass = keyDeserializer.getEnumClass();
+        enumClass = keyDeserializer.getEnumClass();
     }
 
     @Override

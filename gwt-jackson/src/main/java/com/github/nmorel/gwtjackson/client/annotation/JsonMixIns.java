@@ -28,6 +28,7 @@ import com.github.nmorel.gwtjackson.client.JsonSerializer;
 import com.github.nmorel.gwtjackson.client.ObjectMapper;
 import com.github.nmorel.gwtjackson.client.ObjectReader;
 import com.github.nmorel.gwtjackson.client.ObjectWriter;
+import com.github.nmorel.gwtjackson.client.annotation.JsonMixIns.JsonMixIn;
 
 /**
  * Annotation used to define mix-in annotations specific to the annotated {@link ObjectMapper},
@@ -46,27 +47,27 @@ public @interface JsonMixIns {
     /**
      * List of {@link JsonMixIn} annotations
      *
-     * @return an array of {@link com.github.nmorel.gwtjackson.client.annotation.JsonMixIns.JsonMixIn} objects.
+     * @return an array of {@link JsonMixIn} objects.
      */
-    public JsonMixIn[] value();
+    JsonMixIn[] value();
 
     /**
      * Definition of a mix-in annotation.
      */
-    public @interface JsonMixIn {
+    @interface JsonMixIn {
 
         /**
          * Class targeted by the mix-in annotation
          *
          * @return the class
          */
-        public Class<?> target();
+        Class<?> target();
 
         /**
          * Mix-in class
          *
          * @return the class
          */
-        public Class<?> mixIn();
+        Class<?> mixIn();
     }
 }

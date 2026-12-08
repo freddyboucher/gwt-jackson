@@ -35,28 +35,28 @@ public final class JsonTypeWithEnumTester extends AbstractTester {
     /**********************************************************
      */
 
-    public static interface HasCode {
+    public interface HasCode {
 
         String getCode();
 
     }
 
     @JsonTypeInfo( use = Id.CLASS, include = As.PROPERTY, property = "class" )
-    public static interface HasCodeAsProperty extends HasCode {
+    public interface HasCodeAsProperty extends HasCode {
 
     }
 
     @JsonTypeInfo( use = Id.CLASS, include = As.WRAPPER_ARRAY, property = "class" )
-    public static interface HasCodeAsWrapperArray extends HasCode {
+    public interface HasCodeAsWrapperArray extends HasCode {
 
     }
 
     @JsonTypeInfo( use = Id.CLASS, include = As.WRAPPER_OBJECT, property = "class" )
-    public static interface HasCodeAsWrapperObject extends HasCode {
+    public interface HasCodeAsWrapperObject extends HasCode {
 
     }
 
-    public static enum HasCodeEnum implements HasCodeAsProperty, HasCodeAsWrapperArray, HasCodeAsWrapperObject {
+    public enum HasCodeEnum implements HasCodeAsProperty, HasCodeAsWrapperArray, HasCodeAsWrapperObject {
 
         CODE_ONE( "code one" ),
         CODE_TWO( "code two" ),
@@ -64,7 +64,7 @@ public final class JsonTypeWithEnumTester extends AbstractTester {
 
         private String code;
 
-        private HasCodeEnum( String code ) {
+        HasCodeEnum( String code ) {
             this.code = code;
         }
 
@@ -137,10 +137,10 @@ public final class JsonTypeWithEnumTester extends AbstractTester {
     public void testWithJsonTypeInfo( ObjectMapperTester<HasCodeWrapperBean> mapper ) {
 
         HasCodeWrapperBean bean = new HasCodeWrapperBean();
-        bean.hasCodeAsPropertyList = Arrays.<HasCodeAsProperty>asList( HasCodeEnum.CODE_ONE, new HasCodeBean( "bean code one" ) );
-        bean.hasCodeAsWrapperArrayList = Arrays.<HasCodeAsWrapperArray>asList( HasCodeEnum.CODE_TWO, new HasCodeBean( "bean code two" ) );
+        bean.hasCodeAsPropertyList = Arrays.asList( HasCodeEnum.CODE_ONE, new HasCodeBean( "bean code one" ) );
+        bean.hasCodeAsWrapperArrayList = Arrays.asList( HasCodeEnum.CODE_TWO, new HasCodeBean( "bean code two" ) );
         bean.hasCodeAsWrapperObjectList = Arrays
-                .<HasCodeAsWrapperObject>asList( HasCodeEnum.CODE_THREE, new HasCodeBean( "bean code three" ) );
+                .asList( HasCodeEnum.CODE_THREE, new HasCodeBean( "bean code three" ) );
 
         String json = mapper.write( bean );
         String expected = "{\"hasCodeAsPropertyList\":" +
@@ -192,7 +192,7 @@ public final class JsonTypeWithEnumTester extends AbstractTester {
     }
 
     public void testSerializeWithoutJsonTypeInfo( ObjectWriterTester<List<HasCode>> writer ) {
-        String json = writer.write( Arrays.<HasCode>asList( HasCodeEnum.CODE_ONE, new HasCodeBean( "bean code one" ) ) );
+        String json = writer.write( Arrays.asList( HasCodeEnum.CODE_ONE, new HasCodeBean( "bean code one" ) ) );
         String expected = "[\"CODE_ONE\",{\"code\":\"bean code one\"}]";
         assertEquals( expected, json );
     }
