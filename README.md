@@ -141,6 +141,10 @@ Jackson annotations support
 
 Some annotations from [jackson-databind](https://github.com/FasterXML/jackson-databind) are also supported, but this dependency is not included by default and must be added to your classpath.
 
+Fields marked `transient` are excluded from auto-detection, same as real Jackson: unless a field is explicitly annotated (e.g. with `@JsonProperty`), or the property is otherwise exposed through an auto-detected getter/setter, it's ignored.
+
+JAXB annotations such as `@XmlTransient` are **not** supported. In real Jackson, these only work when the separate `jackson-module-jaxb-annotations` module is registered on the `ObjectMapper`; plain `jackson-databind` ignores them too, and gwt-jackson has no equivalent of that module.
+
 ### jackson-annotations
 
 - `@JsonAutoDetect`
