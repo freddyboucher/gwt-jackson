@@ -107,7 +107,10 @@ import com.github.nmorel.gwtjackson.client.mapper.EnumMapperGwtTest;
 import com.github.nmorel.gwtjackson.client.mapper.ErrorGwtTest;
 import com.github.nmorel.gwtjackson.client.mapper.IgnoreStaticGwtTest;
 import com.github.nmorel.gwtjackson.client.mapper.IgnoreTransientGwtTest;
+import com.github.nmorel.gwtjackson.client.mapper.OptionalDoubleGwtTest;
 import com.github.nmorel.gwtjackson.client.mapper.OptionalGwtTest;
+import com.github.nmorel.gwtjackson.client.mapper.OptionalIntGwtTest;
+import com.github.nmorel.gwtjackson.client.mapper.OptionalLongGwtTest;
 import com.github.nmorel.gwtjackson.client.mapper.PropertyNamingGwtTest;
 import com.github.nmorel.gwtjackson.client.mapper.SimpleBeanObjectReaderTest;
 import com.github.nmorel.gwtjackson.client.mapper.SimpleBeanObjectWriterTest;
@@ -293,6 +296,9 @@ public class GwtJacksonTestSuite extends TestCase {
         suite.addTestSuite( EnumMapperGwtTest.class );
         suite.addTestSuite( DifferentTypeGetterGwtTest.class );
         suite.addTestSuite( OptionalGwtTest.class );
+        suite.addTestSuite( OptionalIntGwtTest.class );
+        suite.addTestSuite( OptionalLongGwtTest.class );
+        suite.addTestSuite( OptionalDoubleGwtTest.class );
 
         // Annotations test
         suite.addTestSuite( JsonAutoDetectGwtTest.class );
