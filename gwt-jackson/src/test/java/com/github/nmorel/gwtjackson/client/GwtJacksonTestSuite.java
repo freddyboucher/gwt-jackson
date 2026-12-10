@@ -106,6 +106,7 @@ import com.github.nmorel.gwtjackson.client.mapper.DifferentTypeGetterGwtTest;
 import com.github.nmorel.gwtjackson.client.mapper.EnumMapperGwtTest;
 import com.github.nmorel.gwtjackson.client.mapper.ErrorGwtTest;
 import com.github.nmorel.gwtjackson.client.mapper.IgnoreStaticGwtTest;
+import com.github.nmorel.gwtjackson.client.mapper.IgnoreTransientGwtTest;
 import com.github.nmorel.gwtjackson.client.mapper.OptionalGwtTest;
 import com.github.nmorel.gwtjackson.client.mapper.PropertyNamingGwtTest;
 import com.github.nmorel.gwtjackson.client.mapper.SimpleBeanObjectReaderTest;
@@ -284,6 +285,7 @@ public class GwtJacksonTestSuite extends TestCase {
         suite.addTestSuite( AllMapsObjectMapperTest.class );
         suite.addTestSuite( CommonJsonMapperTest.class );
         suite.addTestSuite( IgnoreStaticGwtTest.class );
+        suite.addTestSuite( IgnoreTransientGwtTest.class );
         suite.addTestSuite( CustomIterableGwtTest.class );
         suite.addTestSuite( PropertyNamingGwtTest.class );
         suite.addTestSuite( ErrorGwtTest.class );

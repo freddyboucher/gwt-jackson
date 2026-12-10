@@ -348,6 +348,12 @@ public final class PropertyProcessor {
 
         JField field = propertyAccessors.getField().get();
 
+        if ( field.isTransient() ) {
+            // like real Jackson, a transient field is never auto-detected on its own; it's only
+            // included if explicitly annotated, which is already handled above
+            return false;
+        }
+
         JsonAutoDetect.Visibility visibility = info.getFieldVisibility();
         if ( Visibility.DEFAULT == visibility ) {
             visibility = configuration.getDefaultFieldVisibility();
