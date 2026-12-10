@@ -18,7 +18,7 @@
 
   <groupId>io.github.freddyboucher</groupId>
   <artifactId>gwt-jackson-objectify</artifactId>
-  <version>0.16.0</version>
+  <version>0.17.0-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <name>gwt-jackson :: Extensions :: Objectify</name>
@@ -52,7 +52,7 @@
     <!-- Version actually built under ../../extensions/objectify (com.github.nmorel.gwtjackson),
          whose output jars this project republishes. Update together with
          <version> above when publishing a different release. -->
-    <upstream.version>0.16.0</upstream.version>
+    <upstream.version>0.17.0-SNAPSHOT</upstream.version>
     <upstream.dir>${project.basedir}/../../extensions/objectify/target</upstream.dir>
   </properties>
 
