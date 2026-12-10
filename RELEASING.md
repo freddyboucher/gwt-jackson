@@ -9,19 +9,20 @@ to a *verified namespace*, and the only one verified here is
 So the same already-built jars get republished under different coordinates
 through a small set of standalone wrapper projects in `central-publish/`,
 one per published module (`gwt-jackson`, `gwt-jackson-guava`,
-`gwt-jackson-objectify`, `gwt-jackson-remotelogging`). These wrappers are
-intentionally **not** listed in the root `pom.xml`'s `<modules>` - they
-never participate in the normal build, and nothing about the real module
-POMs changes.
+`gwt-jackson-jdk8`, `gwt-jackson-objectify`, `gwt-jackson-remotelogging`).
+These wrappers are intentionally **not** listed in the root `pom.xml`'s
+`<modules>` - they never participate in the normal build, and nothing about
+the real module POMs changes.
 
 Each wrapper has no sources of its own: it unpacks the real module's
 already-built jar into its own `target/classes` (so the normal
 `maven-jar-plugin` re-zips that exact class content as its main artifact)
 and attaches the real module's sources/javadoc jars as classified artifacts
-via `build-helper-maven-plugin`. The three extension wrappers
-(`gwt-jackson-guava`, `gwt-jackson-objectify`, `gwt-jackson-remotelogging`)
-depend on the republished `io.github.freddyboucher:gwt-jackson`, not the
-real `com.github.nmorel.gwtjackson:gwt-jackson` (which is never published).
+via `build-helper-maven-plugin`. The four extension wrappers
+(`gwt-jackson-guava`, `gwt-jackson-jdk8`, `gwt-jackson-objectify`,
+`gwt-jackson-remotelogging`) depend on the republished
+`io.github.freddyboucher:gwt-jackson`, not the real
+`com.github.nmorel.gwtjackson:gwt-jackson` (which is never published).
 
 One-time setup (per machine, not committed to the repo):
 
@@ -49,7 +50,7 @@ To publish a release:
 1. Bump the version off `-SNAPSHOT` to the release being published (e.g.
    `0.16.0`) in every real module POM - the root `pom.xml` and every
    `<parent><version>`/`<version>` in `gwt-jackson/pom.xml`,
-   `extensions/pom.xml`, `extensions/guava/pom.xml`,
+   `extensions/pom.xml`, `extensions/guava/pom.xml`, `extensions/jdk8/pom.xml`,
    `extensions/objectify/pom.xml`, `extensions/remotelogging/pom.xml`, and
    `examples/pom.xml` (examples aren't published, but the reactor won't
    build otherwise since they depend on the bumped modules). Maven Central
@@ -63,7 +64,7 @@ To publish a release:
    dependency order:
 
    ```
-   mvn -pl gwt-jackson,extensions/guava,extensions/objectify,extensions/remotelogging -am \
+   mvn -pl gwt-jackson,extensions/guava,extensions/jdk8,extensions/objectify,extensions/remotelogging -am \
      clean package source:jar-no-fork javadoc:jar \
      -Dmaven.javadoc.failOnError=false -Ddoclint=none -DskipTests
    ```
@@ -73,6 +74,7 @@ To publish a release:
    ```
    mvn -f central-publish/gwt-jackson/pom.xml -Prelease clean deploy
    mvn -f central-publish/gwt-jackson-guava/pom.xml -Prelease clean deploy
+   mvn -f central-publish/gwt-jackson-jdk8/pom.xml -Prelease clean deploy
    mvn -f central-publish/gwt-jackson-objectify/pom.xml -Prelease clean deploy
    mvn -f central-publish/gwt-jackson-remotelogging/pom.xml -Prelease clean deploy
    ```

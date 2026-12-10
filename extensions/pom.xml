@@ -30,6 +30,7 @@
 
   <modules>
     <module>guava</module>
+    <module>jdk8</module>
     <module>objectify</module>
     <module>remotelogging</module>
   </modules>

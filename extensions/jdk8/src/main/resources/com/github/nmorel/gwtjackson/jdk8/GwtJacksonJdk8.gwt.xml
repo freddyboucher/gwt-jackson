@@ -1,0 +1,10 @@
+<module>
+
+  <inherits name="com.github.nmorel.gwtjackson.GwtJackson" />
+
+  <extend-configuration-property name="gwtjackson.configuration.extension"
+                                 value="com.github.nmorel.gwtjackson.jdk8.rebind.Jdk8Configuration" />
+
+  <source path="client" />
+
+</module>

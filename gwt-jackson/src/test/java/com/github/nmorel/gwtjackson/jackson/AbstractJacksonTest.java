@@ -21,7 +21,6 @@ import java.io.IOException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
 import com.github.nmorel.gwtjackson.client.exception.JsonDeserializationException;
 import com.github.nmorel.gwtjackson.client.exception.JsonSerializationException;
 import com.github.nmorel.gwtjackson.shared.ObjectMapperTester;
@@ -39,7 +38,6 @@ public abstract class AbstractJacksonTest {
     @Before
     public void setUp() {
         objectMapper = new ObjectMapper();
-        objectMapper.registerModule( new Jdk8Module() );
     }
 
     protected <T> ObjectMapperTester<T> createMapper( Class<T> clazz ) {
